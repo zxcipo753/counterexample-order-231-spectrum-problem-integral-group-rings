@@ -1,15 +1,26 @@
-# A Counterexample of Order 231 to the Spectrum Problem for Integral Group Rings
+# Counterexamples to the Spectrum Problem for Integral Group Rings (Order 231, Two-Prime Order 225, Rank-8 Order 165, and Fixed-Field Families)
 
-Qian Peng and Peiwei Wu · v1.0.0 · December 29, 2026  
-Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au) · [Repository](https://github.com/zxcipo753/counterexample-order-231-spectrum-problem-integral-group-rings)
+Qian Peng and Peiwei Wu · v1.1.0 · December 29, 2026  
+[Paper](main.pdf) · [LaTeX source](main.tex) · [Verifier](verify.py) · [Repository](https://github.com/zxcipo753/counterexample-order-231-spectrum-problem-integral-group-rings)  
+[Zenodo concept DOI 10.5281/zenodo.25750529](https://doi.org/10.5281/zenodo.25750529) · Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-For the prime $Q=14131\cdot 2^{256}+1$ and the split simple group $G=\mathrm{P}\Omega^+_{18}(Q)$, the normalized units of $\mathbb{Z}G$ contain an element of order $231=3\cdot7\cdot11$, while $G$ has no such element. This disproves universal equality of the two spectra. All three pairwise products occur in $G$.
+The spectrum problem asks whether every finite order of an augmentation-one unit of $\mathbb{Z}G$ occurs in the finite group $G$. The paper proves that each group below lacks the indicated order although its normalized integral units contain it.
 
-The [paper](main.pdf) proves existence and gives a terminating selection procedure in Section 7.4. It does not tabulate the group-basis coefficients. The two-prime case $p^a q^b$ with $a,b\ge 2$ and the question of rational conjugacy at prime-power order remain separate.
+| Missing order | Simple group | Absolute rank | Result |
+| --- | --- | ---: | --- |
+| $231=3\cdot7\cdot11$ | $\mathrm{P}\Omega^+_{18}(Q_2)$ | 9 | Theorem 1 |
+| $225=3^2\cdot5^2$ | $\mathrm{P}\Omega^-_{26}(Q_1)$ | 13 | Theorem 2 |
+| $165=3\cdot5\cdot11$ | $\mathrm{P}\Omega^-_{16}(Q_2)$ | 8 | Theorem 2 |
 
-## Reproduction
+Here $Q_1=15037\cdot 2^{256}+1$ and $Q_2=14131\cdot 2^{256}+1$ are primes. The [original order-231 paper and certificate](https://doi.org/10.5281/zenodo.25750530) disprove general spectrum equality. The order-225 example answers the universal two-prime question negatively with both exponents equal to two. Sections 9.4–9.7 explain why the repeated prime requires a quotient action and an induced correction.
 
-Run these commands in the repository directory. Verify the supplied files before rebuilding the [LaTeX source](main.tex), since recompilation can change the PDF timestamp.
+Theorem 3 gives infinitely many missing orders at each of the two fixed fields by increasing the rank of the minus group. Every proper divisor occurs in the corresponding group. The added blocks introduce new prime divisors. The rank-eight minimum in Proposition 14.1 applies only to the stated class of orthogonal sign constructions.
+
+A separate [December 29, 2026 preprint on order nine](https://doi.org/10.5281/zenodo.25752313) concerns rational conjugacy in a group that already contains elements of order nine.
+
+## Reproducing the calculations
+
+Use Python 3.8 or later with the standard library and Tectonic. From the directory containing these files, check the distributed PDF before rebuilding it, since a new build can change its timestamp.
 
 ```sh
 shasum -a 256 -c SHA256SUMS.txt
@@ -17,6 +28,14 @@ python3 -B verify.py
 tectonic main.tex
 ```
 
-The [verifier](verify.py) requires Python 3.8 or later and only the standard library. It takes no input. It checks the prime certificate, signed orbit sizes, class rows and power congruences, graph subtraction, numerical estimates and nine convex bounds. In the remaining finite range it checks 81,496 Fourier numerators for 10,187 partitions and compares 203,740 character values using two determinant formulas.
+The script takes no input. It checks the field certificates, signed orbit sizes, graph coefficients, power rows, local bounds and finite character inequalities with exact arithmetic.
 
-The representation theory, local lattice construction and integral descent are proved in the paper. The script does not construct the group table or search for the unit.
+| Order | Final weights | Fourier numerators | Second determinant comparisons |
+| --- | ---: | ---: | ---: |
+| 231 | 10,187 | 81,496 | 203,740 |
+| 225 | 16,889 | 152,001 | 21,888 |
+| 165 | 3,312 | 26,496 | 3,510 |
+
+At order 231 the second determinant is tested throughout the finite range. At the other two orders it is tested for all final weights of size at most ten and every 53rd final weight in lexicographic order starting at index zero. For order 225 the verifier recovers the identity sums $-24$ and $10$ and hence the centers $8/25$ and $-2/9$ of the correction bounds in equation (27). It also tests eight choices of added blocks per field and rejects all solutions of the 140 constraints for the conditional rank-six exclusion.
+
+The paper proves the character estimates, projective splittings, integral descent and arbitrary-rank extension. Sections 7.4 and 12 give terminating selection procedures. The verifier does not enumerate the coefficients of the units.
