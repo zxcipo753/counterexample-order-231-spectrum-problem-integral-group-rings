@@ -1,9 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=29mm,headheight=14pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
-\usepackage{xcolor}
-\definecolor{ink}{RGB}{22,41,63}
-\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Counterexamples to the Spectrum Problem for Integral Group Rings (Order 231, Two-Prime Order 225, Rank-8 Order 165, and Fixed-Field Families)},
   pdfauthor={Qian Peng and Peiwei Wu},
   pdfsubject={Torsion units and element orders in integral group rings}}
@@ -1369,13 +1367,20 @@ The following elimination, implemented in the companion program, rejects the sys
 
 The minimum in Proposition~\ref{prop:rank} concerns only these hypotheses. The existence and family proofs do not use the rank exclusion.
 
+\begingroup
+\small
 \subsection*{Scope of verification}
 
 The finite calculations for Theorem~\ref{th:main} are summarized in Section~\ref{sec:global}. For Theorem~\ref{th:minus} the same program checks the signed block and graph data, power rows, primary projections, numerical estimates and Weyl calculations. It computes the two identity sums in Section~\ref{sec:quotient} from the graphs, compares them with the short-image rows and checks the regular part of \eqref{eq:regularZ} on labels. The bounds in \eqref{eq:witness} follow by the trace argument. The program also tests the displayed family examples and performs the integer elimination in Proposition~\ref{prop:rank}. The module theory, the general estimates, the passage to an integral unit and the unbounded family assertion are mathematical arguments. No group-basis coefficient list is needed for the finite computations.
 
+\subsection*{Formalization}
+
+Of the 25 numbered results, the Lean~4 companion proves Propositions~\ref{prop:absence} and~\ref{prop:minus-absence} in full. It covers 14 others in part, including the group exclusion for every extension in Theorem~\ref{th:family}. Nine remain open in Lean. The Weyl inequalities, integral unit constructions and occurrence of all proper divisors remain unformalized.
+\par\endgroup
+
 \clearpage
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \small
 \begin{thebibliography}{99}

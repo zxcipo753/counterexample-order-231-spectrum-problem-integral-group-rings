@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-29",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -14,12 +14,20 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "For a finite group G the spectrum problem asks whether every finite order in the augmentation-one units of ℤG occurs in G. We exhibit three finite simple orthogonal groups for which the answer is negative. The missing orders are 231 in split rank nine, 225 = 3² · 5² in minus type of rank thirteen and 165 in minus type of rank eight. Thus equality fails even for orders supported on two primes with both exponents equal to two. In the last two examples we can keep the field fixed and increase the rank to obtain infinitely many missing orders, each with all proper divisors present. The obstruction in the group is the sign of the quadratic form. To realize the orders in the group ring we prescribe a cyclic action on the regular lattice. At a repeated prime we remove projective summands over a quotient of order p and correct the traces on its kernel by induction. Bounds for Weyl characters reduce the defining-characteristic inequalities to finite calculations.",
+  "description": "For a finite group G the spectrum problem asks whether every finite order in the augmentation-one units of ℤG occurs in G. We exhibit three finite simple orthogonal groups for which the answer is negative. The missing orders are 231 in split rank nine, 225 = 3² · 5² in minus type of rank thirteen and 165 in minus type of rank eight. Thus equality fails even for orders supported on two primes with both exponents equal to two. In the last two examples we can keep the field fixed and increase the rank to obtain infinitely many missing orders, each with all proper divisors present. The obstruction in the group is the sign of the quadratic form. To realize the orders in the group ring we prescribe a cyclic action on the regular lattice. At a repeated prime we remove projective summands over a quotient of order p and correct the traces on its kernel by induction. Bounds for Weyl characters reduce the defining-characteristic inequalities to finite calculations. The Lean 4 companion proves the group exclusions for all three orders and their stated fixed-field extensions, while the integral unit constructions and the occurrence of all proper divisors remain outside the formalization.",
   "related_identifiers": [
     {
       "identifier": "https://github.com/zxcipo753/counterexample-order-231-spectrum-problem-integral-group-rings",
       "scheme": "url",
       "relation": "isSupplementTo"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "type": "ContactPerson"
     }
   ]
 }
