@@ -1,0 +1,19 @@
+{
+  "title": "A Counterexample of Order 231 to the Spectrum Problem for Integral Group Rings",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-29",
+  "version": "1.0.0",
+  "creators": [
+    {"name": "Peng, Qian", "orcid": "0009-0009-2486-2485"},
+    {"name": "Wu, Peiwei", "orcid": "0009-0008-3096-1669"}
+  ],
+  "description": "Let Q = 14131 · 2²⁵⁶ + 1 and G = PΩ⁺₁₈(Q). We prove that the integral group ring ℤG has a unit of augmentation one and order 231 = 3 · 7 · 11, although G has no element of that order. This disproves equality of the two spectra for finite groups. The three prime orders require orthogonal summands whose dimensions add to 18 and whose product of signs is negative. We prescribe signed partial augmentations for a cyclic action on the regular module. At the three primes dividing its order we induce lattices from centralizers and remove projective summands over the full direct product. In defining characteristic a convex bound reduces the Weyl character inequalities to nine estimates and a finite calculation. The fixed space meets every simple component, so the method of Eisele and Margolis gives an integral realization.\n\nThe companion script verify.py checks the finite arithmetic, the signed rows, the graph subtraction and the Weyl character inequalities in the finite range.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/counterexample-order-231-spectrum-problem-integral-group-rings",
+      "scheme": "url",
+      "relation": "isSupplementTo"
+    }
+  ]
+}

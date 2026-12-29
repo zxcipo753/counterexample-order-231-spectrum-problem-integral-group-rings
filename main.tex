@@ -1,0 +1,851 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A Counterexample of Order 231 to the Spectrum Problem for Integral Group Rings},
+  pdfauthor={Qian Peng and Peiwei Wu},
+  pdfsubject={Torsion units and element orders in integral group rings}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\primes}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rk}[1]{\rho^{(#1)}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\lab}[1]{\mathtt{#1}}
+\newcommand{\zero}{\lab{000}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\POm}{\mathrm{P}\Omega}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\raggedbottom
+\setlength{\emergencystretch}{1.3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\title{A Counterexample of Order 231 to the\\Spectrum Problem for Integral Group Rings}
+\author{Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 29, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $Q=14131\cdot 2^{256}+1$ and $G=\POm^+_{18}(Q)$. We prove that the integral group ring $\Z G$ has a unit of augmentation one and order $231=3\cdot7\cdot11$, although $G$ has no element of that order. This disproves equality of the two spectra for finite groups. The three prime orders require orthogonal summands whose dimensions add to $18$ and whose product of signs is negative. We prescribe signed partial augmentations for a cyclic action on the regular module. At the three primes dividing its order we induce lattices from centralizers and remove projective summands over the full direct product. In defining characteristic a convex bound reduces the Weyl character inequalities to nine estimates and a finite calculation. The fixed space meets every simple component, so the method of Eisele and Margolis gives an integral realization.
+\end{abstract}
+
+\section{The spectrum problem}
+
+For a group $H$ let $\omega(H)$ be the set of finite orders of its elements.
+For a finite group $G$ the augmentation map $\eps\colon\Z G\to\Z$ sends
+$\sum_{g\in G}a_g g$ to $\sum_g a_g$. Let $V(\Z G)$ be the group of units of augmentation one. Since $G\le V(\Z G)$, one inclusion in
+\[
+                       \omega(V(\Z G))=\omega(G)
+\]
+is automatic. The spectrum problem asks whether the reverse inclusion always holds
+\cite[Research Problem~8]{Sehgal}. We give a negative answer.
+
+\begin{theorem}\label{th:main}
+The integer $Q=14131\cdot 2^{256}+1$ is prime. Let $G=\POm^+_{18}(Q)$ be the finite simple projective orthogonal group of split type. Then
+\[
+             231\in\omega(V(\Z G))\setminus\omega(G).
+\]
+\end{theorem}
+
+The missing order is squarefree. All three pairwise products of its prime factors occur in $G$. Two questions remain separate. Does every order $p^a q^b$ in the normalized units, with distinct primes $p,q$ and $a,b\ge2$, occur in the group? Is every normalized unit of prime-power order rationally conjugate to a group element? Section~\ref{sec:select} gives a terminating procedure for selecting a unit. We do not enumerate its integer coefficients in the group basis.
+
+\subsection{What the prime orders tell us}
+
+Kimmerle's prime graph question \cite{Kimmerle} asks for equality on products of two distinct primes. Hertweck \cite{Hertweck} proved in 2008 that for solvable $G$ every normalized torsion unit has a nonzero partial augmentation at some class of elements of its own order. Here the partial augmentation at a class $K$ is
+$\eps_K(\sum a_g g)=\sum_{g\in K}a_g$.
+The first Zassenhaus conjecture would give much more, namely conjugacy to a group element by a unit of $\Q G$. Eisele and Margolis \cite{EM} disproved that conjecture in 2018 for metabelian groups. Hertweck's theorem ensures that the orders in their examples occur in the groups.
+
+To see what changes at three primes, suppose a unit of order $n$ has partial augmentations supported on classes of orders dividing $n$, with zero coefficient at the identity. Write $s_d$ for the sum at order $d$. For $n=pq$, the equations
+\[
+          s_p+s_{pq}=s_q+s_{pq}=s_p+s_q+s_{pq}=1
+\]
+force $s_{pq}=1$. At $n=231$ the analogous equations admit the following solution, which we shall realize.
+\[
+\begin{array}{c|rrrrrrr}
+ d&3&7&11&21&33&77&231\\ \hline
+ s_d&0&21&-22&-21&22&1&0
+\end{array}
+\]
+For example, the sum at orders divisible by $7$ is $21-21+1=1$.
+
+Hanxuan Li's preprint \cite[Theorems~A--C]{Li} states the prime graph assertion, the sum one on elements with maximal $p$-part of the order, and the occurrence of orders $p^a r$ for distinct primes $p,r$ and $a\ge1$. Our earlier preprint \cite[Theorem~1 and Proposition~3]{PW} treats prime-order rational conjugacy and gives a classwise identity at exponent $n/p$. If $P_j$ sends a class to the class of its $j$th powers and acts on rows by summing over fibres, the identity reads
+\[
+               P_{n/p}\boldsymbol{\eps}(u)=\boldsymbol{\eps}(u^{n/p}),
+\]
+where $\boldsymbol{\eps}(u)$ denotes the entire row of partial augmentations.
+The data below satisfy both sets of conclusions. Neither preprint is used as a premise. The partial augmentation power property of Margolis and del R\'io \cite{MDR} asks for the corresponding equality at \emph{every} exponent. Our unit fails it at $7$ and $11$.
+
+Even the classwise conditions at $n/p$ and all the usual power congruences can hold for unrealizable data. In the example of \cite[\S8]{PW}, let $K_d$ in $S_8$ consist of one disjoint cycle of each prime length dividing $d$, for $d$ a proper divisor of $30$. Assign the corresponding point masses to the proper powers. On $K_2,K_3,K_5,K_6,K_{10},K_{15}$ the proposed row at order $30$ is
+$(2,-3,0,1,-2,3)$. The sign twist of the permutation representation would give trace
+\[
+                 2(-6)-3(5)+1(-3)-2(-1)+3(0)=-28
+\]
+in dimension eight. This is impossible for a finite-order operator. Our choice of an orthogonal group makes room for all three prime blocks in the natural dimension. The obstruction to their simultaneous occurrence is the sign of the quadratic form.
+
+\subsection{A single lattice for all powers}
+
+Put $n=231$, $\primes=\{3,7,11\}$, $T=\langle t\rangle$ cyclic of order $n$, and $\Gamma=G\times T$. On a copy of the left regular module, a commuting action of $t$ amounts to right multiplication by a unit $u$. Counting the diagonal entries of $a\mapsto s a u^j$ gives trace
+$|C_G(s)|\eps_{(s^{-1})^G}(u^j)$. We seek a $\Z\Gamma$-lattice free of rank one over $\Z G$ with character
+\begin{equation}\label{eq:theta}
+         \Theta(s,z)=|C_G(s)|\,w_{|z|}(s)
+           \qquad(s\in G,\ z\in T).
+\end{equation}
+Here $w_m(s)$ means the value of an integer row at the class of $s$. Its support will be stable under inversion.
+
+Section~\ref{sec:classes} gives the rows and proves the absence of order $n$ in $G$. The local construction in Section~\ref{sec:local} first realizes the traces where the external cyclic coordinate has nontrivial $p$-part. Removing projective summands over the product group then makes the remaining multiplicities small enough to fit into the regular module. Section~\ref{sec:cross} proves this estimate and supplies the fixed-space condition for integral descent. Sections~\ref{sec:def} and~\ref{sec:weyl} handle the field prime $Q$. Finally, in Section~\ref{sec:global} we obtain a rational module from permutation characters and apply the integral correction of Eisele and Margolis.
+
+\section{The orthogonal group and the signed rows}\label{sec:classes}
+
+\subsection{The obstruction from the quadratic form}
+
+Binary powering gives $3^{(Q-1)/2}\equiv-1\pmod Q$. For every prime divisor $r$ of $Q$ the order of $3$ modulo $r$ divides $Q-1$ and fails to divide $(Q-1)/2$. Hence $2^{256}\mid r-1$. Since $Q<(2^{256}+1)^2$, two prime factors, counted with multiplicity, are impossible. Also $Q>10^{80}$ and $Q\equiv53\pmod{924}$. In particular $Q\equiv1\pmod4$, and its orders modulo $3,7,11$ are $2,3,5$, respectively.
+
+We use the standard structure of the split orthogonal group over $\F_Q$ \cite{Carter,Taylor}. Even-dimensional nondegenerate spaces have signs $+$ and $-$, with $+$ denoting the split space. Signs multiply under orthogonal sum. On the split $18$-space the kernel of the spinor norm in $\SO$ is $\Omega$. The spinor norm of $-I$ is the square class of $(-1)^9$, which is trivial here. Thus
+\[
+                  G=\Omega/\{I,-I\}.
+\]
+Equivalently, $G$ is the quotient of $\Spin^+_{18}(Q)$ by its full center, of order four since $Q\equiv1\pmod4$. We use the simplicity theorem for the finite group of type $D_9$.
+
+\begin{proposition}\label{prop:absence}
+The group $G$ has no element of order $231$.
+\end{proposition}
+\begin{proof}
+An odd-order element of $G$ has exactly one odd-order lift to $\Omega$. Indeed, if its order is $m$, the $m$th powers of the two lifts are $I$ and $-I$. For $m\mid n$ the odd lift is semisimple. A primitive eigenvalue of order $d\mid m$ occurs with its $Q$-Frobenius orbit and the inverse orbit. Distinct inverse orbits give perfectly paired totally singular summands, hence a split space. Among nontrivial orbits only the order-three orbit is self-dual. One copy gives an anisotropic plane, since the split plane has special orthogonal group of order $Q-1$. With multiplicity $a$ the invariant hermitian form over $\F_{Q^2}$ diagonalizes, giving $a$ such planes.
+
+For each $d>1$ the orbit length is the order of $Q$ modulo $d$. We count the inverse orbit a second time only when it is distinct. This gives the following dimensions per copy.
+\[
+\begin{array}{c|rrrrrrr}
+ d &3&7&11&21&33&77&231\\ \hline
+ \text{Frobenius degree}&2&3&5&6&10&15&30\\
+ \text{Half-dimension}&1&3&5&6&10&15&30\\
+ \text{Sign}&-&+&+&+&+&+&+
+\end{array}
+\]
+For instance inversion is absent modulo $7$, so an order-$21$ orbit of degree six requires its distinct inverse. Each mixed order costs strictly more dimension than the sum of the separate prime costs. Reaching least common multiple $231$ in half-dimension nine therefore requires one copy of each prime block. They fill the space and have product of signs $-$. This contradicts the split form.
+\end{proof}
+
+\subsection{Conjugacy classes and powers}
+
+A label $k=(a,b,c)$ counts the order-$3$ planes, order-$7$ blocks and order-$11$ blocks. Write $k_p$ for the count at $p\in\primes$ and put
+\[
+                     e=9-a-3b-5c.
+\]
+All labels used below have $e\ge1$. Give the fixed space of dimension $2e$ the sign that makes the whole space split. Each prime block contains every nontrivial root of that prime order once. Such blocks exist by using multiplication by a primitive root on a field extension and the dual action on its dual for the paired blocks, and norm-one multiplication on the anisotropic plane for $3$. The resulting odd-order isometries lie in $\Omega$.
+
+\begin{lemma}\label{lem:classes}
+Each label specifies one $G$-class, distinct labels give distinct classes, and every such class is rational, that is, invariant under coprime powering. Taking the $p$th power for $p\in\primes$ replaces $k_p$ by zero.
+\end{lemma}
+\begin{proof}
+On each paired space choose a basis on one side and its dual on the other. On the self-dual space the hermitian form is unique up to isometry. This gives conjugacy in the full orthogonal group. Inside the centralizer, the fixed space provides a nondegenerate plane representing both square classes, by the split formula or surjectivity of the field norm. Reflections there have determinant $-1$ with either spinor class. Products of them allow both determinant and spinor norm of a conjugator to be corrected. Thus the conjugator may be taken in $\Omega$. Uniqueness of the odd lift preserves the distinctions in the quotient. The eigenvalue multisets give both power assertions, also after successive deletions.
+\end{proof}
+
+Rationality here is a property of the selected classes. For comparison, B\"achle, Caicedo, Jespers and Maheshwary \cite{BCJM} study actions of Galois groups on classes and characters of cut groups, where every generator of a cyclic subgroup is conjugate to a given generator or its inverse. Our $G$ fails even this weaker condition on some classes. For example, take eigenvalues $\xi,\xi^{-1}$ on one hyperbolic plane and the identity elsewhere, with $\xi$ of order $16$ in $\F_Q^\times$. This is a square in the split torus of $\SO$, so belongs to $\Omega$. Its cube has a different eigenvalue multiset from either the element or its inverse, and changing sign cannot reconcile their fixed-space dimensions.
+
+\subsection{The rows}\label{sec:rows}
+
+We write $\lab{abc}$ for $(a,b,c)$ and $[k]$ for unit mass at a label. All unspecified entries are zero. Six rows are point masses.
+\begin{equation}\label{eq:single}
+\begin{array}{c|rrrrrr}
+ m&1&3&7&11&33&77\\ \hline
+ w_m&[\zero]&[\lab{100}]&[\lab{010}]&[\lab{001}]&[\lab{101}]&[\lab{011}]
+\end{array}
+\end{equation}
+The two signed rows are given in Table~\ref{tab:rows}. For example, the coefficient $8$ at $\lab{220}$ in $w_{21}$ is replaced by $-3$ in $w_{231}$, a change of $-11$. Allowing multiples of the omitted prime on labels with two nonzero coordinates leaves freedom to meet the character inequalities. The single-coordinate coefficients then follow from the prime marginals.
+
+\begin{table}[htbp]
+\centering
+\caption{The signed rows, with one entry per conjugacy class.}\label{tab:rows}\smallskip
+\begin{tabular}{@{}crr@{\hspace{4em}}crr@{}}
+\toprule
+$k$&$w_{21}$&$w_{231}$&$k$&$w_{21}$&$w_{231}$\\
+\cmidrule(r){1-3}\cmidrule(l){4-6}
+$\lab{001}$ & 0 & $-22$ & $\lab{210}$ & $-4$ & $-4$\\
+$\lab{010}$ & 1 & 0 & $\lab{220}$ & 8 & $-3$\\
+$\lab{011}$ & 0 & 1 & $\lab{300}$ & $-1$ & $-4$\\
+$\lab{020}$ & $-1$ & 21 & $\lab{301}$ & 0 & 14\\
+$\lab{100}$ & 1 & 0 & $\lab{310}$ & 1 & $-10$\\
+$\lab{101}$ & 0 & 1 & $\lab{400}$ & 1 & 1\\
+$\lab{110}$ & 7 & 18 & $\lab{410}$ & $-1$ & $-1$\\
+$\lab{120}$ & $-7$ & $-18$ & $\lab{500}$ & 3 & 3\\
+$\lab{200}$ & $-4$ & 0 & $\lab{510}$ & $-3$ & $-3$\\
+$\lab{201}$ & 0 & 7 &&&\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{lem:rows}
+Each $w_m$ has mass one, is supported on classes of orders dividing $m$, and has $\norm{w_m}_1\le131$. Its identity coefficient is zero for $m>1$. For each prime $p\mid m$,
+\begin{equation}\label{eq:rows}
+ \sum_{k:\,k_p=j} w_m(k)=\begin{cases}1&j=1,\\0&j\ne1,\end{cases}
+ \qquad P_p w_m\equiv w_{m/p}\pmod p .
+\end{equation}
+The congruence holds also on each fibre obtained by fixing a different coordinate.
+\end{lemma}
+\begin{proof}
+Summation in \eqref{eq:single} and Table~\ref{tab:rows} gives the assertions on mass, support and marginals. The two signed rows have norms $43$ and $131$. For clarity, the only nonzero differences $(P_p w_m-w_{m/p})/p$ occur at $m=231$ and are
+\[
+\begin{array}{c|rrrrrrrrrrr}
+p\backslash k&\zero&\lab{001}&\lab{020}&\lab{110}&\lab{120}&\lab{200}&\lab{201}&\lab{220}&\lab{300}&\lab{301}&\lab{310}\\ \hline
+7&3&-3&0&0&0&-1&1&0&-2&2&0\\
+11&-2&0&2&1&-1&1&0&-1&1&0&-1
+\end{array}
+\]
+on the indicated labels and zero elsewhere. Deletion preserves the other coordinates, which proves the fibre assertion.
+\end{proof}
+
+Projection to the $p$-coordinate gives $P_{m/p}w_m=w_p$ exactly. In contrast, $P_{11}w_{231}$ has identity coefficient $-22$ and $P_7 w_{231}$ has identity coefficient $21$. The order-$21$ row has total one on classes of order $21$ and total zero at each smaller order. Replacing it by $[\lab{110}]$ would preserve these totals but violate the congruence at $\lab{010}$, where $P_{11}w_{231}$ has coefficient one.
+
+\section{Local realization by projective lattices}\label{sec:local}
+
+Fix a prime $p$. Write $R=\Z_p$ and let $\Bbbk$ be an algebraic closure of $\F_p$. Modules are left modules. A lattice is finite free over the coefficient ring. Put $\overline D=\Bbbk\otimes_R D$ for reduction and extension of scalars. We compute Brauer characters using a fixed identification of roots of unity of order prime to $p$ with their ordinary lifts. An element $s$ is $p$-regular if $p\nmid |s|$. Write $s_p$ for its $p$-part in the factorization into commuting elements of $p$-power and prime-to-$p$ order in $\langle s\rangle$.
+
+The goal at $p$ is a lattice with character \eqref{eq:theta} whose restriction to $G$ is $RG$. When $p\mid n$ the order-$p$ subgroup of $T$ cannot act freely on such a lattice. Indeed, the sums of $w_n$ at orders $n/p$ are $1,22,-21$ for $p=3,7,11$, respectively. Each gives a nonzero trace at some $(s,t)$ with $s$ $p$-regular. If the external order-$p$ subgroup acted freely, split the commuting $p'$-part of $(s,t)$ over an unramified extension. Each eigensummand would be projective, hence free, over the cyclic $p$-group ring. The nonidentity $p$-part would have trace zero on each. This also rules out $p$-adic conjugacy of the order-$p$ power of the unit to a group element, since right multiplication by such an element permutes the group basis freely.
+
+\subsection{An integer test for projective characters}
+
+For a finite group $J$, the characters of the lifted projective covers indexed by the simple $\Bbbk J$-modules vanish on $p$-singular elements. On the $p$-regular classes they form the basis dual to the irreducible Brauer characters for the pairing
+\[
+      (F,\varphi)_J=\frac1{|J|}\sum_{s\in J,\ p\nmid |s|}F(s)\varphi(s^{-1})
+\]
+by Brauer reciprocity and orthogonality \cite[Theorem~2.3.2]{HJLP}. Equivalently, the columns of the decomposition matrix are the ordinary multiplicity lists of the projective characters. Pairing with ordinary characters and using full column rank gives this duality. Consequently a class function supported on the $p$-regular elements is a virtual projective character if these coefficients are integers. Nonnegative coefficients give an actual projective, determined up to isomorphism by its character.
+
+We calculate in a splitting modular system and count all multiplicities over $\Bbbk$. Lists constant on residue-field Frobenius orbits descend to $R$. Indeed, $\F_pJ/\rad(\F_pJ)$ is a product of matrix rings over finite fields. Each simple over $\F_p$ splits into its Frobenius orbit, with each constituent occurring once. Idempotent lifting over the complete ring $RJ$ gives the covers, whose tops split in the same manner. This applies separately to the positive and negative parts of an invariant list. For a projective lattice $D$ the multiplicity of the cover indexed by $S$ is $\dim_{\Bbbk}\Hom_{\Bbbk J}(\overline D,S)$.
+
+\begin{lemma}[Cyclic integer test]\label{lem:test}
+Let $Y$ be cyclic of squarefree order $m$ prime to $p$. For $d\mid m$ take an integral row $v_d$ on rational $p$-regular classes of $J$ of orders dividing $d$. Suppose $P_r v_d\equiv v_{d/r}\pmod r$ for every prime $r\mid d$. For a simple $\Bbbk J$-module $S$ with Brauer character $\varphi_S$ and a linear character $\eta$ of $Y$, put
+\begin{equation}\label{eq:test}
+ A_d=\sum_{[c]} v_d(c)\varphi_S(c^{-1}),\qquad
+ b(S,\eta)=\frac1m\sum_{y\in Y}A_{|y|}\eta(y^{-1}),
+\end{equation}
+where $[c]$ runs through the supported classes. Then $b(S,\eta)$ are Frobenius-invariant integers. They are the projective cover multiplicities, with signs, for the virtual projective character
+\[
+                   (c,y)\longmapsto |C_J(c)|\,v_{|y|}(c)
+\]
+of $J\times Y$ over $R$.
+\end{lemma}
+
+\begin{proof}
+On a rational class the multiset of lifted eigenvalues is invariant under the cyclotomic Galois group, so each trace is a rational integer. In the cyclotomic integers the $r$th power of a sum of eigenvalues is congruent modulo $r$ to the sum of their $r$th powers. Fermat's theorem and contraction of $(r)$ to $\Z$ give $\varphi_S(c^{-1})\equiv\varphi_S(c^{-r})\pmod r$. The row congruence then gives $A_d\equiv A_{d/r}\pmod r$.
+
+By cyclicity and squarefreeness the sum of $\eta(y^{-1})$ over elements of order $d$ is the product over primes $r\mid d$ of $r-1$ if $\eta$ is trivial on the subgroup of order $r$, and $-1$ otherwise. Both factors are $-1$ modulo $r$. For each $r\mid m$ pair the terms at $d$ and $d/r$ for $r\mid d$ in the numerator of \eqref{eq:test}. The numerator is divisible by every such $r$, hence by $m$. The traces are fixed under Frobenius and the cyclic sums depend only on the kernel of $\eta$. Finally the centralizer factors cancel the class sizes in the projective pairing, giving precisely \eqref{eq:test}.
+\end{proof}
+
+If $p\nmid n$, take $J=G$, $Y=T$ and $v_d=w_d$. Nonnegativity of \eqref{eq:test} will then suffice. The projective $R\Gamma$-lattice restricts to a projective over $RG$ with the regular character, hence to $RG$ itself.
+
+\subsection{Retaining the primary component in a centralizer}
+
+Now let $p\mid n$. Write $T=P\times Y$ with $P=\langle x\rangle$ of order $p$, $m=|Y|=n/p$, and $E=G\times Y$. Apply Lemma~\ref{lem:test} to $J=G$ and the rows $w_d$ for $d\mid m$. Denote the multiplicities by $a(S,\eta)$. Assuming for now that these are nonnegative, write $W$ for the resulting projective $RE$-lattice with character $\Theta|_E$.
+
+Choose one representative $h$ from each $G$-class of $p$-parts occurring in the rows $w_{pd}$, including $1$. For $C=C_G(h)$ use the rows
+\begin{equation}\label{eq:central}
+           v^h_d(c)=w_{pd}(hc)\qquad(c\in C\text{ $p$-regular},\ d\mid m)
+\end{equation}
+on $C$, extended by zero elsewhere. The $C$-classes of $p$-regular elements correspond bijectively to $G$-classes with $p$-part conjugate to $h$. Indeed, any conjugator taking $hc$ to $hc'$ fixes $h$ by primary decomposition, and $C_C(c)=C_G(hc)$. On the support, $|c|\mid d$. To conjugate $c$ to a coprime power, power $hc$ by an exponent congruent to $1$ modulo $p$ and to the requested exponent modulo $|c|$. Rationality in $G$ provides a conjugator fixing $h$. This proves rationality of the $C$-class.
+
+For a prime $r\mid d$ restrict \eqref{eq:rows} to the fixed $p$-count. Taking $r$th powers preserves that count. The elements $h^r c^r$ and $hc^r$ are conjugate in $G$, since one may power the latter by a unit exponent congruent to $r$ modulo $p$ and to $1$ modulo $|c^r|$ within its rational class. Thus deletion on the labels induces precisely the power map on the $C$-classes. Lemma~\ref{lem:test} gives a virtual projective $V_h=V_h^+-V_h^-$ over $R[C\times Y]$, with the two terms obtained by separating signs of the multiplicities $b_h(U,\eta)$ for simple $\Bbbk C$-modules $U$. In particular,
+\begin{equation}\label{eq:bh}
+                      |b_h(U,\eta)|\le131\dim U
+\end{equation}
+by the row norms. For fixed $\eta$, over a splitting ring the two sign parts together are a summand of $131$ copies of the regular $C$-module. The cover of $U$ occurs $\dim U$ times in one regular module, and the two lists have disjoint support.
+
+\subsection{Implementing the signs}
+
+A negative multiplicity in the centralizer calculation must give a negative trace for every nonidentity element of $P$. The augmentation ideal $I$ of $RP$ has exactly this character there and has rank $p-1$. Extend both $V_h^\pm$ by letting $x$ act as the central element $h^{-1}$ of $C$. Inflate $I$ from $P$ and form the lattice
+\begin{equation}\label{eq:B}
+ B=\bigoplus_h\Ind_{C_G(h)\times Y\times P}^{\Gamma}
+          \bigl(V_h^+\oplus(V_h^-\otimes_R I)\bigr).
+\end{equation}
+
+\begin{lemma}\label{lem:trace}
+The restriction of $B$ to $E$ is projective. Its character agrees with $\Theta$ at all $(s,yx^i)$ with $i\not\equiv0\pmod p$.
+\end{lemma}
+\begin{proof}
+On restriction to $E$, each summand is induced from $C\times Y$ and the tensor factor simply contributes its rank. For the character at $(s,yx^i)$ a coset $gC$ must first satisfy $g^{-1}sg\in C$. The projective character on $C\times Y$ vanishes unless $g^{-1}sg\,h^{-i}$ is $p$-regular, or equivalently
+\[
+                          g^{-1}s_p g=h^i .
+\]
+The possible $h$ is unique by rationality, and for a match there is exactly one such coset since $C_G(h^i)=C$. Write $g^{-1}sg=h^ic$. The trace $-1$ on $I$ gives the signed difference and its value is
+\[
+        |C_C(c)|w_{p|y|}(hc)=|C_G(s)|w_{p|y|}(s).
+\]
+Indeed $hc$ and $h^ic$ are coprime powers of one another and are conjugate if either belongs to the support. This argument covers zero entries as well. If no $h$ matches, both traces vanish.
+\end{proof}
+
+\subsection{Removing projective summands over the product}
+
+The restriction of $B$ to $E$ can be much larger than $W$. We may remove $\Gamma$-projectives without changing any trace in Lemma~\ref{lem:trace}. To determine exactly what can be removed we use the top for $E$ with its commuting $P$-action.
+
+For a $\Bbbk P$-module $M$ write $\nu(M)$ for the sum of the dimensions of the Jordan blocks of $x-1$ of size less than $p$. Blocks of size $p$ are free. Thus $\nu$ is additive on direct sums, and $\nu(M^*)=\nu(M)$.
+
+\begin{lemma}[Projective removal]\label{lem:remove}
+Let $J$ be finite and let $D$ be an $R[J\times P]$-lattice projective over $RJ$. Split off a maximal projective $R[J\times P]$-summand, leaving $D_0$. For a simple $\Bbbk J$-module $S$ the multiplicity of its cover in $D_0|_J$ is
+\begin{equation}\label{eq:remove}
+              \nu\bigl(\Hom_{\Bbbk J}(\overline D,S)\bigr),
+\end{equation}
+where $P$ acts by precomposition with the inverse.
+\end{lemma}
+
+\begin{proof}
+Set $A=RJ/\rad(RJ)$ and take the $J$-top $D/\rad(RJ)D$. It is an $A[P]$-module. After extension to $\Bbbk$ its multiplicity spaces are dual to the Hom spaces in \eqref{eq:remove}. A free block in a multiplicity space gives a projective summand on this top. This statement descends to the prime field. In each matrix factor of $A$ the operator $x-1$ on the multiplicity space has nilpotent Jordan form already over the corresponding finite field. A block of length $p$ therefore yields a summand $U\otimes_{\F_p}\F_p P$ for a simple $A$-module $U$.
+
+Let $Q_U$ be the $RJ$-projective cover of $U$, and put $D'=Q_U\otimes_R RP$. This is projective over the product. Lift the inclusion of its $J$-top into the top of $D$ to a product map $i\colon D'\to D$ by projectivity. A left inverse on tops lifts to an $RJ$-map $j\colon D\to D'$ because $D$ is $RJ$-projective. The composite $ji$ is invertible by Nakayama's lemma and finite $R$-rank. Thus $i$ splits over $RJ$, in particular over $R$. A projective group lattice is injective for $R$-split injections, since the regular lattice is coinduced from $R$ and the assertion passes to summands. Hence $i$ splits over $R[J\times P]$.
+
+Conversely, a projective product summand contributes only free blocks to the multiplicity spaces, as one sees on the regular product module. Repeating the splitting until none remains proves \eqref{eq:remove}.
+\end{proof}
+
+Apply Lemma~\ref{lem:remove} with $J=E$ to $B$, writing $B_0$ for the remainder and $d(S,\eta)$ for its $E$-cover multiplicities at $S\otimes\eta$. A removed summand contributes zero at nonidentity $P$-coordinates and changes each $E$-multiplicity by a multiple of $p$. For $h\ne1$ define $f_h(S)=\nu(S|_{\langle h\rangle})$, identifying $x$ with $h$.
+
+\begin{proposition}\label{prop:cost}
+For every $S,\eta$ we have
+\begin{align}
+ d(S,\eta)&\le(p-1)\left(|b_1(S,\eta)|+131\sum_{h\ne1} f_h(S)\right),\label{eq:cost}\\
+ d(S,\eta)&\equiv a(S,\eta)\pmod p.\label{eq:refill}
+\end{align}
+For $S=\one$ one has $d(\one,\eta)=a(\one,\eta)$. If $a(S,\eta)\ge d(S,\eta)$ for all $S,\eta$, there exists an $R\Gamma$-lattice of character $\Theta$ free of rank one on $RG$.
+\end{proposition}
+
+\begin{proof}
+For each summand in \eqref{eq:B}, before tensoring with $I$, Frobenius reciprocity on $E$ identifies the relevant Hom space with
+\[
+          \Hom_{\Bbbk C}\bigl((\overline{V_h^\pm})_\eta,S|_C\bigr).
+\]
+Precomposition with $x^{-1}$ acts by $h$ on $S$, since $x$ acts as $h^{-1}$ on the source. The two spaces together are a $P$-summand of $131$ copies of $S|_{\langle h\rangle}$ for $h\ne1$, by \eqref{eq:bh}. Indeed the splitting maps on the sources are $C$-linear and commute with $h$. This argument requires no semisimplicity of $S|_C$.
+
+The negative part has the additional tensor factor $\overline I^*$. A free $\Bbbk P$-module tensored diagonally with any module stays free, by transporting a basis in the second factor along the regular basis in the first. Hence the nonfree dimension grows by at most $p-1$. For $h=1$ the dimension before this tensor is exactly $|b_1(S,\eta)|$. Summing gives \eqref{eq:cost}. When $S=\one$, the marginal in \eqref{eq:rows} makes $b_h(\one,\eta)$ equal to one for count one and trivial $\eta$, and zero otherwise. The only multiplicity space is a trivial line. The masses of $w_d$ give the same list for $a(\one,\eta)$.
+
+To prove \eqref{eq:refill}, restrict \eqref{eq:B} to $E$ and reduce its projective multiplicities modulo $p$. Since $p-1\equiv-1$, the resulting list is that of the sum of the induced virtual differences. Pairing by restriction of the Brauer character gives
+\[
+ d(S,\eta)\equiv\frac1m\sum_{y\in Y}\eta(y^{-1})
+       \sum_h\sum_{[c]\text{ in }C_G(h)}
+          w_{p|y|}(hc)\,\varphi_S(c^{-1})\pmod p,
+\]
+where the inner sum is over $p$-regular classes. On the support $c$ is conjugate to $(hc)^p=c^p$ by rationality of its $C_G(h)$-class. The two inner sums are thus the row pairing for $P_p w_{p|y|}$. Equation~\eqref{eq:rows} and $p\nmid m$ give the desired congruence, since the removed multiplicities are multiples of $p$.
+
+If $d\le a$ entrywise, take the $RE$-projective $D$ with the nonnegative Frobenius-invariant list $(a-d)/p$. The lattice
+\[
+                          B_0\oplus(D\otimes_R RP)
+\]
+has $E$-restriction isomorphic to $W$. The new summand vanishes in character on all previously prescribed traces. This realizes \eqref{eq:theta}, and restriction to $G$ gives the regular projective $RG$.
+\end{proof}
+
+\section{Small traces and free summands in cross characteristic}\label{sec:cross}
+
+Put $\delta=10^5/Q$. Here a character in positive characteristic means a Brauer character, evaluated only on regular elements for that characteristic.
+
+\begin{proposition}\label{prop:cross}
+Let $S$ be a nontrivial simple $G$-module over an algebraically closed field of characteristic different from $Q$, allowing characteristic zero. Write $D=\dim S$.
+\begin{enumerate}
+\item At every nonidentity label in the rows or obtained by deletion, the character has absolute value at most $\delta D$ whenever defined.
+\item In characteristic $p\mid n$, each nonidentity $p$-part $h$ of such a label satisfies $f_h(S)\le\delta D$.
+\end{enumerate}
+\end{proposition}
+
+The same weight-space decomposition gives both estimates. A moved orbit of weight spaces contributes zero trace at a regular element. For an element of order equal to the coefficient characteristic it contributes a free cyclic summand. We first bound the zero weight uniformly.
+
+\subsection{A bound from the root subgroups}
+
+Use a hyperbolic basis $e_i$, $i=\pm1,\ldots,\pm9$, with opposite indices paired by the symmetric form $(\, ,\, )$. For distinct nonopposite indices $i,j$ consider the root subgroup $X_{ij}$ consisting of the transformations
+\[
+       v\longmapsto v+a\bigl((v,e_i)e_j-(v,e_j)e_i\bigr),
+                         \qquad a\in\F_Q .
+\]
+Interchanging $i,j$ gives the same subgroup. These $144$ subgroups generate $\Omega$ by root subgroup generation for the split group \cite{Carter,Taylor}. They map injectively to $G$ and we use the same notation for their images.
+
+Join pairs sharing one index when the three indices have distinct absolute values. This graph is connected. The pairs are edges of the complete multipartite graph with nine parts $\{i,-i\}$. Its line graph is connected, and a step with opposite unshared endpoints can be replaced by two steps through an unused absolute index.
+
+For adjacent subgroups $X,X'$ the product $XX'$ is an additive plane. The two nilpotent parts in the displayed formula have zero product in either order. The special linear group on the two unshared basis directions, acting contragrediently on their duals, lies in $\Omega$ by elementary generation. It fixes the shared direction and acts transitively on the nonzero dual vectors of this plane. Since $Q$ is prime, this gives transitivity on the nontrivial additive characters. The restriction of $S$ to the plane splits into weight spaces, and all nontrivial weights have the same multiplicity. Consequently
+\[
+          \dim S^X-\dim S^{XX'}\le D\,\frac{Q-1}{Q^2-1}
+                                =\frac{D}{Q+1}.
+\]
+Root a spanning tree at $X$. Intersect the fixed spaces successively, taking each parent before its children. The current intersection lies inside the parent's fixed space, so a new child costs at most $D/(Q+1)$ dimensions. The final intersection is $S^G=0$. Thus
+\begin{equation}\label{eq:root}
+                         \dim S^X\le\frac{143D}{Q+1}.
+\end{equation}
+This applies to the root direction of any independent orthogonal singular pair. Witt extension carries the pair to a basis pair, and a nondegenerate plane perpendicular to the target pair supplies the determinant and spinor corrections.
+
+\subsection{The moving weight spaces}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cross}]
+Let $s$ be a representative of a nonidentity label. We choose an abelian $Q$-subgroup normalized by $s$ and bound the dimension of the sum of the weight spaces whose characters it fixes.
+
+If there is a $7$- or $11$-block, let $U$ be one of the two irreducible totally singular spaces in that block, of dimension $3$ or $5$. The alternating maps $U^*\to U$, acting by upper unitriangular matrices on $U\oplus U^*$, give the additive group of $\bigwedge^2 U$. It contains a root subgroup. The eigenvalues of $s$ on $\bigwedge^2 U$ are products of two eigenvalues on $U$. No two are inverses, since the Frobenius orbit on $U$ is disjoint from its inverse. Thus only the zero additive character is fixed, and its weight space satisfies \eqref{eq:root}.
+
+It remains to consider a pure $3$-label. There are at most five planes of order three, so the fixed space has dimension at least eight. Choose a hyperbolic pair $e,f$ in it with $(e,f)=1$ and let $V=\langle e,f\rangle^\perp$ of dimension $16$. The unipotent radical of the line stabilizer of $e$ is the additive group of $V$. Its element indexed by $v\in V$ fixes $e$ and acts by
+\[
+     w\longmapsto w-(w,v)e\quad(w\in V),\qquad
+     f\longmapsto f+v-\tfrac12(v,v)e .
+\]
+These transformations compose by addition, have odd order and contain root subgroups. Conjugation by $s$ acts on the parameters as $s|_V$. The form identifies the additive characters with vectors of $V$, after fixing a nontrivial additive character of $\F_Q$.
+
+Multiplicities are constant on each $\Omega(V)$-orbit. This group is transitive on nonzero vectors of any given norm by Witt extension and the two corrections on a perpendicular nondegenerate plane, available also for an isotropic target. Each orbit has at least $(Q-1)Q^{14}$ vectors. In one hyperbolic pair of coordinates take the first nonzero, choose the remaining fourteen coordinates freely and solve for the second in the pair. The fixed space of $s$ on $V$ has dimension at most $14$, so in each nonzero orbit the fixed proportion is at most $1/(Q-1)$. Including the zero weight, the total dimension on fixed weights in either construction is bounded by
+\[
+                    D\left(\frac{143}{Q+1}+\frac1{Q-1}\right)<\delta D .
+\]
+
+On a moved orbit of length $l>1$ at a regular $s$, diagonalize $s^l$ on one space. Each eigenvector generates a string with all $l$th roots of its return eigenvalue as eigenvalues. Their ordinary lifts sum to zero. If $s$ instead has order $p$ in characteristic $p$, the moved orbit has length $p$. Transporting a basis around it gives a free module. The primary labels required in the second assertion are themselves obtained by deletion. This proves both bounds.
+\end{proof}
+
+\subsection{The local and ordinary consequences}
+
+\begin{corollary}\label{cor:cross}
+For every $p\ne Q$ there is a $\Z_p\Gamma$-lattice of character $\Theta$ free of rank one over $\Z_pG$. Moreover,
+\[
+                      \langle\Theta,\chi\otimes\one_T\rangle_\Gamma>0
+                 \qquad(\chi\in\operatorname{Irr}_{\C}(G)).
+\]
+\end{corollary}
+\begin{proof}
+For $p\nmid n$ the identity term in \eqref{eq:test} contributes $D/n$. Each other row avoids the identity of $G$ and has norm at most $131$. Thus for $S$ nontrivial the coefficient is at least $D(1/n-131\delta)>0$. For $S$ trivial the row sums give precisely the trivial character of $T$.
+
+For $p\mid n$ the same argument on $Y$ gives $a(S,\eta)\ge D(1/m-131\delta)$ for nontrivial $S$. At $h=1$ in \eqref{eq:central}, even the row for $y=1$ avoids the identity. Thus $|b_1(S,\eta)|\le131\delta D$. There are at most five nonzero counts for each $p$. By \eqref{eq:cost},
+\[
+        d(S,\eta)\le 6\cdot131(p-1)\delta D
+                     <D(1/m-131\delta)\le a(S,\eta).
+\]
+For the trivial simple the equality in Proposition~\ref{prop:cost} applies. This proves the lattice assertion. Finally the characteristic-zero argument gives the lower bound $\chi(1)(1/n-131\delta)$ for nontrivial $\chi$, and the pairing is one for the trivial character.
+\end{proof}
+
+\section{Simple modules in defining characteristic}\label{sec:def}
+
+At $p=Q$ we need nonnegative coefficients in \eqref{eq:test} for $J=G$ and $Y=T$. Here some small representations have large character ratios on the chosen classes. We first identify the weights relevant to the quotient. We then treat all weights outside the open bottom alcove without using a formula for their simple characters.
+
+\subsection{The root lattice and the bottom alcove}
+
+Inflate a simple module $S$ to $\Spin^+_{18}(Q)$. By Steinberg's restriction theorem \cite[Theorem~2.3]{Luebeck}, it is the restriction of a simple rational module $L(\lambda)$ for the split simply connected algebraic group of type $D_9$, with $0\le\pair{\lambda}{\alpha_i^\vee}<Q$ at every simple root. The entire algebraic center of order four is rational and acts trivially, so $\lambda$ lies in the root lattice. In orthonormal coordinates this means
+\[
+       \lambda_1\ge\cdots\ge\lambda_8\ge|\lambda_9|,\qquad
+       \lambda\in\Z^9,\qquad \sum_i\lambda_i\equiv0\pmod2 .
+\]
+The roots are $\pm e_i\pm e_j$ for $i<j$, with the positive roots $e_i\pm e_j$. Roots and coroots coincide. Write
+\[
+       \rho=(8,7,6,5,4,3,2,1,0),\qquad \theta=(1,1,0,\ldots,0)
+\]
+for the half sum of the positive roots and the highest root.
+
+The restriction on the center matters. For instance, on the odd lifts to $\Omega$ take the fifth exterior power of the natural module. Its trace at $k$ is the coefficient of $X^5$ in
+\[
+              (1+X)^{2e}\prod_{p\in\primes}
+                       \left(\frac{1+X^p}{1+X}\right)^{k_p}.
+\]
+In order of increasing divisor, the traces are
+$(8568,3108,462,21,273,6,0,174)$. For a character of $T$ of order three, \eqref{eq:test} gives $-3696/231=-16$. This test on the covering group is inadmissible on $G$, since $-I$ acts as $-1$ on this exterior power.
+
+We use two standard results on rational modules \cite[Parts I and II]{Jantzen}. Since $Q$ is prime, the restricted simple $L(\lambda)$ is simple for the first Frobenius kernel, equivalently for the restricted enveloping algebra of the Lie algebra via the distribution algebra of that kernel. If $\pair{\lambda+\rho}{\theta}<Q$, the linkage principle gives simplicity of the Weyl module. Its formal character is given by the Weyl formula, and evaluation at ordinary lifts of the torus eigenvalues gives the Brauer character. Section~\ref{sec:weyl} treats this case.
+
+\subsection{Weights near zero modulo the field prime}
+
+\begin{proposition}\label{prop:large}
+If $\pair{\lambda+\rho}{\theta}\ge Q$, then at every nonidentity label $s$ one has $|\varphi_S(s)|<10^{-6}\dim S$. All coefficients in \eqref{eq:test} are then positive.
+\end{proposition}
+
+Give a torus weight $\mu$ of $L(\lambda)$ probability $\dim L(\lambda)_\mu/D$, where $D=\dim L(\lambda)$. Write $|u|_Q$ for the distance from an integer $u$ to $Q\Z$. Fix
+\[
+               H=10^{10},\quad J=10^{23},\quad K=10^{36},\quad M=10^{52}.
+\]
+The purpose of the first three thresholds is to pass from a small pairing at a single root to simultaneous small pairings at all roots. The fourth counts independent shifts out of that set.
+
+\begin{lemma}\label{lem:strings}
+For roots $\alpha,\beta$ with $|\pair{\alpha}{\beta}|=1$ and positive integers $L,N<Q/2$,
+\begin{equation}\label{eq:strings}
+ \Pr\bigl(|\pair{\mu}{\alpha}|_Q\le L,\ |\pair{\mu}{\beta}|_Q>N\bigr)
+                  \le\frac{2L+1}{N}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Restrict to the rank-one subgroup $\SL_2$ for $\beta$ and the connected centralizing subtorus in the maximal torus. Their tori cover the full torus by an isogeny. Passing to composition factors preserves weight multiplicities. Each factor has an $\SL_2$ simple and a central torus character. By the tensor product theorem \cite[Theorem~2.2]{Luebeck} for $\SL_2$, the lowest base-$Q$ digit $a$ of its highest weight contributes the symmetric power of degree $a<Q$. The higher digits shift the root steps by multiples of $Q$. Fixing the weights in those digits partitions the multiset into strings with consecutive steps $\beta$ indexed by $0\le i\le a$, with $\beta$-pairings congruent to $-a,-a+2,\ldots,a$ modulo $Q$.
+
+A string contributing to \eqref{eq:strings} has $a>N$. Along it the $\alpha$-pairings change by $\pm1$, so they are distinct modulo $Q$. At most $2L+1$ places qualify. Summation over the strings gives the bound.
+\end{proof}
+
+Let $\mathcal B$ denote the event $|\pair{\mu}{\beta}|_Q\le K$ for all roots $\beta$. Up to sign any two roots are at distance at most two in the graph with adjacency $|\pair{\alpha}{\beta}|=1$. For disjoint index pairs choose one index from each. For two orthogonal roots with the same index pair use one of these indices and a new one. Starting at $\alpha$, apply \eqref{eq:strings} along a path to each root with thresholds $H,J,K$. The union bound gives
+\begin{equation}\label{eq:union}
+ \Pr\bigl(|\pair{\mu}{\alpha}|_Q\le H\bigr)
+ \le \Pr(\mathcal B)+144\left(\frac{2H+1}{J}+\frac{2J+1}{K}\right).
+\end{equation}
+
+\begin{lemma}\label{lem:inject}
+Under the hypothesis of Proposition~\ref{prop:large},
+\begin{equation}\label{eq:mass}
+                          \Pr(\mathcal B)\le\frac{144(2K+1)}{M}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose a nonzero root vector $E_\beta$ for each of the $144$ roots. For each $1\le j\le M$ the map
+\[
+ L(\lambda)_\mu\longrightarrow\bigoplus_\beta L(\lambda)_{\mu+j\beta},
+                   \qquad v\longmapsto(E_\beta^j v)_\beta
+\]
+is injective. To see this, suppose all $E_\beta^j$ kill a common nonzero $v$ in the indicated weight space. The Lie submodule generated by $v$ is then spanned by ordered root monomials with each exponent less than $j$, applied to $v$. Indeed, move toral factors to the right, where they act by scalars, and order the root factors. Each commutator has shorter word length. If an ordered word has $j$ copies of a root vector, move those copies to the far right. The main term kills $v$, and all commutator terms are covered by induction on word length.
+
+Each root operator shifts the actual algebraic torus weight by its root. Since $\max_\beta|\pair{\rho}{\beta}|=15$, the $\rho$-pairings of the resulting weights are within $144\cdot15(j-1)$ of $\pair{\mu}{\rho}$. Simplicity for the restricted enveloping algebra forces this span to contain the highest weight and its longest Weyl group translate. Their pairings with $\rho$ are opposite and
+\[
+          \pair{\lambda}{\rho}\ge\lambda_1+\lambda_2\ge Q-15
+                                 >144\cdot15M.
+\]
+They cannot both lie in that interval. This proves injectivity.
+
+Sum the resulting dimension inequalities over $\mu$ in $\mathcal B$ and $1\le j\le M$. For a given output weight $\gamma$ and root $\beta$, a contributing $j$ must satisfy $|\pair{\gamma}{\beta}-2j|_Q\le K$. The residues are distinct because $2M<Q$. Thus at most $2K+1$ values of $j$ contribute. Dividing by $MD$ proves \eqref{eq:mass}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:large}]
+Take a maximal torus containing the odd-order lift of $s$ to the simply connected group. Some root $\alpha$ has $\alpha(s)\ne1$, since the lift is noncentral. In the strings for $\alpha$, the total relative multiplicity of strings with $a\le H$ is bounded by \eqref{eq:union}. On a longer string the lifted eigenvalues form a geometric progression with nontrivial ratio of order dividing $231$. Removing complete periods leaves a sum of absolute value at most $231$. There are at most $D/H$ long strings. It follows that
+\[
+ \frac{|\varphi_S(s)|}{D}\le\frac{231}{H}
+       +144\left(\frac{2H+1}{J}+\frac{2J+1}{K}+\frac{2K+1}{M}\right)
+       <10^{-6}.
+\]
+The coefficient at any $\eta$ is at least $D(1/231-131\cdot10^{-6})>0$ by \eqref{eq:test}.
+\end{proof}
+
+\section{Weyl characters on the selected classes}\label{sec:weyl}
+
+We prove the required inequalities for the ordinary type $D_9$ Weyl character of \emph{every} dominant weight in the root lattice. The proof uses two forms of the Weyl formula. One gives exact integer values at repeated eigenvalues. The other bounds the normalized character by a convex function of the gaps between successive parts of the weight.
+
+Write $\ell=(\lambda_1,\ldots,\lambda_8,|\lambda_9|)$, a weakly decreasing partition of even size with trailing zeros allowed. Put $b=\ell+\rho$ and, for any length $s$, set
+\[
+  \rk{s}=(s-1,s-2,\ldots,0),\qquad
+  V(x)=\prod_{i<j}(x_i-x_j),\qquad
+  D(x)=\prod_{i<j}(x_i^2-x_j^2).
+\]
+In particular $\rho=\rk{9}$ and the dimension is $D(b)/D(\rho)$. Let $F_k(b)$ denote the character at label $k$. We justify the independence of the last sign below. For $A=(A_3,A_7,A_{11})\in\{0,1\}^3$, let $A_p=1$ indicate that $\eta$ is nontrivial on the subgroup of order $p$. Put
+\begin{equation}\label{eq:N}
+ R_m(A)=\prod_{p\mid m}\bigl(p-1-pA_p\bigr),\qquad
+ N_A(b)=\sum_{m\mid n}R_m(A)\sum_k w_m(k)F_k(b).
+\end{equation}
+The product is over primes. In the bottom alcove $N_A(b)/231$ is the multiplicity in \eqref{eq:test}, since the classes are inversion-stable.
+
+\begin{proposition}\label{prop:weyl}
+For every dominant root-lattice weight of type $D_9$ and every $A\in\{0,1\}^3$ one has $N_A(b)\ge0$.
+\end{proposition}
+
+\subsection{Evaluation at a singular torus element}
+
+Write the eigenvalue pairs on the natural space as $z_j,z_j^{-1}$, using ordinary lifts, and put $y_j=z_j+z_j^{-1}$. At least one $y_j$ equals $2$. Define
+\[
+          P_0(X)=2,\qquad P_1(X)=X,\qquad
+          P_{a+1}(X)=X P_a(X)-P_{a-1}(X).
+\]
+Here $P_a$ denotes a polynomial. Then $P_a(z+z^{-1})=z^a+z^{-a}$ and
+\begin{equation}\label{eq:det}
+                 F_k(b)=\frac{\det(P_{b_i}(y_j))_{i,j=1}^9}
+                              {\det(P_{\rho_i}(y_j))_{i,j=1}^9},
+\end{equation}
+with the quotient taken by continuity at repetitions.
+
+Indeed, in the type $D$ alternant summing over even sign choices gives half the sum of the determinants with entries $z_j^{b_i}+z_j^{-b_i}$ and $z_j^{b_i}-z_j^{-b_i}$. The latter determinant is zero in the denominator because $\rho_9=0$. In the numerator one can factor $z_j-z_j^{-1}$ from column $j$ of the minus determinant. The remaining entries are polynomials in $y_j$, so the remaining determinant is divisible by the Vandermonde in the $y_j$. Even after cancellation of this Vandermonde, the factor at a fixed pair kills the minus determinant. This proves \eqref{eq:det} for either sign of $\lambda_9$.
+
+The monic polynomial with roots $y_j$, with multiplicities, is
+\begin{align*}
+ f_k(X)&=(X-2)^e\prod_{p\in\primes} f_p(X)^{k_p},\\
+ f_3(X)&=X+1,\qquad f_7(X)=X^3+X^2-2X-1,\\
+ f_{11}(X)&=X^5+X^4-4X^3-3X^2+3X+1 .
+\end{align*}
+Indeed $z^{(p-1)/2} f_p(z+z^{-1})=1+z+\cdots+z^{p-1}$. Reduce each polynomial in \eqref{eq:det} modulo $f_k$ and take the determinants of the coefficient rows in ascending monomial order. For distinct $y_j$ this cancels the common evaluation matrix. The denominator determinant in coefficient coordinates is $2$, since $P_0=2$, the other polynomials are monic and row reversal has sign $(-1)^{36}$. Monic remainders are polynomial in the coefficients of $f_k$, so the identity extends to repeated roots. This gives exact evaluation without division by a vanishing determinant.
+
+\subsection{Bounding the singular alternant}
+
+Fix a nonidentity label $k$ and a representing torus element $g$. There are $e$ zero angles. For each prime $p$ with $k_p>0$ there are $l_p=(p-1)/2$ distinct angles $2\pi j/p$, $1\le j\le l_p$, each repeated $k_p$ times. A zero coordinate allows an angle to be reversed while preserving sign parity. List the nonempty nonzero angle blocks with sizes $h_1,\ldots,h_s$, distinguishing blocks even when their sizes agree.
+
+The roots with $\alpha(g)=1$ form a subsystem $\Phi_0$ of type $D_e$ on the zero block and $A_{h_j-1}$ on each other block, with no roots for a block of size one. Put
+\[
+            B_k=\prod_{\alpha>0,\ \alpha(g)\ne1}|1-\alpha(g)|.
+\]
+Its square is the integer
+\begin{equation}\label{eq:B2}
+        B_k^2=\prod_{p\in\primes}
+              p^{\,2e k_p+\binom{k_p}{2}+(l_p-1)k_p^2}.
+\end{equation}
+To verify the formula, a zero and a nonzero coordinate give two positive roots of equal modulus in the product. Over the distinct angles of one prime the product of $|1-z|^2$ is $p$, giving the first exponent. Within a repeated nonzero angle only sums of two coordinates contribute, and squaring permutes the inverse pairs. This gives the second exponent. For distinct angles the two positive-root factors multiply in modulus to $|y_i-y_j|$. The absolute discriminants of $f_3,f_7,f_{11}$ are $1,7^2,11^4$, and their pairwise resultants have absolute value one, by the coefficient determinants of these three polynomials. This gives the third exponent and no mixed factors.
+
+Partition the nine indices into labelled sets $I_0,I_1,\ldots,I_s$ of sizes $e,h_1,\ldots,h_s$, respectively. For a subset $I$ write $b_I$ in the original decreasing order. Define
+\[
+                 L(x)=\sum_{\sigma_i=\pm1}|V((\sigma_i x_i)_i)|.
+\]
+Empty products equal one.
+
+\begin{lemma}\label{lem:major}
+The normalized absolute value $|F_k(b)|D(\rho)/D(b)$ is at most
+\begin{equation}\label{eq:U}
+ U_k(b)=
+ \frac{D(\rho)\displaystyle\sum_{(I_0,\ldots,I_s)}
+                   D(b_{I_0})\prod_{j=1}^s L(b_{I_j})}
+ {D(b)D(\rk{e})\lfloor B_k\rfloor\displaystyle\prod_{j=1}^s V(\rk{h_j})}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $W$ be the type $D_9$ Weyl group and $W_0$ the Weyl group of $\Phi_0$. Approach $g$ along $g\exp(tH)$ for generic regular $H$. With the action $w(b)$, group the numerator terms into the \emph{right cosets} $W_0w$. The subsystem group acts on the left. The phase at $g$ is constant on each coset because the subsystem reflections change a weight by multiples of roots taking value one at $g$.
+
+For $v=w(b)$ the remaining alternating sum on a coset, up to the common phase and sign, is
+\[
+                  \sum_{u\in W_0}\det(u)\exp(t\pair{u(v)}{H}).
+\]
+Write $r=|\Phi_0^+|$ and $\rho_0=\frac12\sum_{\alpha\in\Phi_0^+}\alpha$. Each coefficient in this expansion is alternating in both $v$ and $H$. It is therefore divisible in each variable by the product of the positive root forms of $\Phi_0$. The terms of degrees below $r$ vanish. At degree $r$ the two products determine the coefficient up to a constant, found by substituting $\rho_0$ and using the subsystem denominator formula. After division by the leading term of the vanishing denominator factors the contribution in modulus is
+\[
+                      \prod_{\alpha\in\Phi_0^+}
+                      \frac{|\pair{v}{\alpha}|}{\pair{\rho_0}{\alpha}}.
+\]
+The other denominator factors have total modulus $B_k$.
+
+On the zero block this product is $D(b_{I_0})/D(\rk{e})$. On each other block it is the absolute signed Vandermonde divided by $V(\rk{h_j})$, since the type $A$ half sum differs from $\rk{h_j}$ by a constant vector. The cosets specify the index sets and all signs on the nonzero blocks. Sign parity on the zero block is then determined, and its even sign changes and permutations have already been factored out. This holds also at $e=1$. The count is
+\[
+                       \frac{2^{9-e}9!}{e!\prod_j h_j!}=[W:W_0].
+\]
+Taking absolute values, replacing $B_k$ by its positive integer floor, and dividing by the dimension proves \eqref{eq:U}.
+\end{proof}
+
+\subsection{Nine evaluations outside an open simplex}
+
+Put $\ell_{10}=0$ and let $x_i=\ell_i-\ell_{i+1}$. Regard these gaps as independent nonnegative real variables, so $b_i=9-i+\sum_{j=i}^9 x_j$. Expanding the sign sums in \eqref{eq:U}, every absolute signed difference in the numerator cancels one of the factors in
+\[
+                     D(b)=\prod_{i<j}(b_i-b_j)(b_i+b_j).
+\]
+A pair on the zero block cancels both. Each remaining factor is a positive affine function with nonnegative gap coefficients. Its reciprocal is nonincreasing in each coordinate. The logarithm of a reciprocal product is a sum of negative logarithms of positive affine functions, so the product is log-convex and hence convex. Summing gives both monotonicity and convexity for $U_k$ and for
+\[
+       U(x)=\sum_{k\ne\zero}U_k(b)\sum_{m\mid n}R_m(0)|w_m(k)|.
+\]
+Here $R_m(0)=\prod_{p\mid m}(p-1)\ge|R_m(A)|$. Only $w_1$ uses the identity, so
+\begin{equation}\label{eq:lower}
+                       \frac{N_A(b)}{D(b)/D(\rho)}\ge1-U(x).
+\end{equation}
+
+Choose $c=(87,18,9,6,4,3,3,3,3)$. Table~\ref{tab:bounds} gives the nine evaluations, using rational arithmetic and the integer square root of \eqref{eq:B2}. To compute the sum in \eqref{eq:U}, choose $h_1$ entries from $b$, multiply their $L$ by the sum for the remaining entries and blocks, and sum over these choices. With no nonzero blocks left, return $D$ of the remaining tuple. Thus equal block sizes still correspond to separate choices.
+
+\begin{table}[htbp]
+\centering
+\caption{Evaluation of the majorant at $x=c_i e_i$.}\label{tab:bounds}\smallskip
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}crrrrrrrrr@{}}
+\toprule
+$i$&1&2&3&4&5&6&7&8&9\\
+$c_i$&87&18&9&6&4&3&3&3&3\\
+\midrule
+$\lfloor10^6U\rfloor$&989062&952559&800900&526677&508488&494851&209413&275508&534327\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+If $\tau=\sum_i x_i/c_i\ge1$, then $x/\tau$ is a convex combination of the nine points $c_i e_i$ with coefficients $x_i/(\tau c_i)$. Hence
+\[
+              U(x)\le U(x/\tau)\le\sum_i\frac{x_i}{\tau c_i} U(c_i e_i)
+                           <\frac{989063}{10^6}<1.
+\]
+This covers the boundary as well as the unbounded region.
+
+\subsection{The finite calculation}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:weyl}]
+By \eqref{eq:lower} only $\tau<1$ remains. Multiply the inequality by $1044$, the least common multiple of the $c_i$. Starting with remaining budget $B=1044$ and $i=9$, take each integer
+\[
+              0\le x_i\le\left\lfloor\frac{B-1}{1044/c_i}\right\rfloor,
+\]
+set $\ell_i=x_i+\ell_{i+1}$ and recurse at $i-1$ with budget $B-(1044/c_i)x_i$. At $i=0$ retain even $|\ell|=\sum_i\ell_i$. This enumerates every eligible partition once. The $10\,187$ resulting partitions require polynomials only up to index $94$, since $\sum_i x_i<87$.
+
+For each partition compute the $20$ determinants in \eqref{eq:det} by the remainder recurrence above and divide by $2$, checking the value at $\zero$ against $D(b)/D(\rho)$. Form the eight row traces and multiply them by the eight rows $(R_m(A))_{m\mid n}$ of \eqref{eq:N}. The $81\,496$ resulting integers are nonnegative multiples of $231$. The dimension check on the multiplicities is
+\[
+       \sum_{A\in\{0,1\}^3}\frac{N_A(b)}{231}
+                   \prod_{p:\,A_p=1}(p-1)=\frac{D(b)}{D(\rho)}.
+\]
+For $|\ell|>2$ in this range the minimum of $N_A(b)/(D(b)/D(\rho))$ is $211/1235$, attained at $(3,3,2)$. For the smaller partitions the multiplicities per character of the indicated order are
+\[
+\begin{array}{c|r|rrrrrrrr}
+  \ell &\dim&1&3&7&11&21&33&77&231\\\hline
+  0&1&1&0&0&0&0&0&0&0\\
+  (1,1)&153&9&0&2&4&1&1&1&0\\
+  (2)&170&8&1&3&5&1&1&1&0
+\end{array}
+\]
+These computations, implemented in the companion script, prove the remaining inequalities.
+\end{proof}
+
+As a second evaluation, let $h_j$ be the coefficients of
+\[
+             (1-X)^{-2e}\prod_{p\in\primes}
+                         \left(\frac{1-X}{1-X^p}\right)^{k_p},
+             \qquad h_j=0\quad(j<0).
+\]
+These are the complete symmetric functions of the natural eigenvalues. For $r$ nonzero parts of $\ell$ the script compares the orthogonal Jacobi--Trudi determinant
+$\det(h_{\ell_i-i+j}-h_{\ell_i-i-j})_{1\le i,j\le r}$
+with \eqref{eq:det}. It obtains $F_k(b)$ for $r<9$ and $2F_k(b)$ for $r=9$, where the two associate characters have equal values. This gives $203\,740$ comparisons. The proof uses \eqref{eq:det} directly and needs no assumption about this second formula.
+
+\begin{corollary}\label{cor:local}
+For every prime $p$ there is a $\Z_p\Gamma$-lattice of character $\Theta$ whose restriction to $G$ is free of rank one over $\Z_pG$.
+\end{corollary}
+\begin{proof}
+Corollary~\ref{cor:cross} treats $p\ne Q$. At $Q$, Propositions~\ref{prop:large} and~\ref{prop:weyl} give nonnegativity for all simple modules. Lemma~\ref{lem:test} supplies the projective lattice and its regular restriction.
+\end{proof}
+
+\section{From the local lattices to an integral unit}\label{sec:global}
+
+Two issues remain. An ordinary character with rational values can have a Schur-index obstruction. Even given a rational module, local freeness of its integral lattices over the group ring can leave a nontrivial locally free class. We resolve the first issue with graph permutation characters and the second with the fixed space of $T$.
+
+\subsection{Rational realization}
+
+\begin{proposition}\label{prop:rational}
+There is a $\Q\Gamma$-module $V$ of character $\Theta$. Its restriction to $G$ is isomorphic to $\Q G$, and its scalar extension to $\Q_p$ is the span of the lattice of Corollary~\ref{cor:local} for every $p$.
+\end{proposition}
+
+\begin{proof}
+For $d\mid n$ put $T_d=\langle t^{n/d}\rangle$. Given a label of order dividing $d$, choose a representative $g$ and take the graph
+\[
+                   \Delta_{d,g}=\langle(g,t^{n/d})\rangle\le\Gamma.
+\]
+The projection to $T_d$ is bijective, even when $|g|<d$. In the normalization of \eqref{eq:theta} the character of $\Q[\Gamma/\Delta_{d,g}]$ has row at $m$ equal to
+\[
+           \begin{cases}
+             (n/d)[(g^{d/m})^G] & m\mid d,\\
+             0 & m\nmid d.
+           \end{cases}
+\]
+Indeed, if $z\in T_d$ has order $m$, the unique graph element above it has first coordinate conjugate to $g^{d/m}$ by rationality. Counting conjugators of $(s,z)$ into the graph and dividing by its size gives $|C_G(s)|n/d$ in the matching class. Outside $T_d$ no coset is fixed.
+
+Each such system satisfies the deletion congruences in \eqref{eq:rows}. Inside $T_d$ deletion is exact. When it enters $T_d$ from outside, the missing prime divides $n/d$. Now clear the given rows in decreasing order of $d$. In the residual system, for each prime $r\mid n/d$ the row at $rd$ has already been cleared. Its deletion forces every coefficient at $d$ to be divisible by $r$. Since $n$ is squarefree, these coefficients are divisible by $n/d$. For each coefficient subtract the corresponding graph character times its quotient by $n/d$. This clears $d$ without changing previously cleared rows. All powers stay among the rational labels. The calculation uses $30$ nonzero graph coefficients.
+
+We have expressed $\Theta$ as a difference of rational permutation characters. Cancel common simple summands over $\Q$. Distinct rational simples cannot share an absolutely irreducible constituent after scalar extension, since equivariant Hom commutes with field extension and the modules are semisimple. If a negative summand remained, some multiplicity over an algebraic closure of $\Q_2$ would be negative, contradicting Corollary~\ref{cor:local} at $2$. This gives $V$. The same argument comparing characters identifies $V|_G$ with $\Q G$ and its completions with the required local spans.
+\end{proof}
+
+\subsection{The fixed space and integral freeness}
+
+\begin{proposition}\label{prop:integral}
+The module $V$ contains a full $\Z\Gamma$-lattice $L$ with $L|_G\simeq\Z G$.
+\end{proposition}
+
+\begin{proof}
+We apply Eisele--Margolis \cite[Lemma~6.1]{EM}, using the numbering of the linked preprint. Put
+\[
+       A=\Q G,\qquad B=\Q\Gamma,\qquad
+       \Lambda=\Z G,\qquad \Lambda'=\Z\Gamma,\qquad \mathcal D=\End_A(V).
+\]
+Inversion on the two group bases converts left modules to right modules compatibly. The lemma requires the Eichler condition for $A$, rank one over $A$, an idempotent of full central support in $\mathcal D$ whose corner lies in $\End_B(V)$, and a semilocal $\Lambda'$-lattice free of rank one on the smaller order.
+
+The rank assertion follows from Proposition~\ref{prop:rational}. The nonabelian simple group $G$ has no quotient isomorphic to a generalized quaternion group or a binary tetrahedral, octahedral or icosahedral group. Hence $A$ satisfies the Eichler condition by \cite[Theorem~4.5]{EM}. For the idempotent take the rational operator
+\[
+                         e_T=\frac1n\sum_{z\in T}z .
+\]
+Its image is $V^T$. An element of $e_T\mathcal D e_T$ has image in $V^T$ and kills $(1-e_T)V$, so it commutes with $T$ and belongs to $\End_B(V)$. Corollary~\ref{cor:cross} says that every complex irreducible $G$-module occurs in $\C\otimes_{\Q}V^T$. Thus $e_T f\ne0$ for every primitive idempotent $f$ of the \emph{center} of $\mathcal D$. This is full central support. No integrality of $e_T$ at the primes dividing $n$ is needed.
+
+For the semilocal input, let $\pi$ be the finite set of primes where $\Lambda$ is nonmaximal, contained in the primes dividing $|G|$. Write $\Z_\pi=\bigcap_{p\in\pi}\Z_{(p)}$ inside $\Q$. For $p\in\pi$ use Proposition~\ref{prop:rational} to embed the local lattice $M_p$ in $V_p=\Q_p\otimes_\Q V$. In fixed rational coordinates, for some $a$ and $r=\dim_\Q V$ we have
+\[
+                 p^a\Z_p^r\subseteq M_p\subseteq p^{-a}\Z_p^r .
+\]
+It follows by intersection and density that $N_p=V\cap M_p$ is a full $\Z_{(p)}\Gamma$-lattice with completion $M_p$. Its restriction to $G$ is free of rank one over $\Z_{(p)}G$. Indeed the module of $G$-homomorphisms from $\Z_{(p)}G$ to $N_p$ commutes with completion, by flatness and the finite system of equivariance equations. Approximating a completed isomorphism modulo $p$ preserves its unit determinant in lattice bases.
+
+The intersection $N=\bigcap_{p\in\pi}N_p$ is a full $\Z_\pi\Gamma$-lattice. The coordinate bounds above give finite generation, and localization at $p$ recovers $N_p$ by clearing denominators at the other primes with an integer prime to $p$. Lift a choice of generator in each $N_p/pN_p$ to one vector of $N$ by the Chinese remainder theorem. The map from $\Z_\pi G$ sending $1$ to this vector is surjective at every maximal ideal of the base by Nakayama's lemma and is an isomorphism by equality of ranks.
+
+This verifies all hypotheses of \cite[Lemma~6.1]{EM}, which gives $L$. To recall why the corner is decisive, in each completed simple factor the nonzero corner is a matrix algebra over the same division algebra. Extending a corner automorphism $c$ by $1-e_T$ preserves its reduced norm under the identification of centers. Surjectivity of the reduced norm over finite local fields therefore permits every required norm correction by an automorphism commuting with $T$. In the proof of the lemma this makes the resulting ideal stably free, and Jacobinski cancellation under the Eichler condition gives actual freeness.
+\end{proof}
+
+\subsection{Recovering the unit}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Transport the action of $t$ on $L$ through a left $G$-isomorphism $\Z G\to L$. It commutes with left translations and hence is right multiplication by its value $u$ at $1$. The inverse operator supplies a two-sided integral inverse. For every $1\ne z\in T$ the trace $\Theta(1,z)$ is zero by Lemma~\ref{lem:rows}, whereas the identity operator has trace $|G|$. Thus the action is faithful and $|u|=231$.
+
+On the line generated by $\sum_{g\in G}g$, right multiplication is multiplication by the augmentation. Projecting to this line by averaging over $G$ gives
+\[
+                  \eps(u)=\frac1{|G|}\sum_{s\in G}\Theta(s,t)
+                           =\sum_{[s]}w_n(s)=1.
+\]
+Therefore $u\in V(\Z G)$. The diagonal count of Section~1 gives
+$\eps_{(s^{-1})^G}(u^j)=w_{|t^j|}(s)$ for all $s,j$. These are exactly the prescribed rows since the supported classes are inversion-stable. Proposition~\ref{prop:absence} excludes this order in $G$.
+\end{proof}
+
+\subsection{A terminating selection procedure}\label{sec:select}
+
+The proof gives a deterministic way to specify one unit without computing local idempotents. In the split matrix model order field elements by their representatives in $[0,Q-1]$ and matrices lexicographically by rows. Use the least representatives for the projective classes of matrices, the indicated conjugacy classes and the graph cosets. With the divisors in decreasing order and labels in lexicographic order, form the positive and negative permutation sums of Proposition~\ref{prop:rational}.
+
+Solve the rational intertwining equations for an injection from the negative sum into the positive one. In a row-reduced basis of the solution space enumerate coefficient tuples in order of increasing maximum of the absolute numerators and positive denominators in lowest terms, breaking ties lexicographically. Choose the first map of full column rank. Existence follows from semisimplicity and Proposition~\ref{prop:rational}. Take the quotient using the first independent images of the ordered basis and use the same procedure for a $G$-isomorphism with $\Q G$. Write $u_0$ for the rational right multiplier for $t$ in these coordinates.
+
+Enumerate $X\in\Q G$ by the same height and tie rule. For invertible $X$ test whether $X^{-1}u_0X$ has integral coefficients. Both tests are rational matrix computations. A generator of the free lattice of Proposition~\ref{prop:integral} gives a rational change of regular basis, necessarily right multiplication by an invertible element. Taking its inverse if required gives an $X$ in this enumeration. The first successful conjugate has order $n$, so its inverse is also integral, and augmentation is unchanged. This proves termination without a practical time bound.
+
+\subsection{Scope of the computation}
+
+The companion program \texttt{verify.py} uses exact integer and rational arithmetic. It checks the field certificate, orbit sizes and signs, the rows and their fibre congruences, the trace obstruction in $S_8$, the graph subtraction, and the numerical inequalities used in the two characteristic estimates. It evaluates the nine bounds and the finite set in Section~\ref{sec:weyl}. The character-theoretic arguments, projective splittings and integral descent are proved above. The program neither constructs a group table nor searches for the coefficients of $u$.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+
+\bibitem{BCJM}
+A. B\"achle, M. Caicedo, E. Jespers and S. Maheshwary,
+\href{https://doi.org/10.1515/jgth-2020-0165}{Global and local properties of finite groups with only finitely many central units in their integral group ring},
+\emph{J. Group Theory} \textbf{24} (2021), no.~6, 1163--1188.
+
+\bibitem{Carter}
+R.~W. Carter, \emph{Simple Groups of Lie Type},
+Pure and Applied Mathematics \textbf{28}, Wiley, London, 1972.
+
+\bibitem{EM}
+F. Eisele and L. Margolis,
+\href{https://doi.org/10.1016/j.aim.2018.10.004}{A counterexample to the first Zassenhaus conjecture},
+\emph{Adv. Math.} \textbf{339} (2018), 599--641.
+\href{https://arxiv.org/abs/1710.08780}{arXiv:1710.08780}.
+
+\bibitem{Hertweck}
+M. Hertweck,
+\href{https://doi.org/10.1080/00927870802157632}{The orders of torsion units in integral group rings of finite solvable groups},
+\emph{Comm. Algebra} \textbf{36} (2008), no.~10, 3585--3588.
+
+\bibitem{HJLP}
+G. Hiss, C. Jansen, K. Lux and R. Parker,
+\href{https://www.math.rwth-aachen.de/homes/MOC/CoMoChaT/CoMoChaT.pdf}{\emph{Computational Modular Character Theory}}, 1993.
+
+\bibitem{Jantzen}
+J.~C. Jantzen,
+\href{https://doi.org/10.1090/surv/107}{\emph{Representations of Algebraic Groups}},
+second ed., Mathematical Surveys and Monographs \textbf{107}, American Mathematical Society, Providence, RI, 2007.
+
+\bibitem{Kimmerle}
+W. Kimmerle,
+\href{https://doi.org/10.1090/conm/420/07977}{On the prime graph of the unit group of integral group rings of finite groups},
+in \emph{Groups, Rings and Algebras}, Contemp. Math. \textbf{420}, American Mathematical Society, Providence, RI, 2006, 215--228.
+
+\bibitem{Li}
+Hanxuan Li, \emph{Kimmerle's Prime Graph Conjecture},
+preprint, December 13, 2026.
+\href{https://doi.org/10.5281/zenodo.25159607}{doi:10.5281/zenodo.25159607}.
+
+\bibitem{Luebeck}
+F. L\"ubeck,
+\href{https://doi.org/10.1112/S1461157000000838}{Small degree representations of finite Chevalley groups in defining characteristic},
+\emph{LMS J. Comput. Math.} \textbf{4} (2001), 135--169.
+
+\bibitem{MDR}
+L. Margolis and \'A. del R\'io,
+\href{https://doi.org/10.1016/j.jpaa.2018.12.018}{Partial augmentations power property: A Zassenhaus Conjecture related problem},
+\emph{J. Pure Appl. Algebra} \textbf{223} (2019), no.~9, 4089--4101.
+
+\bibitem{PW}
+Qian Peng and Peiwei Wu,
+\emph{Rational Conjugacy of Prime-Order Torsion Units in Integral Group Rings},
+preprint, December 29, 2026.
+\href{https://doi.org/10.5281/zenodo.25747790}{doi:10.5281/zenodo.25747790}.
+\href{https://github.com/zxcipo753/prime-order-zassenhaus-conjecture-all-finite-groups}{Manuscript and code on GitHub}.
+
+\bibitem{Sehgal}
+S.~K. Sehgal, \emph{Units in Integral Group Rings},
+Pitman Monographs and Surveys in Pure and Applied Mathematics \textbf{69}, Longman Scientific \& Technical, Harlow, 1993.
+
+\bibitem{Taylor}
+D.~E. Taylor, \emph{The Geometry of the Classical Groups},
+Sigma Series in Pure Mathematics \textbf{9}, Heldermann, Berlin, 1992.
+
+\end{thebibliography}
+\end{document}
