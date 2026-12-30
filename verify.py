@@ -331,6 +331,70 @@ def family_examples(n):
     print(n,'signed torus tests passed for all eight subsets',flush=True)
 
 
+def extension_checks():
+    'Small ranks by torus partitions, independently of the pair test.'
+    def attainable(blocks,rank,sign):
+        # Each bit records a required maximal prime power. Its pair (k,z)
+        # means that Q^k = z at the first occurrence of either sign.
+        full=(1<<len(blocks))-1
+        states=[{(1,0)}]+[set() for _ in range(rank)]
+        for b in range(1,rank+1):
+            for s in (-1,1):
+                mask=sum(1<<i for i,(k,z) in enumerate(blocks)
+                         if b%k==0 and z**(b//k)==s)
+                for j in range(b,rank+1):
+                    states[j].update((r*s,u|mask) for r,u in states[j-b])
+            if (sign,full) in states[rank]:return True
+        return False
+
+    def slot(q,P):
+        k=next(i for i in range(1,P) if pow(q,i,P) in (1,P-1))
+        return k,1 if pow(q,k,P)==1 else -1
+
+    for n,period,sign in [(231,30,1),(225,60,-1),(165,20,-1)]:
+        q=FIELDS[165 if n==231 else n]
+        check(next(a for a in range(1,n) if pow(q,a,n)==1)==period,'period')
+        powers=[p*p if n==225 else p for p in PRIMES[n]]
+        next_slots=[slot(q,p*P) for p,P in zip(PRIMES[n],powers)]
+        check(next_slots=={225:[(9,-1),(50,-1)],165:[(1,-1),(10,-1),(55,1)],
+                           231:[(1,-1),(21,1),(55,1)]}[n],('next powers',n))
+        check(next_slots[0][0]<RANK[n]<min(k for k,s in next_slots[1:]),
+              ('wreath product',n))
+        for a in range(1,period+1):
+            blocks=[slot(pow(q,a,P),P) for P in powers]
+            absent=not attainable(blocks,RANK[n],sign)
+            check(absent==(gcd(a,period)==1),('field extension',n,a))
+
+    # Through increment ten allow all possible signed lengths, including
+    # degree two. Repeated identical types always fit in a single factor.
+    types=[(k,s) for k in range(1,11) for s in (-1,1) if s<0 or k%2]
+    for n,old,negative,positive in [
+            (225,[(3,-1),(10,-1)],{2,3,4,6,8},{0,1,2,3,10}),
+            (165,[(1,-1),(2,-1),(5,1)],{1,2,4,5,6,8},{0,1,2,3,5,6,9,10})]:
+        least={}
+        def visit(start,t,added):
+            sign=-prod(z for k,z in added)
+            if not attainable(old+added,RANK[n]+t,sign):
+                least[sign,t]=min(len(added),least.get((sign,t),11))
+            for i in range(start,len(types)):
+                k,z=types[i]
+                if t+k>10:break
+                visit(i+1,t+k,added+[types[i]])
+        visit(0,0,[])
+        check(max(least.values())<=(2 if n==225 else 3),('added primes',n))
+        for s,exceptions in [(-1,negative),(1,positive)]:
+            check({t for t in range(11) if (s,t) not in least}==exceptions,
+                  ('rank exceptions',n,s,least))
+    total=sum(Fraction(1,a) for a in (3,5,7,11,13,17,19,23))
+    check(total==Fraction(111429982,111546435) and total<1<total+Fraction(1,29),
+          'eight and nine factors')
+    check(all(sum(Fraction(1,j) for j in range(i,i+16,2))<1 for i in (4,5)),
+          'reciprocal bounds')
+    q=FIELDS[225]
+    check((q-1)%11==0 and slot(q,13)==slot(q,169)==(6,-1),'new powers')
+    print('Field periods, next powers, rank increments 0 through 10 and reciprocal bounds passed.',flush=True)
+
+
 def correction_witnesses(data,rows):
     """Forget x on short P-images. Compare at x^p after restriction to regular s."""
     for i,(p,m,expected,total,center) in enumerate([
@@ -1163,6 +1227,7 @@ if __name__=='__main__':
     constants()
     discriminants()
     rank_six()
+    extension_checks()
     stats=[weyl(231,split_rows)]
     for order in (225,165):
         certify_field(order)

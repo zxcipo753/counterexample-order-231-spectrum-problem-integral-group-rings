@@ -44,7 +44,7 @@ and Fixed-Field Families)}
 \maketitle
 
 \begin{abstract}
-For a finite group $G$ the spectrum problem asks whether every finite order in the augmentation-one units of $\Z G$ occurs in $G$. We exhibit three finite simple orthogonal groups for which the answer is negative. The missing orders are $231$ in split rank nine, $225=3^2\cdot5^2$ in minus type of rank thirteen and $165$ in minus type of rank eight. Thus equality fails even for orders supported on two primes with both exponents equal to two. In the last two examples we can keep the field fixed and increase the rank to obtain infinitely many missing orders, each with all proper divisors present. The obstruction in the group is the sign of the quadratic form. To realize the orders in the group ring we prescribe a cyclic action on the regular lattice. At a repeated prime we remove projective summands over a quotient of order $p$ and correct the traces on its kernel by induction. Combining signed Weyl traces along rays of highest weights gives sharp lower bounds for the cyclic multiplicities.
+For each of the orders $231$, $225=3^2\cdot5^2$ and $165$ we construct a finite simple orthogonal group $G$ in which the order is absent but occurs among the augmentation-one units of $\Z G$. The corresponding absolute ranks are nine, thirteen and eight. This answers the spectrum problem in the negative. Over each of two fixed fields we obtain examples of both signs in every sufficiently large rank, with all proper divisors of the missing order present. Cyclic wreath products give such examples with just two primes for every order $3^2\cdot5^b$, $b\ge2$. In the simple groups the obstruction is the sign of the quadratic form. To realize the orders in the group ring we prescribe a cyclic action on the regular lattice. At a repeated prime we remove projective summands over a quotient of order $p$ and correct the traces on its kernel by induction. Combining signed Weyl traces along rays of highest weights gives sharp lower bounds for the cyclic multiplicities.
 \end{abstract}
 
 \section{The spectrum problem}
@@ -56,7 +56,7 @@ $\sum_{g\in G}a_g g$ to $\sum_g a_g$. Let $V(\Z G)$ be the group of units of aug
                        \omega(V(\Z G))=\omega(G)
 \]
 is automatic. The spectrum problem asks whether the reverse inclusion always holds
-\cite[Research Problem~8]{Sehgal}. Our order-$231$ example \cite{SP231} disproved this equality for general finite groups. We give the statement and its complete certificate first.
+\cite[Research Problem~8]{Sehgal}. We give a negative answer with a finite simple group.
 
 \begin{theorem}\label{th:main}
 The integer $Q=14131\cdot 2^{256}+1$ is prime. Let $G=\POm^+_{18}(Q)$ be the finite simple projective orthogonal group of split type. Then
@@ -79,7 +79,7 @@ $n\in\omega(V(\Z G))\setminus\omega(G)$.
 \]
 \end{theorem}
 
-In particular the universal assertion for $p^a q^b$ with $p\ne q$ prime and $a,b\ge2$ fails already at $a=b=2$. We make no assertion for all other exponent pairs.
+In particular the universal assertion for $p^a q^b$ with $p\ne q$ prime and $a,b\ge2$ fails already at $a=b=2$.
 
 \begin{theorem}\label{th:family}
 Take either $(Q,d,n)=(Q_1,13,225)$ or $(Q_2,8,165)$. Let $\mathcal L$ be any finite set of primes $L>13$ with $L\nmid Q-1$. For each $L$ choose any prime $r_L$ dividing $(Q^L-1)/(Q-1)$. Put
@@ -90,7 +90,48 @@ Take either $(Q,d,n)=(Q_1,13,225)$ or $(Q_2,8,165)$. Let $\mathcal L$ be any fin
 Then $n'\in\omega(V(\Z G'))\setminus\omega(G')$, and every proper divisor of $n'$ belongs to $\omega(G')$.
 \end{theorem}
 
-The empty set gives the assertion about proper divisors in both base groups. At either fixed field the number of distinct prime factors is unbounded as the rank increases. Adding a block introduces a new prime, so this extension does not give infinitely many two-prime examples.
+The empty set gives the assertion about proper divisors in both base groups. At each fixed field the number of distinct prime factors is unbounded. We can also prescribe the rank and sign, with only a few exceptions for the following construction.
+
+With $(Q,d,n)$ as in Theorem~\ref{th:family}, put for each odd prime $r\nmid nQ$
+\[
+ k_r=\min\{k\ge1:Q^k\equiv\pm1\pmod r\}.
+\]
+This is the least half-dimension of a block carrying $r$. Call an order \emph{minimally missing} in a group if it occurs in the normalized units, is absent from the group and has every proper divisor in the group spectrum.
+
+\begin{theorem}\label{th:ranks}
+Take $(Q,d,n)$ as in Theorem~\ref{th:family}. For an integer $t\ge0$ and $\sigma\in\{+,-\}$, consider finite sets $\mathcal R$ of odd primes $r\nmid nQ$ such that
+\[
+ \sum_{r\in\mathcal R} k_r=t,\qquad
+ n\prod_{r\in\mathcal R}r\ \text{is minimally missing in }
+ \POm^\sigma_{2(d+t)}(Q).
+\]
+Such a set exists exactly when $t$ is outside the indicated list.
+\[
+\begin{array}{c|cc}
+ n&\sigma=-&\sigma=+\\\hline
+ 225&2,3,4,6,8&0,1,2,3,10\\
+ 165&1,2,4,5,6,8&0,1,2,3,5,6,9,10
+\end{array}
+\]
+Whenever possible, at most two added primes suffice for $225$ and at most three for $165$.
+\end{theorem}
+
+Thus both signs occur at every rank at least $24$ over $\F_{Q_1}$ and at every rank at least $19$ over $\F_{Q_2}$. The exceptions concern only the stated rank formula. Varying the field gives infinitely many simple groups with the same missing order $225$ (Corollary~\ref{cor:fields}). It also allows the number of minimally missing squarefree orders in a single group to grow without bound at fixed rank and characteristic (Corollary~\ref{cor:many}).
+
+To increase exponents without introducing new primes we allow a nonsimple group. Write $G\wr C_m$ for the semidirect product of $G^m$ by a cycle permuting the factors regularly.
+
+\begin{theorem}\label{th:wreath}
+For each pair $(G,n)$ of Theorems~\ref{th:main} and~\ref{th:minus} and every $m\ge1$,
+\[
+ mn\ \text{is minimally missing in }G\wr C_m
+ \quad\Longleftrightarrow\quad \gcd(m,\exp(G)/n)=1 .
+\]
+If all prime divisors of $m$ divide $n$, this is equivalent to $3\nmid m$. In particular the following are all minimally missing orders in finite groups:
+\[
+  3^2\cdot5^b\ (b\ge2),\qquad
+  3\cdot5^b\cdot11^c,\quad 3\cdot7^b\cdot11^c\ (b,c\ge1).
+\]
+\end{theorem}
 
 \subsection{What the prime orders tell us}
 
@@ -111,14 +152,14 @@ Subtracting gives $s_{pq}=1$. At $n=231$ the analogous equations admit the follo
 \]
 For example, the sum at orders divisible by $7$ is $21-21+1=1$.
 
-Hanxuan Li's preprint \cite[Theorems~A--C]{Li} states the prime graph assertion, the sum one on elements with maximal $p$-part of the order, and the occurrence of orders $p^a r$ for distinct primes $p,r$ and $a\ge1$. Our earlier preprint \cite[Theorem~1 and Proposition~3]{PW} treats prime-order rational conjugacy and gives a classwise identity at exponent $n/p$. If $P_j$ sends a class to the class of its $j$th powers and acts on rows by summing over fibres, the identity reads
+Hanxuan Li's preprint \cite[Theorems~A--C]{Li} states the prime graph assertion, the sum one on elements with maximal $p$-part of the order, and the occurrence of orders $p^a r$ for distinct primes $p,r$ and $a\ge1$. Our paper \cite[Theorem~1 and Proposition~3]{PW} treats prime-order rational conjugacy and gives a classwise identity at exponent $n/p$. If $P_j$ sends a class to the class of its $j$th powers and acts on rows by summing over fibres, the identity reads
 \[
                P_{n/p}\boldsymbol{\eps}(u)=\boldsymbol{\eps}(u^{n/p}),
 \]
 where $\boldsymbol{\eps}(u)$ denotes the entire row of partial augmentations.
 For $225$ the mass is $1$ at each of $45$ and $75$ and $-1$ at $15$. The maximal $3$-part and maximal $5$-part thus each have mass one, although no class carries both. We verify the classwise projections directly. The partial augmentation power property of Margolis and del R\'io \cite{MDR} asks for the corresponding equality at \emph{every} exponent. The order-$231$ unit fails it at $7$ and $11$, and the order-$225$ unit fails it at $15$.
 
-A different question concerns rational conjugacy at prime-power order. Our subsequent preprint of December 29, 2026 \cite{PW9} reports an order-nine counterexample in $\SL_{10}(\F_{1009})$, where order nine occurs in the group. It also uses a commuting cyclic action and projective removal. The present arguments are independent of the conclusions of all these recent preprints.
+A different question concerns rational conjugacy at prime-power order. Our paper \cite[Theorem~1 and \S7]{PW9} treats all prime-power orders and gives an order-nine counterexample to rational conjugacy in $\SL_{10}(\F_{1009})$. There the group contains elements of order nine. The two constructions share the use of a commuting cyclic action and projective removal. The present arguments are independent of the conclusions of all these recent preprints.
 
 Even the classwise conditions at $n/p$ and all the usual power congruences can hold for unrealizable data. In the example of \cite[\S8]{PW}, let $K_d$ in $S_8$ consist of one disjoint cycle of each prime length dividing $d$, for $d$ a proper divisor of $30$. Assign the corresponding point masses to the proper powers. On $K_2,K_3,K_5,K_6,K_{10},K_{15}$ the proposed row at order $30$ is
 $(2,-3,0,1,-2,3)$. The sign twist of the permutation representation would give trace
@@ -129,7 +170,7 @@ in dimension eight. This is impossible for a finite-order operator. Our choice o
 
 \subsection{A single lattice for all powers}
 
-We retain the orthogonal sign obstruction, centralizer construction, projective removal, character estimates and integral descent of \cite{SP231}. The essential change for $225$ occurs when a graph on a cycle of order $p^2$ has image of order $p$. Removing projectives over the full cycle leaves too large a multiplicity. Passing to its quotient of order $p$ reduces this multiplicity but alters the traces on the kernel. We repair all those traces by a single induced correction.
+The three examples use the same local-to-global construction. The essential change from $231$ to $225$ occurs when a homomorphism from a cycle of order $p^2$ has image of order $p$. Removing projectives over the full cycle leaves too large a multiplicity. Passing to its quotient of order $p$ reduces this multiplicity but alters the traces on the kernel. We repair all those traces by a single induced correction.
 
 Through Section~\ref{sec:global} put $n=231$, $\primes=\{3,7,11\}$, $T=\langle t\rangle$ cyclic of order $n$, and $\Gamma=G\times T$. On a copy of the left regular module, a commuting action of $t$ amounts to right multiplication by a unit $u$. Counting the diagonal entries of $a\mapsto s a u^j$ gives trace
 $|C_G(s)|\eps_{(s^{-1})^G}(u^j)$. We seek a $\Z\Gamma$-lattice free of rank one over $\Z G$ with character
@@ -141,7 +182,7 @@ Here $w_m(s)$ means the value of an integer row at the class of $s$. Its support
 
 After the sign obstruction in Section~\ref{sec:classes} and the rows of Section~\ref{sec:rows}, we realize the traces at nonidentity external $p$-parts by centralizers and remove projectives over the product (Section~\ref{sec:local}). Section~\ref{sec:cross} bounds the remaining multiplicities and supplies the fixed space for integral descent. Sections~\ref{sec:def} and~\ref{sec:weyl} treat the field prime. We pass from graph characters to an integral unit in Section~\ref{sec:global} and give a terminating selection procedure in Section~\ref{sec:select}.
 
-For the minus groups we start with graphs (Section~\ref{sec:graphs}), construct the local lattices (Section~\ref{sec:layers}) and prove the requisite character bounds (Sections~\ref{sec:minus-traces} and~\ref{sec:minus-weyl}). Sections~\ref{sec:finish}, \ref{sec:extensions} and~\ref{sec:min} give the integral units, the fixed-field extension and the conditional rank minimum.
+For the minus groups we start with graphs (Section~\ref{sec:graphs}), construct the local lattices (Section~\ref{sec:layers}) and prove the requisite character bounds (Sections~\ref{sec:minus-traces} and~\ref{sec:minus-weyl}). Section~\ref{sec:finish} gives the integral units. Section~\ref{sec:extensions} proves Theorems~\ref{th:family}--\ref{th:wreath}, and Section~\ref{sec:min} gives a rank minimum under explicit hypotheses.
 
 \section{The orthogonal group and the signed rows}\label{sec:classes}
 
@@ -1235,7 +1276,11 @@ Applying Section~\ref{sec:rays} to the remaining rays gives the last two lines o
  165&0&0&0&0&1&2&1&8&-&-&5
 \end{array}
 \]
-For example, at $225$ and $(4)$ the traces in increasing divisor order are $(23\,400,4743,0,8625,18,105,0,-12,0)$, giving $N_{15}=6750$. Comparing with the dimension formula gives the stated equality cases, with dimensions $23\,400$ and $3740$ at $(4)$.
+For example, at $225$ and $(4)$ the traces in increasing divisor order are
+\[
+ (23\,400,4743,0,8625,18,105,0,-12,0),
+\]
+giving $N_{15}=6750$. Comparison with the dimension formula gives the stated equality cases, with dimensions $23\,400$ and $3740$ at $(4)$.
 \end{proof}
 
 \section{Integral realization in the minus groups}\label{sec:finish}
@@ -1250,27 +1295,212 @@ In a regular basis $\tau$ acts by right multiplication by a unit. Equation~\eqre
 
 The selection procedure of Section~\ref{sec:select} works here with the signed graph sums of Section~\ref{sec:graphs}. For a matrix ordering, complete a hyperbolic basis by an anisotropic plane with norm form $x^2-\nu y^2$, using the least positive nonsquare $\nu$ in the prime field. This specifies witnesses without tabulating their group-basis coefficients.
 
-\section{Increasing rank at a fixed field}\label{sec:extensions}
+\section{Varying the rank, the field and the order}\label{sec:extensions}
 
-\begin{proof}[Proof of Theorem~\ref{th:family}]
-Each $r_L$ is prime to $Q$ and $\operatorname{ord}_{r_L}(Q)$ divides $L$. Order one would force $r_L$ to divide both $Q-1$ and $L$, since $1+Q+\cdots+Q^{L-1}$ would be congruent to $L$ modulo $r_L$. This contradicts the choice of $L$. Thus the order is $L$, and the primes $r_L$ are odd, distinct from one another and distinct from the original primes, whose Frobenius degrees divide $60$.
+\subsection{When several powers fit in one block}
 
-For each $L$ adjoin a split $2L$-space. An irreducible orbit of degree $L$ and its contragredient give an element $y_L$ of order $r_L$ on this space. It lies in $\Omega$ by odd order. Orthogonal sum embeds $G\times\prod_L\langle y_L\rangle$ into the enlarged matrix group and into $G'$, since the sign is still minus and $-I$ is outside $\Omega$. The subgroup inclusion induces an injection of integral group rings by independence of the group basis. Multiply the image of the unit of Theorem~\ref{th:minus} by the $y_L$. The factors commute and have pairwise coprime orders, so the result is a normalized unit of order $n'$.
+We use the signed torus description of orthogonal spectra (compare Buturlakin \cite[Corollaries~8 and~9 of the preprint]{But}). The point here is to decide whether one can improve on placing each maximal prime power in its own block. We give the argument for odd orders, where passing to the projective group costs nothing.
 
-Suppose there were a group element of that order. It is semisimple. Assign each required maximal prime power to one inverse-orbit block carrying it. The old powers have total minimum cost $d$ in half-dimensions. By the table of Section~\ref{sec:graphs}, a block carrying two old maximal powers costs strictly more than their separate costs.
+Let $N>1$ be odd and prime to the odd field size $Q$. For each maximal prime power $P$ in $N$ put
+\[
+ k_P=\min\{k>0:Q^k\equiv\pm1\pmod P\},\qquad
+ Q^{k_P}\equiv s_P\pmod P,\quad s_P\in\{1,-1\}.
+\]
+Write $k_P^{s_P}$ for the signed length, using superscripts $+,-$.
+For $f=\operatorname{ord}_P(Q)$ it is $f^+$ if $f$ is odd and $(f/2)^-$ otherwise, since $-1$ is the unique involution modulo $P$. A torus factor of length $b$ and sign $s$ carries precisely the powers in
+\[
+ \mathcal A(b,s)=\{P:P\mid Q^b-s\}
+   =\{P:k_P\mid b,\ s_P^{\,b/k_P}=s\}.
+\]
+Here $P$ ranges over the specified maximal powers. The positive factor acts on a degree-$b$ field and its dual. The negative factor acts by norm-one multiplication on the quadratic extension of this field. Both are cyclic. Conversely, the inverse-orbit description in Section~\ref{sec:graphs} places every nontrivial semisimple block in such a factor. The fixed space has even dimension and may be decomposed into planes. Odd-order isometries lie in $\Omega$, and an odd-order projective element has a lift of the same order since the scalar kernel has order at most two.
 
-A block containing a new prime has distinct inverse orbits because its projection to that prime has odd Frobenius degree $L>1$. If it is assigned new degrees $L_1,\ldots,L_k$, its half-dimension is a multiple of their product. For $k\ge2$ this product exceeds their sum. If also assigned old powers, the cost is at least the product times the lcm of the corresponding old Frobenius degrees, since these divide $60$ and are coprime to the $L_i$. This lcm is at least two. Even for $k=1$ we have $2L_1>L_1+13$, and the total old cost is at most thirteen. Thus a mixed assignment always costs strictly more than its separate minima.
+\begin{lemma}\label{lem:packing}
+Put $D=\sum_P k_P\ge4$ and $\sigma=-\prod_P s_P$. Then $N$ is absent from $\POm^\sigma_{2D}(Q)$ if and only if for every $1\le b\le D$ and both signs $s$,
+\begin{equation}\label{eq:packing}
+ \sum_{P\in\mathcal A(b,s)} k_P\le b,\qquad
+ \text{with equality only if }\prod_{P\in\mathcal A(b,s)}s_P=s .
+\end{equation}
+When $N$ is absent, every proper divisor occurs if and only if
+$k_{P/p}<k_P$ for each $P=p^a$, where $k_1=0$.
+\end{lemma}
+\begin{proof}
+If the sum exceeds $b$, we can replace those separate blocks by one of length $b$, leaving at least one plane to adjust the sign. Equality with the opposite sign gives precisely the required change of sign. In either case the cyclic factors provide an element of order $N$. Conversely, assign each $P$ to one factor carrying it. Under \eqref{eq:packing} the assigned lengths sum to at most the length of each factor. Since the total is $D$, equality holds everywhere, every carried maximal power is assigned there, and the sign is $\prod_P s_P$.
 
-Equality in the dimension budget forces one minimal block per maximal power, with no spare summand. A new block of minimal cost is split and cannot contain an old prime, since the old prime degrees exceed one and divide $60$. Nor can an old minimal block contain a new prime. In the $225$ case the entries for $45$ and $75$ exclude a lower power of the other old prime on either minimal block. The old signs therefore still multiply to plus and the new signs are all plus. This contradicts the sign of $G'$.
-
-Dividing $n'$ by any one prime deletes a block or lowers $9$ to $3$ or $25$ to $5$. In every case the pure blocks for the resulting order leave a positive even-dimensional space. Fill it by the identity with the required sign. The resulting isometry has odd order and lies in $\Omega$. Taking powers gives all proper divisors. Infinitely many primes $L$ are eligible, proving the assertion at each fixed field.
+Lowering a power at a strict drop frees a plane. If there is no drop, then $a\ge2$ and the sign is unchanged by reduction modulo $P/p$, so every factor carrying $P/p$ already carries $P$. Thus $N/p$ is still absent. Testing these maximal proper divisors suffices.
 \end{proof}
 
-For example, $(L,r_L)=(23,47)$ and $(29,59)$ work for either field. A third choice is $(19,229)$ for $Q_1$ and $(31,373)$ for $Q_2$. The verifier checks every subset of the three choices for each field by an additional signed partition calculation. Start at rank zero with $(+,1)$. Appending a block of length $k$ and sign $s=\pm1$ replaces $(\sigma,b)$ by
+\begin{lemma}\label{lem:pairs}
+For at most eight maximal powers, \eqref{eq:packing} is equivalent to the following pairwise conditions:
+\begin{enumerate}
+\item the lengths are distinct,
+\item if $k_P\mid k_R$ for $P\ne R$, then $s_P^{\,k_R/k_P}\ne s_R$.
+\end{enumerate}
+Eight is best possible for this test in general.
+\end{lemma}
+\begin{proof}
+If the second condition fails the longer factor carries both powers. Equal lengths $k$ with opposite signs can be replaced by a single $(2k)^+$, reversing the sign. Thus both conditions are necessary regardless of the number of powers.
+
+Assume the conditions and consider a factor carrying at least two powers. We prove strict inequality by induction on their number. For the powers carried put $a_P=b/k_P$. These are distinct integers greater than one. If one is $2$, say $a_R=2$, then $s=+$ and $b$ is even. Hence all the other $a_P$ are even as well, since a positive minimal length must be odd. Thus every other $k_P$ divides $b/2$. By the second condition all these powers fit the factor of length $b/2$ and sign $-s_R$. Their lengths sum to less than $b/2$, by induction or by distinctness for a single remaining power. Adding $k_R$ proves the claim.
+
+Otherwise the $a_P$ are either all even (a positive factor of even length) or all odd. In the even case $\sum 1/a_P\le\sum_{j=2}^{9}1/(2j)<1$. In the odd case all signs equal $s$, so no $a_P$ divides another. Without $3$ the first eight odd integers starting at $5$ give a sum of reciprocals less than one. With $3$ we must omit its larger multiples, giving
+\[
+ \sum_P\frac1{a_P}\le
+ \frac13+\frac15+\frac17+\frac1{11}+\frac1{13}+
+ \frac1{17}+\frac1{19}+\frac1{23}
+ =\frac{111429982}{111546435}<1 .
+\]
+This proves the strict inequality. A factor carrying just one power satisfies \eqref{eq:packing} by definition.
+
+For sharpness let $b$ be the product of these eight odd primes and $29$. For each prime $a\mid b$ choose a prime of Frobenius degree $b/a$ by Zsigmondy's theorem \cite{Zsigmondy}. We use this theorem only for odd $Q$ and degrees greater than two. All nine lengths are positive in sign and pairwise incomparable under divisibility, but adding $1/29$ makes the displayed sum exceed one. The single factor $b^+$ carries all nine primes.
+\end{proof}
+
+\subsection{Adjoining blocks to the two minus groups}
+
+For either triple $(Q,d,n)$ of Theorem~\ref{th:family} the original signed lengths are
+\[
+ 225:\quad 3^-,10^-,\qquad
+ 165:\quad 1^-,2^-,5^+ .
+\]
+Let $N=nm$ with $m$ odd and coprime to $nQ$. Put $D=\sum_{P} k_P$ and $\sigma=-\prod_{P}s_P$, with $P$ running over maximal prime powers. Then
+\[
+ N\in\omega\bigl(V(\Z[\POm^\sigma_{2D}(Q)])\bigr).
+\]
+Indeed adjoin one block of type $k_P^{s_P}$ for each new power, with a cyclic subgroup of order $P$. Orthogonal sum embeds the original matrix group and these cyclic groups as a direct product in $\Omega$. The product still embeds in the projective quotient, even for $\sigma=+$, since $-I$ on the original minus summand does not belong to its $\Omega$. The induced homomorphism of integral group rings is injective by independence of the group basis. Multiply the unit of Theorem~\ref{th:minus} by generators of the cyclic factors. They commute and have pairwise coprime orders. The other ambient sign always admits the order in the group itself by the separate blocks.
+
+Thus Lemma~\ref{lem:packing} gives an exact test for a minimally missing order in this construction. The required drops hold for the original powers by Section~\ref{sec:graphs} and are automatic for added primes of exponent one. Higher powers require the drop test. For example, $Q_1\equiv80\pmod{169}$ gives $k_{13}=k_{169}=6$ with negative sign. The lengths $3^-,10^-,6^-$ pass Lemma~\ref{lem:pairs}, so $225\cdot13^2$ and its proper divisor $225\cdot13$ are both absent in $\POm^+_{38}(Q_1)$.
+
+\begin{proof}[Proof of Theorem~\ref{th:family}]
+For each $L$, the order of $Q$ modulo $r_L$ divides $L$. Order one would give $r_L\mid Q-1$ and $r_L\mid L$ by the geometric sum, contrary to hypothesis. Thus the degree is $L$, giving distinct new primes of lengths $L^+$. The ambient sign is minus.
+
+In fact one may take primes of any pairwise coprime odd degrees $L>1$ with $L\ne3$ for $225$ and $5\nmid L$ for $165$. For composite $L$ we require exact degree $L$. Such primes exist by Zsigmondy's theorem. The original lengths together with any one of the new lengths pass Lemma~\ref{lem:pairs}. This checks \eqref{eq:packing} for factors carrying at most one new prime. A factor carrying two or more has length at least the product of their degrees. This exceeds their sum plus $d$, since the two smallest possible degrees are $5,7$ for $225$ and $3,7$ for $165$. In either case the difference between product and sum only increases on adjoining further degrees. This proves the claim for arbitrary finite sets, including the empty set. Infinitely many primes $L$ satisfy the original hypotheses.
+\end{proof}
+
+In Theorem~\ref{th:family}, for example, $(L,r_L)=(23,47)$ and $(29,59)$ work for either field. A third choice is $(19,229)$ for $Q_1$ and $(31,373)$ for $Q_2$. The verifier checks every subset of the three choices for each field by an additional signed partition calculation. Start at rank zero with $(+,1)$. Appending a block of length $k$ and sign $s=\pm1$ replaces $(\sigma,b)$ by
 \[
              \big(\sigma s,\operatorname{lcm}(b,\gcd(n',Q^k-s))\big).
 \]
-This records the retained odd part dividing $n'$ in the cyclic torus factors. A positive block uses multiplication on a degree-$k$ field and its dual, a negative block the norm-one subgroup of the quadratic extension of that field. Conversely every semisimple inverse-orbit block lies in a factor of this form by the orbit description above. Identity planes can be assigned either sign. This gives a finite check on the examples, while the proof treats arbitrary finite $\mathcal L$.
+This records the part dividing $n'$ in the exponent of the torus. Identity planes can be assigned either sign.
+
+\subsection{The attainable ranks}
+
+\begin{proof}[Proof of Theorem~\ref{th:ranks}]
+In the lists below $k^+$ requires an odd length and uses a prime of degree $k$, while $k^-$ uses degree $2k$. All the required degrees greater than two are available by Zsigmondy's theorem. For $1^+$ at $Q_1$ use $11\mid Q_1-1$. The degrees chosen below are distinct from those of the original primes. The pairwise conditions of Lemma~\ref{lem:pairs} are necessary for any number of added primes. They suffice for the constructions below, which use at most six primes in total. The sign of the group is minus for an even number of added negative blocks and plus otherwise.
+
+\emph{Starting with $225$.}
+Comparison with $3^-,10^-$ allows the following single additions:
+\[
+\begin{array}{c|l}
+ +& k\text{ odd},\ k\ne3\\
+ -& k>1\text{ odd},\ 3\nmid k,\quad\text{or}\\
+  & k\text{ even},\ k\ne2,\ k\not\equiv10\pmod{20}.
+\end{array}
+\]
+Indeed two negative lengths conflict precisely when one is an odd multiple of the other, while opposite signs conflict only at equal lengths.
+
+For minus type every allowed positive length works. For $t=10$ take $4^-,6^-$. For even $t\ge12$ write $h=t/2$ and take the two positive lengths $h\pm1$ for even $h$, $h\pm2$ for odd $h$. Both are odd, at least five, and the larger is less than three times the smaller. For plus type use a single allowed negative length whenever possible. For odd $t\ge9$ use $4^-,(t-4)^+$. For $t\equiv10\pmod{20}$ with $t\ge30$, take $a^+,(t-a)^-$ with $a=1$ or $5$ chosen so that $3\nmid t-a$.
+
+For necessity, two positive lengths cost at least twelve since $1^+$ excludes any other positive length. Two negative lengths cost at least nine. This excludes the listed minus cases. For plus type the least negative length is four. At $t=10$ only one negative and one positive length could work, so the only candidate is $5^-,5^+$, which conflict.
+
+\emph{Starting with $165$.}
+Comparison with $1^-,2^-,5^+$ permits exactly $k^+$ for odd $k>1$ prime to five, and $k^-$ for $4\mid k$. For minus type take an allowed positive length whenever possible. At odd multiples of five $t\ge15$ take $4^-,8^-,(t-12)^+$. For $t=10,12,14$ take respectively
+\[
+ (3^+,7^+),\quad (4^-,8^-),\quad (3^+,11^+).
+\]
+For even $t\ge16$ put $h=t/2$. Use $(h-a)^+,(h+a)^+$, choosing $a$ from $\{1,3\}$ for even $h$ and $\{2,4\}$ for odd $h$. One choice avoids multiples of five in both positions, since the two offsets are distinct up to sign modulo five. The smaller length exceeds one and the larger is less than three times the smaller.
+
+For plus type use the following lists:
+\[
+\begin{array}{c|c|l}
+ t\bmod4&\text{range}&\text{added blocks}\\\hline
+ 0&t\ge4&t^-\\
+ 1&t\ge13&9^+,(t-9)^-\\
+ 2&t\ge14&3^+,7^+,(t-10)^-\\
+ 3&t\ge7&3^+,(t-3)^-
+\end{array}
+\]
+Two positive lengths cost at least ten and two negative lengths at least twelve. Hence below nine the only minus possibilities are $0,3,7$. Up through ten, plus type requires a single negative length with at most one positive length, giving only $4,7,8$.
+
+The bounds on the number of additions are sharp. For $225$ one needs two at $t=10$ in minus type. For $165$ one needs three at $t=14$ in plus type: one negative length is divisible by four and adding one positive length gives an odd sum.
+\end{proof}
+
+\subsection{Keeping the order fixed}
+
+\begin{corollary}\label{cor:fields}
+For each of the three base groups with field size $Q$ and missing order $n$, replace $Q$ by $Q^a$ in the same dimension and type, where $a$ is a positive integer. The order $n$ is minimally missing exactly when
+\[
+ \gcd(a,\operatorname{ord}_n(Q))=1,\qquad
+ \operatorname{ord}_n(Q)=
+ \begin{cases}
+ 30&n=231,\\
+ 60&n=225,\\
+ 20&n=165 .
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+In the coprime case $a$ is odd, so a nonsquare stays nonsquare and the form retains its sign. Extension of scalars embeds the original $\Omega$ in the new one (use products of reflections and the spinor norm), and the scalar kernel pulls back to exactly the original scalar kernel. The group-ring unit therefore persists. The Frobenius subgroups on all roots of order dividing $n$ are unchanged, so the same block argument gives absence and all proper divisors still occur.
+
+In general a degree $f$ becomes $f/\gcd(a,f)$, so no minimal length increases. At $225$ a factor $3$ of $a$ shortens the nine-block and a factor $2$ or $5$ shortens the twenty-five-block. At $165$ a factor $2$ or $5$ shortens the five- or eleven-block, respectively. At $231$ a factor $3$ or $5$ shortens the seven- or eleven-block. Any shortening leaves room to adjust the sign. In the remaining noncoprime case for $231$, $a$ is even and prime to $15$, so all three blocks are split. In every noncoprime case the group itself contains the order.
+\end{proof}
+
+\paragraph{Varying the characteristic.} Each base example works over every sufficiently large prime field of size $q\equiv Q\pmod{4n}$. Indeed the signs, Frobenius orbits and central quotient are unchanged. All graph and Weyl calculations use only the prescribed eigenvalue multisets. The root-string thresholds are fixed and the inequalities for large weights hold for all sufficiently large $q$. In \eqref{eq:minusroot} replace $400$ by $\log_2 q$, since $|G|\le q^{26^2}$. The resulting bound still tends to zero, as does the bound in \eqref{eq:root}. Thus the same local estimates and integral construction apply. Dirichlet's theorem supplies infinitely many such primes.
+
+For squarefree orders we can ask how many sets of primes are affected at once. In the Gruenberg--Kegel complex \cite{Cameron} a finite set of primes is a face if the product of its members is an element order. We use the same definition for the unit group. Starting with $165$, Theorem~\ref{th:family} gives minimal nonfaces of every size at least three that become faces in the unit group. To obtain many at the same rank we put several primes in each new cyclic factor.
+
+\begin{corollary}\label{cor:many}
+For every integer $k\ge4$ and each sign $\sigma$ there is a rank $D$ such that for every positive integer $s$ the simple group
+\[
+                  \POm^\sigma_{2D}(Q_2^{\,7^{s-1}})
+\]
+has a set of $s^{k-3}$ minimally missing squarefree orders, each with exactly $k$ prime factors. The least common multiple of the orders in this set occurs in the normalized units. For $k=4$ one can take $D=11$ in minus type and $D=12$ in plus type.
+\end{corollary}
+\begin{proof}
+Use $k-3$ new blocks. Take the first of type $3^+$ for minus type and $4^-$ for plus type, and the rest of distinct positive prime lengths greater than thirteen. Let $D$ be eight plus the sum of these lengths. By Corollary~\ref{cor:fields} the base example of order $165$ persists over the displayed field, with the same signed lengths. With any one new block the pair test holds. A factor carrying at least two new primes from different blocks has length at least the product of the corresponding distinct block lengths, greater than their sum plus eight.
+
+For a new block of Frobenius degree $f$ choose, for each $0\le j<s$, a primitive prime divisor of $Q_2^{f7^j}-1$. Their degrees over the prime field are all distinct and different from $2,4,5$. Since $7\nmid f$, the degree over the displayed field is exactly $f$. Thus all $s$ primes for the block occur together in its cyclic factor. Multiplying the base unit by an element of order their product in each factor realizes the full least common multiple by the embedding above.
+
+On the chosen vertices the group complex has a simple description. Partition them into the singletons $\{3\},\{5\},\{11\}$ and the $k-3$ sets of new primes. Choosing one prime per part gives an absent order by Lemma~\ref{lem:packing} and the length bounds just proved. Omitting a whole part frees a plane to adjust the sign, even if every other part is taken in full. Thus precisely the $s^{k-3}$ choices of one prime per part are minimal nonfaces on these vertices.
+\end{proof}
+
+\subsection{Multiplying an order by a cyclic wreath product}
+
+We use the same cycle twice. In the group ring its full turn multiplies copies of the unit in separate factors. In the group the shorter cycles of its powers are the only possible source of the missing order.
+
+\begin{proposition}\label{prop:wreath}
+Suppose $n$ is minimally missing in a finite group $G$ and has at least two distinct prime divisors. Put $W=G\wr C_m$ for $m\ge1$ and $h=\gcd(m,\exp(G)/n)$. Then $V(\Z W)$ contains a unit of order $mn$ whose support contains no element of that order. Every proper divisor of $mn$ occurs in $W$, and
+\[
+ mn\in\omega(W)\quad\Longleftrightarrow\quad
+ nt\in\omega(G^t)\ \text{for some }t>1\text{ dividing }h .
+\]
+Thus $mn$ is minimally missing precisely when $h=1$, or when $h=2$ and $2n\notin\omega(G^2)$.
+\end{proposition}
+\begin{proof}
+Each maximal prime power in $n$ is a proper divisor, so $n\mid\exp(G)$. Let $\tau$ generate the top group and let $u_i$ be the copy in the $i$th factor of a normalized unit of order $n$. Then $v=u_1\tau$ maps to $\tau$ under projection to $\Z C_m$, and $v^m=\prod_i u_i$ has order $n$ by commutativity and projection to the first factor. Thus $|v|=mn$. Each term in its support has the form $(g,1,\ldots,1)\tau$ of order $m|g|\ne mn$.
+
+An element over $\tau^j$ has $t=\gcd(m,j)$ cycles of length $m/t$. Raising it to the power $m/t$ gives on each cycle the cyclic rotations of the product of its entries, all conjugate in $G$. Its order is therefore $m/t$ times the least common multiple of the orders of the $t$ products. These products can be prescribed independently, with one nonidentity entry at most per cycle. Every $t\mid m$ occurs. For order $mn$ we need least common multiple $nt$, forcing $t\mid h$ and excluding $t=1$. This proves the equivalence.
+
+Write $n=AB$ with $A,B>1$ coprime. For $p\mid n$ prime, a full cycle with product of order $n/p$ gives $mn/p$. For a prime $p\mid m$ with $p\nmid n$, use $p$ cycles with products of orders $A,B$ and the rest trivial. This gives all maximal proper divisors.
+
+It remains to see that $h>2$ always gives the order. Choose $t\mid h$ equal to an odd prime or to $4$. If $t$ is a power of a prime dividing $n$, let $P$ be the full power of that prime in $n$. There is an element of order $tP$ in $G$ since $tn\mid\exp(G)$, and another of order $n/P$. Otherwise take products of orders $t,A,B$, possible since $t\ge3$. In both cases the least common multiple is $tn$. For $h=2$ the only candidate is $t=2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:wreath}]
+For $231$ any two prime blocks in Section~\ref{sec:classes} leave room for a plane of either sign. For $225$ and $165$ use Theorem~\ref{th:family} with the empty set. Thus all three base orders are minimally missing. To rule out the exception in Proposition~\ref{prop:wreath}, take the block for the full $3$-part $P$ of $n$. Its orthogonal complement contains a split four-space. Acting by $-I$ on this four-space and trivially elsewhere gives a nonscalar involution of trivial spinor norm. It commutes with the block, giving order $2P$ also in the projective group. Together with order $n/P$ in a second copy this gives $2n\in\omega(G^2)$.
+
+For each maximal prime power $P=p^a$ of $n$, the table gives the signed length at the next power $pP$ for the original field in Theorems~\ref{th:main} and~\ref{th:minus}.
+\[
+\begin{array}{c|c|l}
+ n&d&pP:k_{pP}^{s_{pP}}\\\hline
+ 225&13&27:9^-,\quad125:50^-\\
+ 165&8 &9:1^-,\quad25:10^-,\quad121:55^+\\
+ 231&9 &9:1^-,\quad49:21^+,\quad121:55^+
+\end{array}
+\]
+Each length in the first position is strictly below the rank, leaving room for either sign. All others exceed the rank. Hence among primes dividing $n$ only $3$ divides $\exp(G)/n$. Apply Proposition~\ref{prop:wreath}. For instance, in the wreath product with $m=3$ at $n=225$ the orders $27$ and $25$ in separate factors already give $675$.
+\end{proof}
+
+\paragraph{Support in overgroups.}
+For every multiple $k$ of any one of $165,225,231$, all sufficiently large alternating groups admit a normalized integral unit of order $k$ with zero coefficient at every element of order $k$. Indeed embed $W$ by two copies of its regular permutation action and add fixed points. The alternating group itself contains an element of order $k$, the product of two disjoint $k$-cycles. The support assertion survives any embedding. In particular the total coefficient at order $k$ is zero, so some other order has nonzero total. This answers the General Bovdi Problem and the Kimmerle Problem of \cite[\S\S1--2]{MDR} negatively for these units. Even after another embedding the unit cannot be rationally conjugate to a group element. The coefficient sum at a given order takes the same value on $xy$ and $yx$ by bilinearity and conjugacy of the corresponding group products.
 
 \section{How small can the rank be in this construction?}\label{sec:min}
 
@@ -1281,7 +1511,7 @@ The least absolute rank is eight under the following hypotheses.
 \begin{enumerate}
 \item The group is a projective omega group of even dimension over an odd field of characteristic prime to the odd target order. The order has at least three distinct prime factors, or is $p^a q^b$ for distinct primes with $a,b\ge2$.
 \item For each maximal prime power $P$ in the order, one orbit up to inversion contains all primitive $P$th roots once. These blocks fill the space, so $d=\sum_P\phi(P)/2$. The order is absent and the product of these signs is wrong for the space.
-\item All power rows use only disjoint primary blocks and fixed vectors. They have mass one, zero identity coefficient away from order one, and support on orders dividing the row order. Aggregating by natural eigenvalue multiplicities gives rows indexed by external order. Each primary projection is unit mass at the corresponding power of its prescribed block. The aggregate rows satisfy the classwise power congruences modulo each prime.
+\item The power rows have integer coefficients and use only disjoint primary blocks and fixed vectors. They have mass one, zero identity coefficient away from order one, and support on orders dividing the row order. Aggregating by natural eigenvalue multiplicities gives rows indexed by external order. Each primary projection is unit mass at the corresponding power of its prescribed block. The aggregate rows satisfy the classwise power congruences modulo each prime.
 \item The cyclic Fourier multiplicities on defining-characteristic representations are nonnegative integers.
 \end{enumerate}
 \end{proposition}
@@ -1293,7 +1523,7 @@ The field size has multiplicative order four modulo $5$ and three or six modulo 
 
 Use labels $\lab{abc}$ for counts of the three-, five- and seven-blocks with cost $a+2b+3c$. Coprime powering preserves the aggregates, and powering by one of the primes deletes its coordinate even if a class splits. No three-coordinate label can occur. Allowing fixed dimension zero, the possible two-coordinate labels are contained in
 \[
-  \lab{011},\ \lab{101},\ \lab{110},\ \lab{120},\ \lab{201},\
+  \lab{011},\ \lab{101},\ \lab{110},\ \lab{120},\ \lab{201},\,
   \lab{210},\ \lab{301},\ \lab{310},\ \lab{410}.
 \]
 The other cost-six possibility $\lab{220}$ has plus sign. Allowing every listed choice can only weaken the test.
@@ -1320,7 +1550,7 @@ The minimum in Proposition~\ref{prop:rank} concerns only these hypotheses. The e
 
 The exact-arithmetic program \texttt{verify.py} checks the field and orbit data, the $S_8$ and exterior-power tests, signed graphs, rows, fibre congruences, numerical bounds and Weyl certificates. It recomputes the short-image sums of Section~\ref{sec:quotient} from the graphs and rows and checks \eqref{eq:regularZ} on labels. The bounds \eqref{eq:witness} use the trace argument. For each prefix weight of Table~\ref{tab:bounds} it compares both determinants at every label. It also checks the family examples and the integer elimination above. The character estimates, projective splittings, integral descent and unrestricted family argument are proved in the text. No group table or unit coefficient list is needed.
 
-The separate Lean~4 companion reported for the preceding version covers Propositions~\ref{prop:absence} and~\ref{prop:minus-absence} in full and 14 other results in part, including the group exclusion in Theorem~\ref{th:family}. Nine results remain open there. The Weyl inequalities, integral unit constructions and occurrence of all proper divisors remain outside that formalization.
+For Section~\ref{sec:extensions} the program also tests the rank table through increment ten by signed torus partitions, the reciprocal sums in Lemma~\ref{lem:pairs}, the three periods in Corollary~\ref{cor:fields} and the signed lengths in the proof of Theorem~\ref{th:wreath}. The proofs for arbitrary ranks, the embeddings, the wreath product argument and the existence of primitive prime divisors do not depend on these finite checks.
 \par\endgroup
 
 \section*{Author contributions and use of AI}
@@ -1334,6 +1564,17 @@ Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical 
 A. B\"achle, M. Caicedo, E. Jespers and S. Maheshwary,
 \href{https://doi.org/10.1515/jgth-2020-0165}{Global and local properties of finite groups with only finitely many central units in their integral group ring},
 \emph{J. Group Theory} \textbf{24} (2021), no.~6, 1163--1188.
+
+\bibitem{But}
+A.~A. Buturlakin,
+\href{https://doi.org/10.3103/S1055134411030035}{Spectra of finite symplectic and orthogonal groups},
+\emph{Siberian Adv. Math.} \textbf{21} (2011), no.~3, 176--210.
+\href{https://arxiv.org/abs/1102.3021}{arXiv:1102.3021}.
+
+\bibitem{Cameron}
+P.~J. Cameron,
+\href{https://doi.org/10.1515/math-2025-0171}{Simplicial complexes defined on groups},
+\emph{Open Math.} \textbf{23} (2025), no.~1, article 20250171.
 
 \bibitem{Carter}
 R.~W. Carter, \emph{Simple Groups of Lie Type},
@@ -1394,20 +1635,14 @@ in \emph{Algebraic Groups and their Representations}, Kluwer, Dordrecht, 1998, 4
 Qian Peng and Peiwei Wu,
 \emph{Rational Conjugacy of Prime-Order Torsion Units in Integral Group Rings},
 preprint, December 29, 2026.
-\href{https://doi.org/10.5281/zenodo.25747790}{doi:10.5281/zenodo.25747790}.
+\href{https://doi.org/10.5281/zenodo.25758669}{doi:10.5281/zenodo.25758669}.
 \href{https://github.com/zxcipo753/prime-order-zassenhaus-conjecture-all-finite-groups}{Manuscript and code on GitHub}.
-
-\bibitem{SP231}
-Qian Peng and Peiwei Wu,
-\emph{A Counterexample of Order 231 to the Spectrum Problem for Integral Group Rings},
-preprint, December 29, 2026.
-\href{https://doi.org/10.5281/zenodo.25750530}{doi:10.5281/zenodo.25750530}.
 
 \bibitem{PW9}
 Qian Peng and Peiwei Wu,
-\emph{A Prime-Power Counterexample of Order 9 to the First Zassenhaus Conjecture},
+\emph{Rational Conjugacy at Prime-Power Orders in Integral Group Rings},
 preprint, December 29, 2026.
-\href{https://doi.org/10.5281/zenodo.25752313}{doi:10.5281/zenodo.25752313}.
+\href{https://doi.org/10.5281/zenodo.25762053}{doi:10.5281/zenodo.25762053}.
 
 \bibitem{Sehgal}
 S.~K. Sehgal, \emph{Units in Integral Group Rings},
@@ -1416,6 +1651,11 @@ Pitman Monographs and Surveys in Pure and Applied Mathematics \textbf{69}, Longm
 \bibitem{Taylor}
 D.~E. Taylor, \emph{The Geometry of the Classical Groups},
 Sigma Series in Pure Mathematics \textbf{9}, Heldermann, Berlin, 1992.
+
+\bibitem{Zsigmondy}
+K. Zsigmondy,
+\href{https://doi.org/10.1007/BF01692444}{Zur Theorie der Potenzreste},
+\emph{Monatsh. Math. Phys.} \textbf{3} (1892), 265--284.
 
 \end{thebibliography}
 \end{document}

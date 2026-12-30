@@ -2,8 +2,8 @@
   "title": "Counterexamples to the Spectrum Problem for Integral Group Rings (Order 231, Two-Prime Order 225, Rank-8 Order 165, and Fixed-Field Families)",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-30",
-  "version": "1.2.0",
+  "publication_date": "2026-12-29",
+  "version": "1.3.0",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -14,7 +14,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "For a finite group G the spectrum problem asks whether every finite order in the augmentation-one units of ℤG occurs in G. We exhibit three finite simple orthogonal groups for which the answer is negative. The missing orders are 231 in split rank nine, 225 = 3² · 5² in minus type of rank thirteen and 165 in minus type of rank eight. Thus equality fails even for orders supported on two primes with both exponents equal to two. In the last two examples we can keep the field fixed and increase the rank to obtain infinitely many missing orders, each with all proper divisors present. The obstruction in the group is the sign of the quadratic form. To realize the orders in the group ring we prescribe a cyclic action on the regular lattice. At a repeated prime we remove projective summands over a quotient of order p and correct the traces on its kernel by induction. Combining signed Weyl traces along rays of highest weights gives sharp lower bounds for the cyclic multiplicities.",
+  "description": "We construct finite simple orthogonal groups in which the orders 231, 225 and 165, respectively, are absent but occur among the augmentation-one units of the integral group ring. All proper divisors occur in the groups. The absolute ranks are nine, thirteen and eight. The quadratic form excludes the order in each group. A cyclic action on its regular lattice realizes the order in the group ring. At a repeated prime we remove projectives over a quotient of order p and correct the traces on its kernel by induction. Over the two fixed fields we classify the ranks reached by adjoining blocks of minimal length for new primes. This gives examples of both signs in every rank from 24 for the order-225 construction and from 19 for the order-165 construction. We determine which field extensions preserve each base example. At fixed rank and characteristic the number of minimally missing squarefree orders in a single simple group can grow without bound. Cyclic wreath products give finite groups with minimally missing order 3² · 5ᵇ for every b ≥ 2.",
   "related_identifiers": [
     {
       "identifier": "https://github.com/zxcipo753/counterexample-order-231-spectrum-problem-integral-group-rings",
