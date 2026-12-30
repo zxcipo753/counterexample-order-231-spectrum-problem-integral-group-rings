@@ -4,7 +4,7 @@ from collections import Counter
 from fractions import Fraction
 from functools import lru_cache, reduce
 from itertools import combinations, permutations, product
-from math import factorial, gcd, isqrt, prod
+from math import comb, factorial, gcd, isqrt, prod
 
 
 def lcm(*values):
@@ -13,15 +13,13 @@ def lcm(*values):
 
 
 def verify_231():
-    """Keep the split rank-nine data and determinant routines self-contained."""
+    """Check the split data and return the signed power rows."""
     PRIMES = (3, 7, 11)
     ORDER = prod(PRIMES)
     Q = 14131 * 2**256 + 1
     RANK = 9
-    LIMITS = (87, 18, 9, 6, 4, 3, 3, 3, 3)
     ZERO = (0, 0, 0)
     TYPES = tuple(product((0, 1), repeat=3))
-    REAL_POLYS = ((1,1), (-1,-2,1,1), (1,3,-3,-4,1,1))
     # m is an element order in the acting cyclic group. Keys are block counts.
     ROWS = {
         1: {ZERO: 1}, 3: {(1,0,0): 1}, 7: {(0,1,0): 1}, 11: {(0,0,1): 1},
@@ -35,10 +33,6 @@ def verify_231():
               (5,1,0): -3, (5,0,0): 3}
     }
     LABELS = tuple(sorted(set().union(*ROWS.values())))
-
-    def check(cond, what):
-        if not cond:
-            raise ArithmeticError(what)
 
     def order_of(label):
         return prod(p for p,a in zip(PRIMES,label) if a)
@@ -208,214 +202,12 @@ def verify_231():
         check(bound<Fraction(1,10**6) and ORDER*131<10**6, "large weight")
         print("Local rank costs and large-weight bounds passed.")
 
-    def vand(x):
-        return prod(v-w for i,v in enumerate(x) for w in x[i+1:])
-
-    def orth(x):
-        return vand(tuple(t*t for t in x))
-
-    def rho(n):
-        return tuple(reversed(range(n)))
-
-    @lru_cache(None)
-    def signed_vand(x):
-        return sum(abs(vand(tuple(a*b for a,b in zip(x,sg))))
-                   for sg in product((-1,1),repeat=len(x)))
-
-    @lru_cache(None)
-    def assignments(t,blocks):
-        if not blocks:
-            return orth(t)
-        return sum(signed_vand(s)*assignments(tuple(x for x in t if x not in s),blocks[1:])
-                   for s in combinations(t,blocks[0]))
-
-    def block_sizes(k):
-        return tuple(sorted((a for p,a in zip(PRIMES,k) if a for _ in range(p//2)),reverse=True))
-
-    def denominator_square(k):
-        # Product over both signs of all nonsingular roots.
-        e=RANK-used(k)
-        return prod(p**(2*e*a+a*(a-1)//2+(p//2-1)*a*a) for p,a in zip(PRIMES,k))
-
-    def majorant(t,k):
-        blocks=block_sizes(k)
-        e=RANK-sum(blocks)
-        den=orth(t)*orth(rho(e))*isqrt(denominator_square(k))
-        den*=prod(vand(rho(a)) for a in blocks)
-        return Fraction(orth(rho(RANK))*assignments(t,blocks),den)
-
-    def check_tails():
-        coeff={k:sum(ram(ZERO,m)*abs(row.get(k,0)) for m,row in ROWS.items())
-               for k in LABELS if k!=ZERO}
-        bounds=[]
-        for i,cap in enumerate(LIMITS):
-            t=tuple(v+(cap if j<=i else 0) for j,v in enumerate(rho(RANK)))
-            u=sum(c*majorant(t,k) for k,c in coeff.items())
-            check(u<1, ("convex endpoint",i+1,u))
-            bounds.append((u.numerator*10**6)//u.denominator)
-        check(bounds==[989062,952559,800900,526677,508488,494851,209413,275508,534327],
-              "nine endpoint floors")
-        print("Floors of 10^6 times the nine bounds:",bounds)
-
-    # Polynomials are stored constant coefficient first.
-    def mul(f,g):
-        a=[0]*(len(f)+len(g)-1)
-        for i,u in enumerate(f):
-            for j,v in enumerate(g):
-                a[i+j]+=u*v
-        return a
-
-    def angle_polynomial(k):
-        # Roots are z+1/z. The three factors are real cyclotomic polynomials.
-        a=[1]
-        for _ in range(RANK-used(k)):
-            a=mul(a,[-2,1])
-        for count,f in zip(k,REAL_POLYS):
-            for _ in range(count):
-                a=mul(a,f)
-        check(len(a)==RANK+1 and a[-1]==1, "angle degree")
-        return a
-
-    def check_cyclotomics():
-        def resultant(f,g):
-            m,n=len(f)-1,len(g)-1
-            mat=[]
-            for poly,shifts in ((f,n),(g,m)):
-                for r in range(shifts):
-                    mat.append([0]*r+list(poly)+[0]*(shifts-r-1))
-            return abs(det(mat))
-        for p,f in zip(PRIMES,REAL_POLYS):
-            z=[0]*p
-            for i,a in enumerate(f):
-                poly=[1]
-                for _ in range(i):
-                    poly=mul(poly,[1,0,1])
-                for j,w in enumerate(poly):
-                    z[p//2-i+j]+=a*w
-            check(z==[1]*p, ("cyclotomic",p))
-            derivative=[i*f[i] for i in range(1,len(f))]
-            check(resultant(f,derivative)==p**(p//2-1),("discriminant",p))
-        for f,g in combinations(REAL_POLYS,2):
-            check(resultant(f,g)==1,"mixed resultant")
-
-    def det(a):
-        if not a:
-            return 1
-        a=[list(row) for row in a]
-        sign=prev=1
-        for i in range(len(a)-1):
-            if not a[i][i]:
-                idx=next((k for k in range(i+1,len(a)) if a[k][i]),None)
-                if idx is None:return 0
-                a[i],a[idx]=a[idx],a[i]
-                sign=-sign
-            pivot=a[i][i]
-            for row in a[i+1:]:
-                x=row[i]
-                for j in range(i+1,len(a)):
-                    z=row[j]*pivot-x*a[i][j]
-                    row[j],rem=divmod(z,prev)
-                    if rem:raise ArithmeticError("nonexact elimination")
-            prev=pivot
-        return sign*a[-1][-1]
-
-    def cheb(k,max_b):
-        f=angle_polynomial(k)
-        a=[[2]+[0]*(RANK-1),[0,1]+[0]*(RANK-2)]
-        while len(a)<=max_b:
-            c,d=a[-2:]
-            a.append([x-u-d[-1]*v for x,u,v in zip([0]+d,c,f)])
-        return a
-
-    def homogeneous(k,max_b):
-        # Complete symmetric functions from the natural eigenvalue multiset.
-        # Each prime block contributes (1-X)/(1-X**p) and each fixed line
-        # contributes 1/(1-X). Use no angle or Chebyshev polynomials here.
-        a=[1]+[0]*max_b
-        for _ in range(2*(RANK-used(k))):
-            for j in range(1,len(a)):
-                a[j]+=a[j-1]
-        for count,p in zip(k,PRIMES):
-            for _ in range(count):
-                for j in range(len(a)-1,0,-1):
-                    a[j]-=a[j-1]
-                for j in range(p,len(a)):
-                    a[j]+=a[j-p]
-        return a
-
-    def orthogonal_jt(w,h):
-        # At full length the orthogonal determinant sums the two associate SO
-        # characters, equal on the data here because of the fixed plane.
-        def value(i):
-            return h[i] if i>=0 else 0
-        return det([[value(a-i+j)-value(a-i-j-2) for j in range(len(w))]
-                    for i,a in enumerate(w)])
-
-    def weights():
-        scale=1
-        for x in LIMITS:
-            scale=scale*x//gcd(scale,x)
-        def gen(i,left,w):
-            if not i:
-                if sum(w)%2==0:yield w
-                return
-            cost=scale//LIMITS[i-1]
-            for j in range(1+(left-1)//cost):
-                yield from gen(i-1,left-cost*j,((w[0] if w else 0)+j,)+w)
-        yield from gen(RANK,scale,())
-
-    def check_small():
-        check_cyclotomics()
-        r=rho(RANK)
-        full=orth(r)
-        mods={k:cheb(k,RANK+max(LIMITS)) for k in LABELS}
-        hh={k:homogeneous(k,RANK+max(LIMITS)) for k in LABELS}
-        den={k:det([v[j] for j in r]) for k,v in mods.items()}
-        check(set(den.values())=={2}, "Weyl denominator")
-        cnt=0
-        least=(Fraction(1),())
-        small={}
-        minimizers=[]
-        fourier=[[ram(A,m) for m in ROWS] for A in TYPES]
-        for w in weights():
-            cnt+=1
-            b=tuple(j+t for j,t in zip(w,r))
-            shape=tuple(x for x in w if x)
-            F={}
-            for k,v in mods.items():
-                u=det([v[j] for j in b])
-                check(u%den[k]==0, ("character",w,k))
-                F[k]=u//den[k]
-                check(orthogonal_jt(shape,hh[k])==(2 if w[-1] else 1)*F[k],
-                      ("orthogonal determinant",w,k))
-            check(full*F[ZERO]==orth(b),("dimension",w))
-            traces=[sum(c*F[k] for k,c in row.items()) for row in ROWS.values()]
-            nums=[sum(j*v for j,v in zip(ramrow,traces)) for ramrow in fourier]
-            check(all(z>=0 and z%ORDER==0 for z in nums),("multiplicity",w,nums))
-            check(sum((v//ORDER)*ram(ZERO,order_of(A)) for A,v in zip(TYPES,nums))
-                  ==F[ZERO], ("total",w))
-            if sum(w)>2:
-                least=min(least,(Fraction(min(nums),F[ZERO]),w))
-                minimizers.extend((shape,order_of(A)) for A,z in zip(TYPES,nums)
-                                  if 1235*z==211*F[ZERO])
-            else:
-                row=sorted((order_of(A),z//ORDER) for A,z in zip(TYPES,nums))
-                small[shape]=(F[ZERO],tuple(v for _,v in row))
-        check(cnt==10187 and least[0]==Fraction(211,1235),"finite range")
-        check(minimizers==[((3,3,2),3)],"partition and character order at minimum")
-        check(small=={():(1,(1,0,0,0,0,0,0,0)), (1,1):(153,(9,0,2,4,1,1,1,0)),
-                      (2,):(170,(8,1,3,5,1,1,1,0))}, "small multiplicity rows")
-        print("Even weights:",cnt,"  Fourier numerators:",cnt*8)
-        print("Second determinant checks:",cnt*len(LABELS))
-        print("Minimum numerator/dimension beyond size two:",least)
-
     field_check()
     check_rows()
     rational_subtraction()
     exterior_control()
     check_constants()
-    check_tails()
-    check_small()
+    return ROWS
 
 
 # A block count of -1 means one full block of primitive p^2-roots.
@@ -441,8 +233,8 @@ PAIR = [((0,1,1),1,0), ((1,0,1),11,-2), ((1,1,0),0,-1),
         ((2,2,0),-7,2), ((3,1,0),-5,2), ((3,2,0),7,-3),
         ((5,1,0),-2,1)]
 FIELDS = {225: 15037*2**256 + 1, 165: 14131*2**256 + 1}
-PRIMES = {225: (3,5), 165: (3,5,11)}
-RANK = {225: 13, 165: 8}
+PRIMES = {231: (3,7,11), 105: (3,5,7), 225: (3,5), 165: (3,5,11)}
+RANK = {231: 9, 105: 6, 225: 13, 165: 8}
 
 
 def check(test, detail):
@@ -478,7 +270,7 @@ def power(t,k):
 def ram(m,j):
     # Sum of the character with exponent j over elements of order m.
     a=1
-    for p in (3,5,11):
+    for p in (3,5,7,11):
         if m%p: continue
         r=p*p if m%(p*p)==0 else p
         a*= (r-r//p if j%r==0 else -r//p if j%(r//p)==0 else 0)
@@ -488,8 +280,7 @@ def ram(m,j):
 def certify_field(n):
     q=FIELDS[n]
     f,r,a=(2**256,2,3)
-    check((q-1)%f==0 and f*f>q and pow(a,q-1,q)==1 and
-          gcd(q,pow(a,(q-1)//r,q)-1)==1,'prime certificate')
+    check((q-1)%f==0 and f*f>q and pow(a,(q-1)//r,q)==q-1,'prime certificate')
     check(10**80<q<2**400 and q%4==1,'field constants')
     def orbit(m):
         j=next(i for i in range(1,m) if pow(q,i,m)==1)
@@ -618,12 +409,10 @@ def check_rows(n):
     check([sum(map(abs,g.values())) for g in rows.values()]==
           ([1,1,1,1,719,1,731,59,3] if n==225 else [1,1,1,1,171,1,1,75]),
           'absolute row sums')
-    H=Counter()
     for m,g in rows.items():
         check(sum(g.values())==1 and g.get(z,0)==int(m==1),('mass',m))
         for t,b in g.items():
             check(power(t,m)==z and used(t)<RANK[n],(m,t))
-            if t!=z:H[t]+=ram(m,0)*abs(b)
             if used(t)==RANK[n]-1:
                 if n==225:
                     check(t in [(2,-1),(2,5)] and sum(map(abs,t))%2==1,('fixed plane',t))
@@ -691,7 +480,7 @@ def check_rows(n):
             check(c==mass and c>1,'unremoved positive projective cost')
     print(n,'graph norm',graph_norm,'row norms',
           {m:sum(map(abs,g.values())) for m,g in rows.items()},flush=True)
-    return rows,dict(H)
+    return rows
 
 
 def constants():
@@ -733,51 +522,64 @@ def signed(t):
     return 2**h*orth(t[::2])*orth(t[1::2])*prod(t[h%2::2])
 
 
-def blocks(t):
-    return tuple(sorted((1 if x<0 else x for p,x in zip((3,5,11),t) if x
+def fixed_pairs(n,t):
+    return RANK[n]-sum(block_width(p,x) for p,x in zip(PRIMES[n],t))
+
+
+def blocks(primes,t):
+    return tuple(sorted((1 if x<0 else x for p,x in zip(primes,t) if x
                          for _ in range((p if x<0 else 1)*(p//2))),reverse=True))
 
 
-def square(t,e):
+def square(primes,t,e):
     return prod(p**(2*e + (4 if p==3 else 17) if x<0 else
                     2*e*x+x*(x-1)//2+(p//2-1)*x*x)
-                for x,p in zip(t,(3,5,11)))
+                for x,p in zip(t,primes))
 
 
-def endpoint(d,i,cap,H):
-    b=tuple(x+cap if j<i else x for j,x in enumerate(rho(d)))
+def endpoint(n,i,cap,H):
+    """Clear the common gap denominator, using the degrees of D and L."""
+    d,primes=RANK[n],PRIMES[n]
+    q=cap.denominator
+    b=tuple(q*x+(cap.numerator if j<i else 0) for j,x in enumerate(rho(d)))
+    @lru_cache(None)
+    def D(v):
+        return D(v[1:])*prod(v[0]**2-x*x for x in v[1:]) if v else 1
     @lru_cache(None)
     def sv(v):return signed(v)
     @lru_cache(None)
     def assign(v,bs,e):
-        if not bs:return orth(v)
+        if not bs:return D(v)
         if bs[0]==1:
-            return factorial(len(bs))*2**len(bs)*sum(orth(z) for z in combinations(v,e))
+            return factorial(len(bs))*2**len(bs)*sum(D(z) for z in combinations(v,e))
         return sum(sv(z)*assign(tuple(x for x in v if x not in z),bs[1:],e)
                    for z in combinations(v,bs[0]))
     f=Fraction(0)
     for t,c in H.items():
-        e=d-used(t)
-        bs=blocks(t)
+        e=fixed_pairs(n,t)
+        bs=blocks(primes,t)
         check(e>0 and sum(bs)+e==d,('blocks',t))
-        den=orth(rho(e))*isqrt(square(t,e))*prod(vand(rho(h)) for h in bs)
-        f+=Fraction(c*assign(b,bs,e),den)
+        den=orth(rho(e))*isqrt(square(primes,t,e))*prod(vand(rho(h)) for h in bs)
+        lost=d*(d-1)-e*(e-1)-sum(h*(h-1)//2 for h in bs)
+        f+=Fraction(c*q**lost*assign(b,bs,e),den)
+    D.cache_clear()
     assign.cache_clear()
     sv.cache_clear()
     return f*Fraction(orth(rho(d)),orth(b))
 
 
 def simplex(caps):
-    scale=lcm(*caps)
-    costs=tuple(scale//c for c in caps)
-    def go(i,left,v):
-        if i==0:
-            yield v,1+(left-1)//costs[0]
+    """Only the last d-1 gaps enter. All the first gaps remain free."""
+    scale=lcm(*(c.numerator for c in caps))
+    costs=[scale*c.denominator//c.numerator for c in caps]
+    def visit(i,budget,v):
+        if i<0:
+            yield v
             return
-        a=v[0] if v else 0
-        for k in range(1+(left-1)//costs[i]):
-            yield from go(i-1,left-k*costs[i],(a+k,)+v)
-    yield from go(len(caps)-1,scale,())
+        for k in range(1+(budget-1)//costs[i]):
+            a=(v[0] if v else 0)+k
+            yield from visit(i-1,budget-k*costs[i],(a,)+v)
+    yield from visit(len(caps)-1,scale,())
 
 
 # Angles parameterized by a=2-z-1/z. Each interval has width 1/1000.
@@ -800,8 +602,8 @@ def perm_terms(L):
             for a in permutations(L)]
 
 
-def dd_chains(H,percent):
-    """Find all gaps where the divided-difference estimate needs an exact test."""
+def dd_tails(H,percent):
+    """Cut at first gap zero. A successful bound covers all completions."""
     angle_brackets()
     terms=[]
     for t,L in zip(((0,1),(-1,0)),INTERVALS):
@@ -830,19 +632,17 @@ def dd_chains(H,percent):
             for i,j in enumerate(a): f*=cols[j][i-len(a)]
             u+=f
         return u>percent*den
-    def go(i,v):
-        a=v[0] if v else 0
-        j=0
-        while True:
-            if j or i==0:
-                b=tuple(x+y for x,y in zip((a+j,)*(i+1)+v,rho(13)))
-                if not expensive(b):break
-            if i:
-                yield from go(i-1,(a+j,)+v)
-            j+=1
-            check(j<500,('divided difference cap',i))
-        if not i and j:yield v,j
-    yield from go(12,())
+    def visit(i,v):
+        if i==0:
+            yield v
+            return
+        for j in range(500):
+            a=(v[0] if v else 0)+j
+            b=tuple(x+y for x,y in zip((a,)*(i+1)+v,rho(13)))
+            if not expensive(b):return
+            yield from visit(i-1,(a,)+v)
+        raise ArithmeticError(('no stopping point',i,v))
+    yield from visit(12,())
     table.cache_clear()
 
 
@@ -861,7 +661,8 @@ def det(A):
         t=B[i][i]
         for row in B[i+1:]:
             for j in range(i+1,len(B)):
-                row[j]=(row[j]*t-row[i]*B[i][j])//last
+                row[j],r=divmod(row[j]*t-row[i]*B[i][j],last)
+                if r:raise ArithmeticError('inexact elimination')
         last=t
     return B[-1][-1]*sgn
 
@@ -901,13 +702,18 @@ def discriminants():
         for v,s in ((f,n),(g,m)):
             for j in range(s):a.append([0]*j+list(v)+[0]*(s-1-j))
         return abs(det(a))
-    for n in (165,225):
+    for n in (231,165,225):
         ps=PRIMES[n]
         ff=[]
         for p in ps:
             for sq in range(2 if n==225 else 1):
                 f=realpoly(p,sq)
                 check(f[-1]==1 and sum(a*2**i for i,a in enumerate(f))==p,'real polynomial')
+                h=p if sq else 1
+                z=[0]*(2*len(f)-1)
+                for i,a in enumerate(f):
+                    for j in range(i+1):z[len(f)-1-i+2*j]+=a*comb(i,j)
+                check(z==[int(j%h==0) for j in range(len(z))],('cyclotomic',p,h))
                 k=(4 if p==3 else 17) if sq else (p//2-1)
                 check(resultant(f,[i*x for i,x in enumerate(f) if i])==p**k,'discriminant')
                 ff.append((p,f))
@@ -920,12 +726,12 @@ def discriminants():
 
 
 @lru_cache(None)
-def matrix(t,rank_six=False):
+def matrix(n,t):
     # Remainders of P_i in decreasing Chebyshev basis (1 instead of P_0).
     # Use P_0/2 as the row of degree zero, correcting its factor globally.
-    d=6 if rank_six else 13 if len(t)==2 else 8
-    primes=(3,5,7) if rank_six else (3,5,11)
-    e=d-sum(block_width(p,x) for p,x in zip(primes,t))
+    d=RANK[n]
+    primes=PRIMES[n]
+    e=fixed_pairs(n,t)
     f=[1]
     for _ in range(e):f=mul(f,[-2,1])
     for p,x in zip(primes,t):
@@ -934,7 +740,7 @@ def matrix(t,rank_six=False):
     C=chebyshev(d)
     C[0]=[1]
     rem=[[2]+[0]*(d-1),[0,1]+[0]*(d-2)]
-    while len(rem)<=520:
+    while len(rem)<=80:
         x,y=rem[-2:]
         rem.append([a-b-y[-1]*c for a,b,c in zip([0]+y,x,f)])
     ret=[]
@@ -952,7 +758,7 @@ def matrix(t,rank_six=False):
     return ret
 
 
-def values(b,labels,compare):
+def values(n,b,labels):
     # In the normalized matrix, each row with degree < d is a coordinate row.
     d=len(b)
     high=[j for j in b if j>=d]
@@ -961,9 +767,9 @@ def values(b,labels,compare):
     sign=(-1)**(sum(cols)-len(cols)*(len(cols)-1)//2)
     values={}
     for t in labels:
-        M=matrix(t)
+        M=matrix(n,t)
         value=sign*det([[M[i][j] for j in cols] for i in high])
-        if compare:check(value==det([M[i] for i in b]),('minor',b,t))
+        check(value==det([M[i] for i in b]),('minor',b,t))
         if b[-1]:
             check(value%2==0,'half determinant')
             value//=2
@@ -972,13 +778,13 @@ def values(b,labels,compare):
 
 
 @lru_cache(None)
-def complete(t):
+def complete(n,t):
     # Independent expansion of the reciprocal characteristic polynomial.
-    d=13 if len(t)==2 else 8
-    H=[1]+[0]*550
-    for _ in range(2*(d-used(t))):
+    d=RANK[n]
+    H=[1]+[0]*100
+    for _ in range(2*fixed_pairs(n,t)):
         for j in range(1,len(H)):H[j]+=H[j-1]
-    for p,x in zip((3,5,11),t):
+    for p,x in zip(PRIMES[n],t):
         h=p if x==-1 else 1
         for _ in range(abs(x)):
             for j in range(len(H)-1,h-1,-1):H[j]-=H[j-h]
@@ -986,120 +792,274 @@ def complete(t):
     return H
 
 
-def second_formula(w,t):
-    H=complete(t)
+def second_formula(n,w,t):
+    H=complete(n,t)
     shape=[a for a in w if a]
     def h(j):return H[j] if j>=0 else 0
     return det([[h(x-i+j)-h(x-i-j-2) for j in range(len(shape))]
                 for i,x in enumerate(shape)])
 
 
-def chain_values(t,tail,cols,r,start,length):
-    # Expand the determinant in its top row. All lower rows of degree <d
-    # are coordinate rows. Dropping them gives one common sign for all t.
-    M=matrix(t)
-    sub=[[M[i][j] for j in cols] for i in tail[:r-1]]
-    cof=[(-1)**j*det([u[:j]+u[j+1:] for u in sub]) for j in range(r)]
-    stop=start+length
-    check(stop<=len(M),'character table extent')
-    if r==1:
-        a,=cols
-        return [row[a] for row in M[start:stop]]
-    if r==2:
-        a,b=cols
-        x,y=cof
-        return [x*u[a]+y*u[b] for u in M[start:stop]]
-    if r==3:
-        a,b,c=cols
-        x,y,z=cof
-        return [x*u[a]+y*u[b]+z*u[c] for u in M[start:stop]]
-    if r==4:
-        a,b,c,h=cols
-        x,y,z,v=cof
-        return [x*u[a]+y*u[b]+z*u[c]+v*u[h] for u in M[start:stop]]
-    return [sum(c*row[j] for j,c in zip(cols,cof)) for row in M[start:stop]]
-
-
-def screen(chains,H,percent,exceptions):
-    d=13
-    total=fail=0
-    for v,num in chains:
-        total+=num
-        tail=tuple(x+y for x,y in zip(v,rho(d-1)))
-        cols=tuple(j for j in range(d) if d-1-j not in tail)
-        r=len(cols)
-        start=v[0]+d-1
-        # The common sign and the common factor at degree zero cancel.
-        dim=chain_values((0,0),tail,cols,r,start,num)
-        sums=[0]*num
-        for t,c in H.items():
-            vals=chain_values(t,tail,cols,r,start,num)
-            for j,a in enumerate(vals):sums[j]+=c*abs(a)
-        for j,x in enumerate(sums):
-            check(dim[j]!=0,'dimension')
-            if 100*x>percent*abs(dim[j]):
-                exceptions.add((v[0]+j,)+v)
-                fail+=1
-    check((total,fail)=={38:(202254,16824),46:(1665646,8390),16:(94116,2447)}[percent],
-          ('screen counts',percent,total,fail))
-    print('  screened',total,'weights at',percent,'percent. Exceptions',fail,flush=True)
-
-
-def exact_fourier(n,H,rows,weights):
+# First-row interpolation. A frequency q=p^h contributes functions of b mod q
+# with zero sum on each fibre mod q/p, times b^l. The omitted value in each
+# fibre is the negative sum of the others. The zero frequency is polynomial.
+def interpolate(n,t):
     d=RANK[n]
-    R=rho(d)
-    D=orth(R)
-    z=(0,)*len(PRIMES[n])
-    ramrows=[[ram(m,j) for m in rows] for j in divisors(n)]
-    least=(Fraction(10),())
-    comparisons=0
-    for index,w in enumerate(sorted(weights)):
-        b=tuple(i+j for i,j in zip(w,R))
-        F=values(b,[z]+list(H),sum(w)<=6)
-        check(F[z]*D==orth(b),('dimension formula',w))
-        if sum(w)<=10 or index%53==0:
-            for t,x in F.items():
-                check(second_formula(w,t)==(2 if w[-1] else 1)*x,('Jacobi-Trudi',w,t))
-                comparisons+=1
-        V=[sum(c*F[t] for t,c in r.items()) for r in rows.values()]
-        nums=[sum(x*y for x,y in zip(row,V)) for row in ramrows]
-        check(all(v>=0 and v%n==0 for v in nums),('Fourier',n,w,nums))
-        check(sum(ram(n//j,0)*v for j,v in zip(divisors(n),nums))==n*F[z],
-              ('degrees',w))
-        if sum(w)>3:least=min(least,(Fraction(min(nums),F[z]),w))
-    check((len(weights),len(weights)*len(rows),comparisons,least[0])==
-          ((3312,26496,3510,Fraction(6,17)) if n==165 else
-           (16889,152001,21888,Fraction(15,52))),('Fourier totals',n))
-    print(n,'exact Fourier weights',len(weights),'numerators',len(weights)*len(rows),
-          'second determinant checks',comparisons,
-          'minimum ratio above size 3',least,flush=True)
+    e=fixed_pairs(n,t)
+    terms=[(1,j,0,0) for j in range(2*e-1)]
+    for p,x in zip(PRIMES[n],t):
+        if x:
+            q=block_order(p,x)
+            h=q//p
+            terms.extend((q,j,r,q-h+r%h) for j in range(abs(x)) for r in range(q-h))
+    m=2*d-1
+    check(len(terms)==m and e>0,('basis size',n,t))
+    # Solve for all columns at once using b=1,...,2d-1.
+    def design(b):
+        return [b**j*(1 if q==1 else (b%q==r)-(b%q==s)) for q,j,r,s in terms]
+    M=matrix(n,t)
+    A=[design(i)+list(M[i]) for i in range(1,m+1)]
+    last=1
+    for i in range(m):
+        k=next(k for k in range(i,m) if A[k][i])
+        A[k],A[i]=A[i],A[k]
+        for row in A[i+1:]:
+            for j in range(i+1,m+d):
+                row[j],r=divmod(A[i][i]*row[j]-row[i]*A[i][j],last)
+                check(r==0,'interpolation division')
+        last=A[i][i]
+    sol=[None]*m
+    for i in reversed(range(m)):
+        sol[i]=[(A[i][m+c]-sum(A[i][k]*sol[k][c] for k in range(i+1,m)))/Fraction(A[i][i])
+                for c in range(d)]
+    den=lcm(*(x.denominator for row in sol for x in row))
+    sol=[[int(x*den) for x in row] for row in sol]
+    # Check the whole recurrence window and additional values independently.
+    for b in range(1,len(M)):
+        row=design(b)
+        check([sum(x*y for x,y in zip(row,col)) for col in zip(*sol)]==
+              [den*x for x in M[b]],('interpolation',n,t,b))
+    parts={}
+    for (q,j,r,s),row in zip(terms,sol):
+        if not any(row):continue
+        key=q,j
+        arr=parts.setdefault(key,[[0]*d for _ in range(q)])
+        arr[r]=row
+        if q>1:arr[s]=[x-y for x,y in zip(arr[s],row)]
+    return den,parts
 
 
-def endpoints(d,caps,H,percent):
-    bounds=[endpoint(d,i,c,H) for i,c in enumerate(caps,1)]
-    check(int(max(bounds)*10**6)=={100:678500,46:459290,16:146518}[percent],
-          ('maximum endpoint',percent))
-    print('  endpoint floors x 10^6', [int(v*10**6) for v in bounds],flush=True)
-    check(len(caps)==d and all(100*v<=percent for v in bounds),'convex bound')
+def first_rows(n,labels):
+    tables={t:interpolate(n,t) for t in labels}
+    scale=lcm(*(den for den,parts in tables.values()))
+    return scale,{t:{key:tuple(tuple(x*(scale//den) for x in row) for row in a)
+                     for key,a in parts.items()} for t,(den,parts) in tables.items()}
 
 
-def angles(n,rows,H):
-    if n==165:
-        caps=(48,11,6,4,3,3,3,3)
-        endpoints(8,caps,H,100)
-        weights={(v[0]+j,)+v for v,num in simplex(caps) for j in range(num)}
-    else:
-        A={t:H[t] for t in ((-1,0),(0,1))}
-        B={t:H[t] for t in ((2,0),(1,1),(-1,1),(0,2))}
-        C={t:v for t,v in H.items() if t not in A and t not in B}
-        capsB=(218,38,18,11,8,6,5,4,4,4,4,4,4)
-        capsC=(104,23,12,7,5,4,4,3,3,3,3,3,3)
-        weights=set()
-        screen(dd_chains(A,38),A,38,weights)
-        for G,cap,budget in [(B,capsB,46),(C,capsC,16)]:
-            endpoints(13,cap,G,budget)
-            screen(simplex(cap),G,budget,weights)
-    exact_fourier(n,H,rows,weights)
+def contract(n,t,w,cols,table):
+    # w excludes the leading part. Its low degrees force coordinate rows.
+    # The sign moves the remaining columns to the front in increasing order.
+    # At full length this gives twice the trace, also for the dimension.
+    M=matrix(n,t)
+    r=len(cols)
+    tail=[[M[w[i]+len(w)-1-i][j] for j in cols] for i in range(r-1)]
+    s=(-1)**(sum(cols)-r*(r-1)//2)
+    c=[s*(-1)**j*det([u[:j]+u[j+1:] for u in tail]) for j in range(r)]
+    return {k:[sum(x*u[j] for j,x in zip(cols,c)) for u in v] for k,v in table.items()}
+
+
+def shift(v,a):
+    """Coefficients after replacing b by a+Y, ascending powers."""
+    v=v[:]
+    for j in range(1,len(v)):
+        for k in range(len(v)-1,j-1,-1):
+            v[k-1]+=a*v[k]
+    return v
+
+
+def envelope(terms):
+    size=1+max((j for q,j in terms),default=0)
+    lo=[0]*size
+    hi=[0]*size
+    for (_,j),v in terms.items():
+        lo[j]+=min(v)
+        hi[j]+=max(v)
+    return lo,hi
+
+
+def combine(row,F):
+    """Add signed vectors at each (period, degree) before taking extrema."""
+    out={}
+    for t,c in row.items():
+        for key,v in F[t].items():
+            if key not in out:out[key]=[c*x for x in v]
+            else:out[key]=[a+c*x for a,x in zip(out[key],v)]
+    return out
+
+
+def passes(limits,top,a,ratio):
+    # For each Taylor coefficient the loss is at most max(-u*lo,v*hi).
+    score=[0]*len(top)
+    for u,v,(lo,hi) in limits:
+        check(len(lo)==len(hi)<=len(top),'degree of ray bound')
+        for j,(x,y) in enumerate(zip(shift(lo,a),shift(hi,a))):
+            score[j]+=max(-u*x,v*y)
+    return all(x*ratio.denominator<y*ratio.numerator for x,y in zip(score,shift(top,a)))
+
+
+def free_columns(w):
+    forced={i+1-x for i,x in enumerate(w) if x<=i+1}
+    return tuple(j for j in range(len(w)+1) if j not in forced)
+
+
+def ray_dimension(n,w,scale):
+    """Same scale and degree-zero convention as the cofactor expansion."""
+    d=RANK[n]
+    b=tuple(x+y for x,y in zip(w,rho(d-1)))
+    v=[1]
+    for x in b:v=mul(v,[-x*x,0,1])
+    u=scale*(2 if w[-1] else 1)*orth(b)
+    den=orth(rho(d))
+    check(u%den==0,('dimension scale',w))
+    return [x*(u//den) for x in v]
+
+
+def tails(n,H,table,scale):
+    """Bound all first parts at once outside the returned set of tails."""
+    def convex(group,caps,budget,expected):
+        check(len(caps)==RANK[n]-1,'cap length')
+        bd=[endpoint(n,i,c,group) for i,c in enumerate(caps,2)]
+        check(100*max(bd)<budget,('cap',n,max(bd)))
+        W=set(simplex(caps))
+        check(int(max(bd)*10**6)==expected,('endpoint maximum',n))
+        print(n,'endpoint floors x 10^6',[int(x*10**6) for x in bd],'tails',len(W),flush=True)
+        return W
+    if n==231:return convex(H,(19,9,6,4,3,3,3,3),82,809374)
+    if n==165:return convex(H,(12,6,4,3,3,3,3),64,469672)
+    A={t:H[t] for t in ((-1,0),(0,1))}
+    B={t:H[t] for t in ((2,0),(1,1),(-1,1),(0,2))}
+    C={t:h for t,h in H.items() if t not in A and t not in B}
+    capB=(40,18,11,Fraction(15,2),Fraction(11,2),Fraction(9,2),Fraction(15,4))+(Fraction(7,2),)*5
+    capC=(24,12,8,5,4,4,3,3,3,3,3,3)
+    hard=set()
+    stages=[(A,31,None,0,(25724,2842,2842)),
+            (B,30,capB,294027,(37245,1581,2863)),
+            (C,10,capC,91882,(5821,510,2863))]
+    for group,budget,caps,maximum,counts in stages:
+        W=set(dd_tails(group,budget)) if caps is None else convex(group,caps,budget,maximum)
+        failed=set()
+        for w in W:
+            cols=free_columns(w)
+            bounds=[(h,h,envelope(contract(n,t,w,cols,table[t]))) for t,h in group.items()]
+            if not passes(bounds,ray_dimension(n,w,scale),w[0]+12,Fraction(budget,100)):
+                failed.add(w)
+        hard.update(failed)
+        check((len(W),len(failed),len(hard))==counts,('tail counts',budget))
+        print(n,'budget',budget,'tails',len(W),'retained',len(failed),'union',len(hard),flush=True)
+    return hard
+
+
+def condition_three(n,T,penalty):
+    """Fix the 3-part of the exponent, then bound all other parts at once."""
+    q=9 if n==225 else 3
+    def lower(j):
+        S={r:sum(ram(a,j)*T[a*r] for a in divisors(q)) for r in divisors(n//q)}
+        return S[1]-sum(max(-penalty[r][0]*x,penalty[r][1]*x) for r,x in S.items() if r>1)
+    return min(map(lower,divisors(q)))
+
+
+# The values are the minimum multiplicities indexed by partition on the
+# exceptional list. Concatenation denotes parts, all of them single digits.
+BASE={'':0,'1':0,'2':0,'11':0}
+EXCEPTIONS={
+    231:{'':0,'2':0,'11':0,'31':24,'22':15,'211':21,'1111':5,
+         '332':7596,'1'*8:62,'2'+'1'*8:837},
+    225:{**BASE,'3':0,'21':0,'111':0,'4':30,'31':81,'22':50},
+    165:{**BASE,'3':1,'21':2,'111':1,'4':8,'1111':5}
+}
+
+
+def weyl(n,rows):
+    """Prove a strict margin off a computed finite list, then check equality."""
+    d,pr=RANK[n],PRIMES[n]
+    zero=(0,)*len(pr)
+    r=rho(d)
+    div=divisors(n)
+    labels=sorted(set().union(*rows.values()))
+    H={t:sum(ram(m,0)*abs(row.get(t,0)) for m,row in rows.items())
+       for t in labels if t!=zero}
+    minimum={231:Fraction(211,1235),225:Fraction(15,52),165:Fraction(6,17)}[n]
+    lim=1-minimum
+    check(Fraction({231:82,225:71,165:64}[n],100)<lim,'strict outer margin')
+    penalty={m:(ram(m,0),-min(ram(m,j) for j in div)) for m in div if m>1}
+    check(all(v*(min(p for p in pr if m%p==0)-1)==u for m,(u,v) in penalty.items()),
+          'one-sided Ramanujan limits')
+    scale,table=first_rows(n,labels)
+    W=tails(n,H,table,scale)
+    tested={}
+    conditional=0
+    equal=[]
+    small={}
+    prefixes=Counter()
+    count=0
+    for w in sorted(W):
+        # The ray begins at b_1=b_2+1. No parity cut is used on an infinite ray.
+        a=w[0]+d-1
+        cols=free_columns(w)
+        F={t:contract(n,t,w,cols,table[t]) for t in labels}
+        top=ray_dimension(n,w,scale)
+        low,high=envelope(F[zero])
+        check(low==high==top,('identity polynomial',n,w))
+        limits=[(u,v,envelope(combine(rows[m],F))) for m,(u,v) in penalty.items()]
+        # A failed loop raises below. It never silently discards larger gaps.
+        for gap in range(50):
+            b=a+gap
+            if passes(limits,top,b,lim):break
+            part=(w[0]+gap,)+w
+            if n==231 and sum(part)%2:continue
+            count+=1
+            deg=tuple(x+y for x,y in zip(r,part))
+            f=values(n,deg,labels)
+            check(f[zero]*orth(r)==orth(deg),('dimension',n,part))
+            for t,v in f.items():
+                trace=(2 if part[-1] else 1)*v
+                check(second_formula(n,part,t)==trace,('Jacobi-Trudi',n,t,part))
+                check(sum(b**j*V[b%q] for (q,j),V in F[t].items())==scale*trace,
+                      ('first row',n,t,part))
+            T={m:sum(c*f[t] for t,c in row.items()) for m,row in rows.items()}
+            if n==225 and part==(4,)+(0,)*12:
+                check([T[m] for m in div]==[23400,4743,0,8625,18,105,0,-12,0] and
+                      sum(abs(c*f[t]) for t,c in rows[45].items())==658950,'signed example')
+            loss=sum(max(-u*T[m],v*T[m]) for m,(u,v) in penalty.items())
+            if loss*lim.denominator<lim.numerator*T[1]:continue
+            conditional+=1
+            if condition_three(n,T,penalty)>minimum*T[1]:continue
+            shape=tuple(x for x in part if x)
+            nums={n//j:sum(ram(m,j)*T[m] for m in div) for j in div}
+            check(all(v>=0 and v%n==0 for v in nums.values()),('Fourier',n,part,nums))
+            check(sum(ram(m,0)*v for m,v in nums.items())==n*T[1],('degree',n,part))
+            tested[shape]=min(nums.values())//n
+            if sum(part)>(2 if n==231 else 3):
+                check(min(nums.values())>=minimum*T[1],('minimum',n,part))
+                equal.extend((shape,m) for m,v in nums.items() if v==minimum*T[1])
+            else:small[shape]=(T[1],tuple(nums[m]//n for m in div))
+        else:raise ArithmeticError(('no ray cutoff',n,w))
+        prefixes[gap]+=1
+    check(tested=={tuple(map(int,k)):v for k,v in EXCEPTIONS[n].items()},
+          ('exception table',n,tested))
+    expect={231:((3,3,2),3),225:((4,),15),165:((4,),165)}
+    check(equal==[expect[n]],('attainment',n,equal))
+    checks={231:(1233,16,69,62,1380),225:(2863,9,896,25,43008),165:(277,9,48,23,864)}
+    check((len(W),max(prefixes),count,conditional,count*len(labels))==checks[n],
+          ('ray totals',n,prefixes,count,conditional))
+    if n==231:
+        check(small=={():(1,(1,0,0,0,0,0,0,0)), (1,1):(153,(9,0,2,4,1,1,1,0)),
+                      (2,):(170,(8,1,3,5,1,1,1,0))},'small multiplicity rows')
+    print(n,'signed rays',len(W),'cutoffs',sorted(prefixes.items()),flush=True)
+    print(n,'prefix weights',count,'Jacobi-Trudi',count*len(labels),'conditioned',conditional,
+          'Fourier weights',len(tested),'numerators',len(tested)*len(div),flush=True)
+    print(n,'sharp ratio',minimum,'at (partition, character order)',equal[0],flush=True)
+    return len(W),count,len(tested),len(tested)*len(div)
 
 
 def bezout(x,y):
@@ -1184,7 +1144,7 @@ def rank_six():
     for m in range(2,6):
         for w in partitions(m,m):
             b=tuple(x+y for x,y in zip(w+(0,)*(6-len(w)),rho(6)))
-            F={t:det([matrix(t,True)[i] for i in b]) for t in labels}
+            F={t:det([matrix(105,t)[i] for i in b]) for t in labels}
             check(F[zero]*orth(rho(6))==orth(b),'D6 dimension')
             traces=[[sum(c*F[t] for t,c in r.items()) for r in cols] for cols in rows]
             for a in types:
@@ -1197,13 +1157,18 @@ def rank_six():
     print('D6 obstruction. Constraints',len(constraints),'elimination nodes',count,flush=True)
 
 
+
 if __name__=='__main__':
-    verify_231()
+    split_rows=verify_231()
     constants()
     discriminants()
     rank_six()
-    for order in (165,225):
+    stats=[weyl(231,split_rows)]
+    for order in (225,165):
         certify_field(order)
         family_examples(order)
-        angles(order,*check_rows(order))
+        stats.append(weyl(order,check_rows(order)))
+    totals=tuple(map(sum,zip(*stats)))
+    check(totals==(4373,1013,29,242),'certificate totals')
+    print('Signed rays, prefix weights, full Fourier weights, numerators:',totals)
     print('All finite checks passed. The lattice and family arguments are mathematical.')

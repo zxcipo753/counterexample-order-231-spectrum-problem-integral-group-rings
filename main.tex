@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=29mm,headheight=14pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
-\usepackage[hidelinks]{hyperref}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
 \hypersetup{pdftitle={Counterexamples to the Spectrum Problem for Integral Group Rings (Order 231, Two-Prime Order 225, Rank-8 Order 165, and Fixed-Field Families)},
   pdfauthor={Qian Peng and Peiwei Wu},
   pdfsubject={Torsion units and element orders in integral group rings}}
@@ -44,7 +44,7 @@ and Fixed-Field Families)}
 \maketitle
 
 \begin{abstract}
-For a finite group $G$ the spectrum problem asks whether every finite order in the augmentation-one units of $\Z G$ occurs in $G$. We exhibit three finite simple orthogonal groups for which the answer is negative. The missing orders are $231$ in split rank nine, $225=3^2\cdot5^2$ in minus type of rank thirteen and $165$ in minus type of rank eight. Thus equality fails even for orders supported on two primes with both exponents equal to two. In the last two examples we can keep the field fixed and increase the rank to obtain infinitely many missing orders, each with all proper divisors present. The obstruction in the group is the sign of the quadratic form. To realize the orders in the group ring we prescribe a cyclic action on the regular lattice. At a repeated prime we remove projective summands over a quotient of order $p$ and correct the traces on its kernel by induction. Bounds for Weyl characters reduce the defining-characteristic inequalities to finite calculations.
+For a finite group $G$ the spectrum problem asks whether every finite order in the augmentation-one units of $\Z G$ occurs in $G$. We exhibit three finite simple orthogonal groups for which the answer is negative. The missing orders are $231$ in split rank nine, $225=3^2\cdot5^2$ in minus type of rank thirteen and $165$ in minus type of rank eight. Thus equality fails even for orders supported on two primes with both exponents equal to two. In the last two examples we can keep the field fixed and increase the rank to obtain infinitely many missing orders, each with all proper divisors present. The obstruction in the group is the sign of the quadratic form. To realize the orders in the group ring we prescribe a cyclic action on the regular lattice. At a repeated prime we remove projective summands over a quotient of order $p$ and correct the traces on its kernel by induction. Combining signed Weyl traces along rays of highest weights gives sharp lower bounds for the cyclic multiplicities.
 \end{abstract}
 
 \section{The spectrum problem}
@@ -139,9 +139,9 @@ $|C_G(s)|\eps_{(s^{-1})^G}(u^j)$. We seek a $\Z\Gamma$-lattice free of rank one 
 \end{equation}
 Here $w_m(s)$ means the value of an integer row at the class of $s$. Its support will be stable under inversion.
 
-Section~\ref{sec:classes} gives the rows and proves the absence of order $n$ in $G$. The local construction in Section~\ref{sec:local} first realizes the traces where the external cyclic coordinate has nontrivial $p$-part. Removing projective summands over the product group then makes the remaining multiplicities small enough to fit into the regular module. Section~\ref{sec:cross} proves this estimate and supplies the fixed-space condition for integral descent. Sections~\ref{sec:def} and~\ref{sec:weyl} handle the field prime $Q$. In Section~\ref{sec:global} we obtain a rational module from permutation characters and apply the integral correction of Eisele and Margolis. Section~\ref{sec:select} specifies a unit by a terminating search.
+After the sign obstruction in Section~\ref{sec:classes} and the rows of Section~\ref{sec:rows}, we realize the traces at nonidentity external $p$-parts by centralizers and remove projectives over the product (Section~\ref{sec:local}). Section~\ref{sec:cross} bounds the remaining multiplicities and supplies the fixed space for integral descent. Sections~\ref{sec:def} and~\ref{sec:weyl} treat the field prime. We pass from graph characters to an integral unit in Section~\ref{sec:global} and give a terminating selection procedure in Section~\ref{sec:select}.
 
-For the two minus groups we start directly from graph modules in Section~\ref{sec:graphs}. Section~\ref{sec:layers} constructs their local lattices, subject to character estimates proved in Sections~\ref{sec:minus-traces} and~\ref{sec:minus-weyl}. We finish the integral construction in Section~\ref{sec:finish}, prove the fixed-field assertion in Section~\ref{sec:extensions} and delimit the rank comparison in Section~\ref{sec:min}.
+For the minus groups we start with graphs (Section~\ref{sec:graphs}), construct the local lattices (Section~\ref{sec:layers}) and prove the requisite character bounds (Sections~\ref{sec:minus-traces} and~\ref{sec:minus-weyl}). Sections~\ref{sec:finish}, \ref{sec:extensions} and~\ref{sec:min} give the integral units, the fixed-field extension and the conditional rank minimum.
 
 \section{The orthogonal group and the signed rows}\label{sec:classes}
 
@@ -549,175 +549,185 @@ The coefficient at any $\eta$ is at least $D(1/231-131\cdot10^{-6})>0$ by \eqref
 
 \section{Weyl characters on the selected classes}\label{sec:weyl}
 
-We prove the required inequalities for the ordinary type $D_9$ Weyl character of \emph{every} dominant weight in the root lattice. The proof uses two forms of the Weyl formula. One gives exact integer values at repeated eigenvalues. The other bounds the normalized character by a convex function of the gaps between successive parts of the weight.
+Fixing all but the first part of a weight leaves just one variable row in the Weyl determinant. We expand along that row and combine the resulting traces with their signs before taking bounds. A polynomial inequality then treats an infinite ray of weights at once. The same argument will apply in Section~\ref{sec:minus-weyl}.
 
-Write $\ell=(\lambda_1,\ldots,\lambda_8,|\lambda_9|)$, a weakly decreasing partition of even size with trailing zeros allowed. Put $b=\ell+\rho$ and, for any length $s$, set
+For a dominant weight in $\Z^d$ write $\ell=(\lambda_1,\ldots,\lambda_{d-1},|\lambda_d|)$, $b=\ell+\rho$ and
 \[
-  \rk{s}=(s-1,s-2,\ldots,0),\qquad
-  V(x)=\prod_{i<j}(x_i-x_j),\qquad
-  D(x)=\prod_{i<j}(x_i^2-x_j^2).
+ \rk{r}=(r-1,\ldots,0),\quad \rho=\rk{d},\quad
+ V(x)=\prod_{i<j}(x_i-x_j),\quad D(x)=\prod_{i<j}(x_i^2-x_j^2).
 \]
-In particular $\rho=\rk{9}$ and the dimension is $D(b)/D(\rho)$. Let $F_k(b)$ denote the character at label $k$. We justify the independence of the last sign below. For $A=(A_3,A_7,A_{11})\in\{0,1\}^3$, let $A_p=1$ indicate that $\eta$ is nontrivial on the subgroup of order $p$. Put
+The Weyl dimension is $\Delta=D(b)/D(\rho)$. Write $F_t=F_t(b)$ for the character at label $t$, using $0$ for the identity label. Set $T_m=\sum_t w_m(t)F_t$, so $T_1=\Delta$. At $n=231$, $d=9$ we require even $|\ell|$. If $A_p$ indicates nontriviality on the subgroup of order $p$, put
 \begin{equation}\label{eq:N}
- R_m(A)=\prod_{p\mid m}\bigl(p-1-pA_p\bigr),\qquad
- N_A(b)=\sum_{m\mid n}R_m(A)\sum_k w_m(k)F_k(b).
+ R_m(A)=\prod_{p\mid m}(p-1-pA_p),\qquad N_A=\sum_{m\mid n}R_m(A)T_m .
 \end{equation}
-The product is over primes. In the bottom alcove $N_A(b)/231$ is the multiplicity in \eqref{eq:test}, since the classes are inversion-stable.
+Thus $N_A/231$ gives \eqref{eq:test} in the bottom alcove by inversion stability.
 
 \begin{proposition}\label{prop:weyl}
-For every dominant root-lattice weight of type $D_9$ and every $A\in\{0,1\}^3$ one has $N_A(b)\ge0$.
+For every dominant root-lattice weight of type $D_9$ and every $A\in\{0,1\}^3$ one has $N_A\ge0$. For $|\ell|>2$ the sharp lower bound for $N_A/\Delta$ is $211/1235$, with equality precisely at $(3,3,2)$ for characters of order three.
 \end{proposition}
 
-\subsection{Evaluation at a singular torus element}
+\subsection{Two determinant formulas}
 
-Write the eigenvalue pairs on the natural space as $z_j,z_j^{-1}$, using ordinary lifts, and put $y_j=z_j+z_j^{-1}$. At least one $y_j$ equals $2$. Define
-\[
-          P_0(X)=2,\qquad P_1(X)=X,\qquad
-          P_{a+1}(X)=X P_a(X)-P_{a-1}(X).
-\]
-Here $P_a$ denotes a polynomial. Then $P_a(z+z^{-1})=z^a+z^{-a}$ and
+Write $y_j=z_j+z_j^{-1}$ for the sums of the lifted eigenvalue pairs. Each label has $e\ge1$ fixed pairs. For $P_0=2$, $P_1=X$, $P_{a+1}=XP_a-P_{a-1}$ we have $P_a(z+z^{-1})=z^a+z^{-a}$ and
 \begin{equation}\label{eq:det}
-                 F_k(b)=\frac{\det(P_{b_i}(y_j))_{i,j=1}^9}
-                              {\det(P_{\rho_i}(y_j))_{i,j=1}^9},
+                 F_t=\det(P_{b_i}(y_j))/\det(P_{\rho_i}(y_j)).
 \end{equation}
-with the quotient taken by continuity at repetitions.
+Indeed summing over even sign choices in type $D$ gives half the sum of the two determinants with entries $z_j^{b_i}\pm z_j^{-b_i}$. The minus determinant vanishes for $\rho_d=0$. In the numerator it contains $\prod_j(z_j-z_j^{-1})$ times a polynomial alternant in the $y_j$. After cancellation of the Vandermonde the fixed pair still kills this term, for either sign of $\lambda_d$.
 
-Indeed, in the type $D$ alternant summing over even sign choices gives half the sum of the determinants with entries $z_j^{b_i}+z_j^{-b_i}$ and $z_j^{b_i}-z_j^{-b_i}$. The latter determinant is zero in the denominator because $\rho_9=0$. In the numerator one can factor $z_j-z_j^{-1}$ from column $j$ of the minus determinant. The remaining entries are polynomials in $y_j$, so the remaining determinant is divisible by the Vandermonde in the $y_j$. Even after cancellation of this Vandermonde, the factor at a fixed pair kills the minus determinant. This proves \eqref{eq:det} for either sign of $\lambda_9$.
-
-The monic polynomial with roots $y_j$, with multiplicities, is
-\begin{align*}
- f_k(X)&=(X-2)^e\prod_{p\in\primes} f_p(X)^{k_p},\\
- f_3(X)&=X+1,\qquad f_7(X)=X^3+X^2-2X-1,\\
- f_{11}(X)&=X^5+X^4-4X^3-3X^2+3X+1 .
-\end{align*}
-Indeed $z^{(p-1)/2} f_p(z+z^{-1})=1+z+\cdots+z^{p-1}$. Reduce each polynomial in \eqref{eq:det} modulo $f_k$ and take the determinants of the coefficient rows in ascending monomial order. For distinct $y_j$ this cancels the common evaluation matrix. The denominator determinant in coefficient coordinates is $2$, since $P_0=2$, the other polynomials are monic and row reversal has sign $(-1)^{36}$. Monic remainders are polynomial in the coefficients of $f_k$, so the identity extends to repeated roots. This gives exact evaluation without division by a vanishing determinant.
-
-\subsection{Bounding the singular alternant}
-
-Fix a nonidentity label $k$ and a representing torus element $g$. There are $e$ zero angles. For each prime $p$ with $k_p>0$ there are $l_p=(p-1)/2$ distinct angles $2\pi j/p$, $1\le j\le l_p$, each repeated $k_p$ times. A zero coordinate allows an angle to be reversed while preserving sign parity. List the nonempty nonzero angle blocks with sizes $h_1,\ldots,h_s$, distinguishing blocks even when their sizes agree.
-
-The roots with $\alpha(g)=1$ form a subsystem $\Phi_0$ of type $D_e$ on the zero block and $A_{h_j-1}$ on each other block, with no roots for a block of size one. Put
+For $q=p$ or $p^2$ dividing $n$ with $p$ prime, let $k_q$ count blocks containing all primitive $q$th roots once. In a factor indexed by $q$, $p$ denotes its prime. Reduce the rows modulo
 \[
-            B_k=\prod_{\alpha>0,\ \alpha(g)\ne1}|1-\alpha(g)|.
+ f_t=(X-2)^e\prod_q f_q^{k_q},\qquad
+ f_q=1+\sum_{i=1}^{(p-1)/2}P_{iq/p}.
 \]
-Its square is the integer
+Indeed $z^{\phi(q)/2} f_q(z+z^{-1})=\Phi_q(z)$, the cyclotomic polynomial. In particular $f_3=X+1$, $f_7=X^3+X^2-2X-1$ and $f_{11}=X^5+X^4-4X^3-3X^2+3X+1$. Taking coefficients in the basis $P_{d-1},\ldots,P_1,1$ cancels the evaluation matrix at distinct roots. Monic division is polynomial in the coefficients, so the result extends to repetitions. The denominator is $2$, also in ascending monomials in rank nine since $\binom{9}{2}$ is even. After forming the remainders replace the degree-zero row by $1$. The numerator now equals $F_t$ if $b_d=0$ and $2F_t$ otherwise. Rows of degree below $d$ are coordinate vectors.
+
+For an independent check let $h_i=0$ for $i<0$ and
+\[
+ H(X)=\sum_{i\ge0}h_iX^i=(1-X)^{-2e}\prod_q
+                 \left(\frac{1-X^{q/p}}{1-X^q}\right)^{k_q}.
+\]
+These are the complete symmetric functions of the natural eigenvalues. For $r$ nonzero parts the orthogonal Jacobi--Trudi formula for the modified numerator is
+$\det(h_{\ell_i-i+j}-h_{\ell_i-i-j})_{i,j\le r}$.
+Extend to a $d\times d$ determinant by the unit triangular tail. Column $j$ evaluates at indices $b_i$ the coefficients of $X^{d-j}(1-X^{2j})H(X)$. For generic pairs this rational function changes sign under $X\mapsto X^{-1}$ and has simple poles. Pairing reciprocal poles therefore writes it as a linear combination of
+\[
+ (1-zX)^{-1}+(1-z^{-1}X)^{-1}-1.
+\]
+Inversion equates the two partial fraction coefficients. The remainder is bounded at infinity, hence constant, and vanishes by the same symmetry. The coefficients are $1,P_1(y),P_2(y),\ldots$. The change of columns cancels against the determinant at $\rho$, which is one in the extended formula. Continuity proves the assertion also at the selected pairs.
+
+\subsection{A bound in the last \texorpdfstring{$d-1$}{d-1} gaps}
+
+Group the nonzero angles up to sign into labelled blocks of sizes $h_1,\ldots,h_s$, allowing equal sizes. A zero angle absorbs any sign parity. The roots taking value one on a representative $g$ form $\Phi_0=D_e\times\prod_j A_{h_j-1}$, with singleton factors empty. Put $B_t=\prod_{\alpha>0,\ \alpha(g)\ne1}|1-\alpha(g)|$. For $l_p=(p-1)/2$,
 \begin{equation}\label{eq:B2}
-        B_k^2=\prod_{p\in\primes}
-              p^{\,2e k_p+\binom{k_p}{2}+(l_p-1)k_p^2}.
+ B_t^2=\prod_p p^{2e k_p+\binom{k_p}{2}+(l_p-1)k_p^2}
+        \prod_{p:\ k_{p^2}=1}p^{2e+\delta_{p^2}},\qquad
+        (\delta_9,\delta_{25})=(4,17).
 \end{equation}
-To verify the formula, a zero and a nonzero coordinate give two positive roots of equal modulus in the product. Over the distinct angles of one prime the product of $|1-z|^2$ is $p$, giving the first exponent. Within a repeated nonzero angle only sums of two coordinates contribute, and squaring permutes the inverse pairs. This gives the second exponent. For distinct angles the two positive-root factors multiply in modulus to $|y_i-y_j|$. The absolute discriminants of $f_3,f_7,f_{11}$ are $1,7^2,11^4$, and their pairwise resultants have absolute value one, by the coefficient determinants of these three polynomials. This gives the third exponent and no mixed factors.
+Each fixed pair gives $\prod_{\{z,z^{-1}\}}|1-z|^2=f_q(2)=p$ per block before squaring. Within one nonzero angle only sums contribute, and squaring permutes the inverse pairs. Between distinct angles the two factors multiply to $|y_i-y_j|$. The absolute discriminants of $f_p,f_9,f_{25}$ are $p^{l_p-1},3^4,5^{17}$ respectively, and the absolute resultants for distinct underlying primes are one, by Sylvester determinants. Each block of order $p^2$ occurs at most once and never with a block of order $p$. Missing counts are zero.
 
-Partition the nine indices into labelled sets $I_0,I_1,\ldots,I_s$ of sizes $e,h_1,\ldots,h_s$, respectively. For a subset $I$ write $b_I$ in the original decreasing order. Define
-\[
-                 L(x)=\sum_{\sigma_i=\pm1}|V((\sigma_i x_i)_i)|.
-\]
-Empty products equal one.
-
+Partition the indices into $I_0,\ldots,I_s$ of sizes $e,h_1,\ldots,h_s$ in that order. Read subtuples in decreasing order and put $L(x)=\sum_{\sigma_i=\pm1}|V((\sigma_i x_i)_i)|$.
 \begin{lemma}\label{lem:major}
-The normalized absolute value $|F_k(b)|D(\rho)/D(b)$ is at most
+For $t\ne0$,
 \begin{equation}\label{eq:U}
- U_k(b)=
- \frac{D(\rho)\displaystyle\sum_{(I_0,\ldots,I_s)}
-                   D(b_{I_0})\prod_{j=1}^s L(b_{I_j})}
- {D(b)D(\rk{e})\lfloor B_k\rfloor\displaystyle\prod_{j=1}^s V(\rk{h_j})}.
+ \frac{|F_t|}{\Delta}\le U_t(b)=
+ \frac{D(\rho)\sum_{(I_0,\ldots,I_s)}D(b_{I_0})\prod_j L(b_{I_j})}
+ {D(b)D(\rk{e})\lfloor B_t\rfloor\prod_j V(\rk{h_j})},
 \end{equation}
+where products over $j$ run from $1$ to $s$.
 \end{lemma}
-
 \begin{proof}
-Let $W$ be the type $D_9$ Weyl group and $W_0$ the Weyl group of $\Phi_0$. Approach $g$ along $g\exp(tH)$ for generic regular $H$. With the action $w(b)$, group the numerator terms into the \emph{right cosets} $W_0w$. The subsystem group acts on the left. The phase at $g$ is constant on each coset because the subsystem reflections change a weight by multiples of roots taking value one at $g$.
-
-For $v=w(b)$ the remaining alternating sum on a coset, up to the common phase and sign, is
+Approach $g$ along $g\exp(uH)$ for generic $H$. In the Weyl numerator group the terms into right cosets $W_0 w$ of the subsystem group. The phase is constant on each coset since subsystem reflections change weights by multiples of roots taking value one. Up to sign and phase the sum is
+$\sum_{v\in W_0}\det(v)\exp(u\pair{v w(b)}{H})$.
+Each coefficient alternates in both $w(b)$ and $H$, hence contains both products of positive subsystem root forms. Terms below degree $|\Phi_0^+|$ vanish. At that degree the constant is fixed by substituting the subsystem half sum $\rho_0$ for $w(b)$ and using the denominator formula. Dividing by the vanishing denominator factors leaves in modulus
 \[
-                  \sum_{u\in W_0}\det(u)\exp(t\pair{u(v)}{H}).
+ \prod_{\alpha\in\Phi_0^+}\frac{|\pair{w(b)}{\alpha}|}{\pair{\rho_0}{\alpha}} .
 \]
-Write $r=|\Phi_0^+|$ and $\rho_0=\frac12\sum_{\alpha\in\Phi_0^+}\alpha$. Each coefficient in this expansion is alternating in both $v$ and $H$. It is therefore divisible in each variable by the product of the positive root forms of $\Phi_0$. The terms of degrees below $r$ vanish. At degree $r$ the two products determine the coefficient up to a constant, found by substituting $\rho_0$ and using the subsystem denominator formula. After division by the leading term of the vanishing denominator factors the contribution in modulus is
-\[
-                      \prod_{\alpha\in\Phi_0^+}
-                      \frac{|\pair{v}{\alpha}|}{\pair{\rho_0}{\alpha}}.
-\]
-The other denominator factors have total modulus $B_k$.
-
-On the zero block this product is $D(b_{I_0})/D(\rk{e})$. On each other block it is the absolute signed Vandermonde divided by $V(\rk{h_j})$, since the type $A$ half sum differs from $\rk{h_j}$ by a constant vector. The cosets specify the index sets and all signs on the nonzero blocks. Sign parity on the zero block is then determined, and its even sign changes and permutations have already been factored out. This holds also at $e=1$. The count is
-\[
-                       \frac{2^{9-e}9!}{e!\prod_j h_j!}=[W:W_0].
-\]
-Taking absolute values, replacing $B_k$ by its positive integer floor, and dividing by the dimension proves \eqref{eq:U}.
+This gives $D(b_{I_0})/D(\rk{e})$ and the signed absolute Vandermondes divided by $V(\rk{h_j})$, since the type $A$ half sum differs by a constant vector. The cosets specify the index sets and all signs on nonzero angles. Only sign parity matters on $I_0$ and is forced, even for $e=1$, giving $2^{d-e}d!/(e!\prod_j h_j!)$ cosets. The remaining factors have product of moduli $B_t$. Taking absolute values and using the integer square root in \eqref{eq:B2} proves the bound.
 \end{proof}
 
-\subsection{Nine evaluations outside an open simplex}
+Evaluate Lemma~\ref{lem:major} by choosing $I_1,\ldots,I_s$ in turn and multiplying their $L$ factors by $D$ on the leftover tuple. If only $k$ singleton blocks remain, multiply the sum of $D$ over the remaining $e$-subsets by $2^k k!$. For $h$ entries,
+\[
+ L(x)=2^hD(x_{\rm odd})D(x_{\rm even})\prod_{\substack{1\le i\le h\\ h-i\ \mathrm{odd}}}x_i .
+\]
+Indeed the sign of a signed difference for $i<j$ is $\sigma_i$. Multiplying by $\prod_i\sigma_i^{h-i}$ and summing selects the matching parity of powers in each row of the Vandermonde. Separating parities gives the formula with positions starting at one, also at ties by continuity.
 
-Put $\ell_{10}=0$ and let $x_i=\ell_i-\ell_{i+1}$. Regard these gaps as independent nonnegative real variables, so $b_i=9-i+\sum_{j=i}^9 x_j$. Expanding the sign sums in \eqref{eq:U}, every absolute signed difference in the numerator cancels one of the factors in
+Put $x_i=\ell_i-\ell_{i+1}$ with $\ell_{d+1}=0$, so $b_i=d-i+\sum_{j\ge i}x_j$. Each numerator difference in \eqref{eq:U} cancels one factor $b_i\pm b_j$ of $D(b)$, and a pair in $I_0$ cancels both. Each remaining product is nonincreasing and log-convex in the nonnegative real gaps, since its logarithm is a sum of negative logarithms of positive affine factors with nonnegative slopes. For any set $\mathcal S$ of nonidentity labels put
 \[
-                     D(b)=\prod_{i<j}(b_i-b_j)(b_i+b_j).
+ H_t=\sum_{m\mid n}\phi(m)|w_m(t)|,\qquad U_{\mathcal S}=\sum_{t\in\mathcal S}H_tU_t .
 \]
-A pair on the zero block cancels both. Each remaining factor is a positive affine function with nonnegative gap coefficients. Its reciprocal is nonincreasing in each coordinate. The logarithm of a reciprocal product is a sum of negative logarithms of positive affine functions, so the product is log-convex and hence convex. Summing gives both monotonicity and convexity for $U_k$ and for
-\[
-       U(x)=\sum_{k\ne\zero}U_k(b)\sum_{m\mid n}R_m(0)|w_m(k)|.
-\]
-Here $R_m(0)=\prod_{p\mid m}(p-1)\ge|R_m(A)|$. Only $w_1$ uses the identity, so
+The latter sum is nonincreasing and convex. For caps $(c_2,\ldots,c_d)$ and $\tau=\sum_{i=2}^d x_i/c_i\ge1$, discard $x_1$ and divide the other gaps by $\tau$. This gives a convex combination of $c_i e_i$ with weights $x_i/(\tau c_i)$, so
 \begin{equation}\label{eq:lower}
-                       \frac{N_A(b)}{D(b)/D(\rho)}\ge1-U(x).
+ \sum_{t\in\mathcal S} H_t|F_t|/\Delta\le U_{\mathcal S}(x)
+                       \le\max_{2\le i\le d} U_{\mathcal S}(c_i e_i).
+\end{equation}
+Inside $\tau<1$ enumerate only tails $(\ell_2,\ldots,\ell_d)$. Clear denominators by $M$ with $M/c_i$ integral. From $i=d$ down to $2$, take $0\le x_i\le\lfloor(B-1)/(M/c_i)\rfloor$ and subtract $(M/c_i)x_i$ from the remaining budget $B$, initially $M$.
+
+\subsection{Signed traces along a ray}\label{sec:rays}
+
+Fix a tail and write $s=b_1\ge b_2+1$. For $m,j\mid n$ write $c_m(j)$ for the sum of the character of exponent $j$ over elements of order $m$. These Ramanujan sums multiply over the prime powers exactly dividing $m$. Subtracting the sum over roots of order dividing $q/p$ from that over all $q$th roots gives, for $q$ a power of $p$,
+\[
+ c_q(j)=q\mathbf1_{q\mid j}-(q/p)\mathbf1_{q/p\mid j}.
+\]
+Thus $N_j=\sum_{m\mid n}c_m(j)T_m$ depends only on the gcd of the exponent with $n$, with $j=n$ trivial. For squarefree $n$ this is \eqref{eq:N} with $A_p=\mathbf1_{p\nmid j}$. For $m>1$ put
+\[
+ u_m=\phi(m),\qquad v_m=\frac{u_m}{(\min_{p\mid m}p)-1},\qquad
+ L_m(a,b)=\max\{-u_m a,v_m b\}.
+\]
+A negative factor at $p$ has modulus $\phi(q)/(p-1)$. It follows that $-v_m\le c_m(j)\le u_m$ and $c_m(j)z\ge-L_m(a,b)$ whenever $a\le z\le b$. In particular
+\begin{equation}\label{eq:absbound}
+ \Delta-N_j\le\sum_{m>1} L_m(T_m,T_m)\le\sum_{t\ne0} H_t|F_t|.
 \end{equation}
 
-Choose $c=(87,18,9,6,4,3,3,3,3)$. Table~\ref{tab:bounds} gives the nine evaluations, using rational arithmetic and the integer square root of \eqref{eq:B2}. To compute the sum in \eqref{eq:U}, choose $h_1$ entries from $b$, multiply their $L$ by the sum for the remaining entries and blocks, and sum over these choices. With no nonzero blocks left, return $D$ of the remaining tuple. Thus equal block sizes still correspond to separate choices.
+For example, at $n=225$ and $\ell=(4)$, \eqref{eq:graphrows} gives $\sum_t|w_{45}(t)F_t|=658\,950$ and $T_{45}=0$. To retain cancellation along the ray, use the unique expansion
+\begin{equation}\label{eq:periods}
+ F_t(s)=\sum_{i=0}^{2e-2} a_i s^i+
+  \sum_{q:\ k_q>0}\sum_{i=0}^{k_q-1} s^i a_{qi}(s\bmod q),
+ \qquad \sum_{r\equiv h\bmod q/p} a_{qi}(r)=0
+\end{equation}
+for every $h\bmod(q/p)$, with $r$ ranging over residues modulo $q$. Here and below the determinant defines the function even at auxiliary indices $s\ge1$ below $b_2+1$.
+
+Indeed expand along the first row in \eqref{eq:det}. Evaluating remainders is equivalent to taking derivatives of orders below the root multiplicities, by polynomial interpolation. At $2$ the derivative of order $i$ of $P_s$ is polynomial in $s$ of degree $2i$, by expanding $2\cosh(su)$ in $2\cosh u-2$. At a nonfixed pair the change $y=z+z^{-1}$ is locally invertible. Differentiation gives combinations of $z^{\pm s}$ times polynomials in $s$ of degree at most $i$. Summing over a fibre kills precisely the primitive $q$th frequencies among the Fourier modes modulo $q$, since the sum is geometric of length $p$. This gives exactly the space in \eqref{eq:periods}. With $E$ the forward shift, these sequences satisfy the recurrence
+\[
+ (E-1)^{2e-1}\bigl(\prod_q\Phi_q(E)^{k_q}\bigr)F_t=0
+\]
+of order $2e-1+\sum_q k_q\phi(q)=2d-1$. The modes $s^i z^s$ are independent by the distinct generalized eigenspaces of $E$ and polynomial independence within each. The recurrence propagates any $2d-1$ consecutive values in both directions. Eliminating one residue per fibre therefore gives a nonsingular rational system using $s=1,\ldots,2d-1$. This interpolation need only be done once on each coordinate of the first row. The tail then enters through its cofactors alone.
+
+For any signed combination $F$ add like terms in \eqref{eq:periods} first. Replace each periodic coefficient by its minimum or maximum on residues to get bounding polynomials $F^-,F^+$. Write $[P]_{a,i}=[Y^i]P(a+Y)$. To prove $N_j>\gamma\Delta$ simultaneously for all $j$ and all integers $s\ge a\ge b_2+1$ it suffices that
+\begin{equation}\label{eq:ray}
+ \sum_{m>1}L_m\big([T_m^-]_{a,i},[T_m^+]_{a,i}\big)
+       < (1-\gamma)[\Delta]_{a,i}\qquad(0\le i\le 2d-2).
+\end{equation}
+Indeed freeze each residue at its value for the integer $s$ under consideration. The resulting polynomial has coefficients between those of $T_m^-$ and $T_m^+$. The binomial shift preserves this ordering since $a\ge0$. Apply the interval inequality coefficientwise and sum against $(s-a)^i\ge0$. The identity polynomial is a positive constant times $\prod_{i=2}^d(s^2-b_i^2)$ and has strictly positive shifted coefficients. The common factor of two at full length cancels throughout.
+
+Starting at $a=b_2+1$, increase $a$ by one until \eqref{eq:ray} holds. Test the preceding admissible indices first by the middle expression of \eqref{eq:absbound}, requiring it to be strictly below $(1-\gamma)\Delta$. If this fails, fix just the $3$-part. Let $\nu$ be the largest power of $3$ dividing $n$. For $h\mid\nu$ put
+\[
+ S_r(h)=\sum_{a\mid \nu}c_a(h)T_{ar}\quad(r\mid n/\nu).
+\]
+For $h=\gcd(j,\nu)$ we have $N_j=\sum_{r\mid n/\nu}c_r(j)S_r(h)$, hence
+\begin{equation}\label{eq:condition}
+ N_j\ge S_1(h)-\sum_{r>1}L_r(S_r(h),S_r(h)).
+\end{equation}
+Only if this fails to exceed $\gamma\Delta$ for some $h$ do we form all $N_j$.
 
 \begin{table}[htbp]
 \centering
-\caption{Evaluation of the majorant at $x=c_i e_i$.}\label{tab:bounds}\smallskip
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}crrrrrrrrr@{}}
+\caption{Certificate for \eqref{eq:ray}. The cutoff column gives the maximum of $a-b_2-1$ at first success. The last three columns count admissible weights before the cutoff, those requiring \eqref{eq:condition}, and those requiring all numerators.}\label{tab:bounds}
+\smallskip
+\begin{tabular}{@{}rcrrrrr@{}}
 \toprule
-$i$&1&2&3&4&5&6&7&8&9\\
-$c_i$&87&18&9&6&4&3&3&3&3\\
-\midrule
-$\lfloor10^6U\rfloor$&989062&952559&800900&526677&508488&494851&209413&275508&534327\\
+$n$&$\gamma$&rays&cutoff&prefix&conditioned&full\\\midrule
+231&$211/1235$&1233&16&69&62&10\\
+225&$15/52$&2863&9&896&25&10\\
+165&$6/17$&277&9&48&23&9\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-If $\tau=\sum_i x_i/c_i\ge1$, then $x/\tau$ is a convex combination of the nine points $c_i e_i$ with coefficients $x_i/(\tau c_i)$. Hence
+\begin{proof}[Proof of Proposition~\ref{prop:weyl}]
+Use all nonidentity labels in \eqref{eq:lower} with caps $(19,9,6,4,3,3,3,3)$. The floors of $10^6$ times the eight endpoint sums are
 \[
-              U(x)\le U(x/\tau)\le\sum_i\frac{x_i}{\tau c_i} U(c_i e_i)
-                           <\frac{989063}{10^6}<1.
+ 809374,\ 800900,\ 526677,\ 508488,\ 494851,\ 209413,\ 275508,\ 534327 .
 \]
-This covers the boundary as well as the unbounded region.
-
-\subsection{The finite calculation}
-
-\begin{proof}[Completion of the proof of Proposition~\ref{prop:weyl}]
-By \eqref{eq:lower} only $\tau<1$ remains. Multiply the inequality by $1044$, the least common multiple of the $c_i$. Starting with remaining budget $B=1044$ and $i=9$, take each integer
-\[
-              0\le x_i\le\left\lfloor\frac{B-1}{1044/c_i}\right\rfloor,
-\]
-set $\ell_i=x_i+\ell_{i+1}$ and recurse at $i-1$ with budget $B-(1044/c_i)x_i$. At $i=0$ retain even $|\ell|=\sum_i\ell_i$. This enumerates every eligible partition once. The $10\,187$ resulting partitions require polynomials only up to index $94$, since $\sum_i x_i<87$.
-
-For each partition compute the $20$ determinants in \eqref{eq:det} by the remainder recurrence above and divide by $2$, checking the value at $\zero$ against $D(b)/D(\rho)$. Form the eight row traces and multiply them by the eight rows $(R_m(A))_{m\mid n}$ of \eqref{eq:N}. The $81\,496$ resulting integers are nonnegative multiples of $231$. The dimension check on the multiplicities is
-\[
-       \sum_{A\in\{0,1\}^3}\frac{N_A(b)}{231}
-                   \prod_{p:\,A_p=1}(p-1)=\frac{D(b)}{D(\rho)}.
-\]
-For $|\ell|>2$ in this range the minimum of $N_A(b)/(D(b)/D(\rho))$ is $211/1235$, attained at $(3,3,2)$ for a character of order three. For the smaller partitions the multiplicities per character of the indicated order are
+All sums are below $1-211/1235$. The strict tail recursion and \eqref{eq:ray}--\eqref{eq:condition} give the first line of Table~\ref{tab:bounds}, retaining even size at individual tests. Here are the full tests. For size at most two the entries after $\Delta$ are multiplicities per character, indexed by order.
 \[
 \begin{array}{c|r|rrrrrrrr}
-  \ell &\dim&1&3&7&11&21&33&77&231\\\hline
-  0&1&1&0&0&0&0&0&0&0\\
-  (1,1)&153&9&0&2&4&1&1&1&0\\
-  (2)&170&8&1&3&5&1&1&1&0
+ \ell &\Delta&1&3&7&11&21&33&77&231\\\hline
+ 0&1&1&0&0&0&0&0&0&0\\
+ (1,1)&153&9&0&2&4&1&1&1&0\\
+ (2)&170&8&1&3&5&1&1&1&0
 \end{array}
 \]
-These computations, implemented in the companion script, prove the remaining inequalities.
+For the others direct substitution of \eqref{eq:det} in \eqref{eq:N} gives
+\[
+\begin{array}{c|rrrrrrr}
+ \ell&(3,1)&(2,2)&(2,1^2)&(1^4)&(3,3,2)&(1^8)&(2,1^8)\\\hline
+ \min_j N_j/231&24&15&21&5&7596&62&837
+\end{array}
+\]
+Comparison with $D(b)/D(\rho)$ gives equality in the claimed bound only at the indicated character order, with $\Delta=10\,270\,260$. All finite steps here and in Section~\ref{sec:minus-weyl} use the recursions above with exact arithmetic in \texttt{verify.py}.
 \end{proof}
 
-As a second evaluation, let $h_j$ be the coefficients of
-\[
-             (1-X)^{-2e}\prod_{p\in\primes}
-                         \left(\frac{1-X}{1-X^p}\right)^{k_p},
-             \qquad h_j=0\quad(j<0).
-\]
-These are the complete symmetric functions of the natural eigenvalues. For $r$ nonzero parts of $\ell$ the script compares the orthogonal Jacobi--Trudi determinant
-$\det(h_{\ell_i-i+j}-h_{\ell_i-i-j})_{1\le i,j\le r}$
-with \eqref{eq:det}. It obtains $F_k(b)$ for $r<9$ and $2F_k(b)$ for $r=9$, where the two associate characters have equal values. This gives $203\,740$ comparisons. The proof uses \eqref{eq:det} directly and needs no assumption about this second formula.
+In all three problems $N_j/n$ is integral for every weight under consideration and
+$\sum_{j\mid n}\phi(n/j)N_j=n\Delta$. Indeed each graph of domain order $a$ in Proposition~\ref{prop:rational} or Section~\ref{sec:graphs} contributes the induction to $T$ of the Weyl representation restricted to the cyclic action of its lifted eigenvalue pairs. Its trace at order $m\mid a$ is $n/a$ times the trace at the corresponding power, and zero otherwise. Rationality of the labels removes the choice of generator. Thus the signed sum is a virtual cyclic character of degree $T_1$, with multiplicity $N_j/n$ repeated $\phi(n/j)$ times for order $n/j$. This uses only the graph identities, independent of positivity.
 
 \begin{corollary}\label{cor:local}
 For every prime $p$ there is a $\Z_p\Gamma$-lattice of character $\Theta$ whose restriction to $G$ is free of rank one over $\Z_pG$.
@@ -808,9 +818,6 @@ Solve the rational intertwining equations for an injection from the negative sum
 
 Enumerate $X\in\Q G$ by the same height and tie rule. For invertible $X$ test whether $X^{-1}u_0X$ has integral coefficients. Both tests are rational matrix computations. A generator of the free lattice of Proposition~\ref{prop:integral} gives a rational change of regular basis, necessarily right multiplication by an invertible element. Taking its inverse if required gives an $X$ in this enumeration. The first successful conjugate has order $n$, so its inverse is also integral, and augmentation is unchanged. This proves termination without a practical time bound.
 
-\subsection{Finite checks for order 231}
-
-The companion program \texttt{verify.py} uses exact integer and rational arithmetic. It checks the field certificate, orbit sizes and signs, the rows and their fibre congruences, the trace obstruction in $S_8$, the graph subtraction, and the numerical inequalities used in the two characteristic estimates. It evaluates the nine bounds and the finite set in Section~\ref{sec:weyl}. The character-theoretic arguments, projective splittings and integral descent are proved above. The program neither constructs a group table nor searches for the coefficients of $u$.
 
 \section{Two minus groups and their graph modules}\label{sec:graphs}
 
@@ -1138,165 +1145,105 @@ This suffices for positivity in \eqref{eq:target}. Inside the open bottom alcove
 
 \section{Weyl inequalities in ranks eight and thirteen}\label{sec:minus-weyl}
 
-For an integral dominant weight put $\ell=(\lambda_1,\ldots,\lambda_{d-1},|\lambda_d|)$, $b=\ell+\rho$ and $\Delta=D(b)/D(\rho)$, using $D(x)$ from Section~\ref{sec:weyl}. Write $F_t(b)$ for the Weyl character at label $t$. For $j\mid n$ let $c_m(j)$ be the sum on elements of order $m$ of the linear character of exponent $j$ in $T$. These sums depend only on the gcd of the exponent with $n$, and $j=n$ represents the trivial character. They multiply across the prime powers exactly dividing $m$. For such a power $r$ of $p$ the factor is
-\[
-  \begin{cases}
-  \phi(r)&r\mid j,\\
-  -r/p&r/p\mid j,\ r\nmid j,\\
-  0&r/p\nmid j,
-  \end{cases}
-\]
-by subtracting the sum over roots of order dividing $r/p$ from that over all $r$th roots. In particular $|c_m(j)|\le\phi(m)$.
+Use $\ell,b,\Delta,T_m,c_m(j)$ as in Section~\ref{sec:weyl}, now with both parities. In the bottom alcove \eqref{eq:target} at $p=Q$ is $N_j/n$.
 
 \begin{proposition}\label{prop:minusweyl}
 For both groups and all integral dominant weights,
 \begin{equation}\label{eq:newfourier}
-          N_j=\sum_{m\mid n} c_m(j)\sum_t w_m(t) F_t(b)\ \ge0
+          N_j=\sum_{m\mid n} c_m(j)\sum_t w_m(t) F_t(b)\ge0
                      \qquad(j\mid n).
 \end{equation}
+For $|\ell|>3$ the sharp lower bounds for $N_j/\Delta$ are $15/52$ at $225$ and $6/17$ at $165$. Equality holds precisely at $(4)$ for characters of order $15$ and $165$, respectively.
 \end{proposition}
 
-Inside the bottom alcove the required coefficient \eqref{eq:target} is $N_j/n$. Its integrality follows from the graph projectives. To prove the proposition, put
+\subsection{Two labels with few moving angles}
+
+For $(-1,0)$ and $(0,1)$ at $225$ we can keep more cancellation by coalescing the $e$ fixed pairs first. The $r=d-e$ moving angles are distinct. Put $a_j=2-2\cos\theta_j$, $X_i=b_i^2$, $f_a(X)=\cos(\theta\sqrt X)$ for $a=2-2\cos\theta$. Write $[X_i]f=f(X_i)$ and
 \[
- H_t=\sum_{m\mid n}\phi(m)|w_m(t)|\quad(t\ne0).
-\]
-Since $F_0(b)=\Delta$ and only $w_1$ uses $0$, a sufficient condition for every $j$ at once is
-\begin{equation}\label{eq:absbound}
-                     \sum_{t\ne0} H_t|F_t(b)|\le\Delta .
-\end{equation}
-We will bound parts of this sum separately and keep the signs in \eqref{eq:newfourier} for the exceptional weights.
-
-\subsection{Evaluation and the convex estimate}
-
-Every label has a fixed pair. Thus \eqref{eq:det} holds with $d$ rows and columns by the same alternant argument, independently of the last sign. For the primitive $p$th or $p^2$th roots the factor for the pair sums is
-\[
- f(X)=1+\sum_{j=1}^{(p-1)/2}P_{hj}(X),
- \qquad h=1\text{ or }p,\quad\text{respectively}.
-\]
-Substitute $X=z+z^{-1}$ and multiply by $z^{h(p-1)/2}$ to obtain the cyclotomic polynomial. Include one factor per block and $(X-2)^e$ for the $e$ fixed pairs. In the basis $P_{d-1},\ldots,P_1,1$ of the monic remainders the denominator determinant is $2$. For computation we replace the degree-zero row $P_0$ by $1$ after generating the remainders. The determinant is then $F_t$ if $b_d=0$, and $2F_t$ otherwise. Rows with degrees below $d$ are coordinate rows. Deleting these rows and their forced columns permits a common cofactor expansion along the top row for a fixed tail. The sign and the factor of two cancel in absolute ratios with the identity, and are restored for \eqref{eq:newfourier}.
-
-Group the nonzero angles up to sign with multiplicities $h_1,\ldots,h_s$. The vanishing subsystem is again $D_e$ and the factors $A_{h_i-1}$. In the product $B_t^2$ of Section~\ref{sec:weyl} a nonnegative coordinate contributes the factor of \eqref{eq:B2} for that prime. A coordinate $-1$ contributes
-\[
-                   3^{2e+4}\quad(p=3),\qquad 5^{2e+17}\quad(p=5).
-\]
-Indeed $f(2)=p$, the primitive angles here have multiplicity one and the real cyclotomic discriminants for $9,25$ have absolute values $3^4,5^{17}$. The corresponding discriminants for primes are $p^{(p-1)/2-1}$, and factors for different primes have absolute resultant one. These numbers follow by Sylvester determinants. A label never mixes $p$ and $p^2$ in one coordinate.
-
-Use \eqref{eq:U} with these data and rank $d$. Its proof by the cosets $W_0w$ uses only the subsystem and the presence of a zero angle. One shortcut for the sign sum on $h$ decreasing nonnegative entries is
-\[
- L(x)=2^hD(x_{\rm odd})D(x_{\rm even})
-                  \prod_{\substack{1\le i\le h\\h-i\ {\rm odd}}}x_i .
-\]
-Positions start at one. In each signed difference with $i<j$ the sign is $\sigma_i$ for distinct entries. Multiplying the Vandermonde by $\prod_i\sigma_i^{h-i}$ and summing keeps precisely powers of the matching parity in each row. Separating the two parities in rows and columns gives the formula, also at ties by continuity. When only singleton blocks remain, their $k!$ assignments and $2^k$ sign choices multiply the sum of $D$ over the remaining $e$-subsets.
-
-Write $z_i=\ell_i-\ell_{i+1}$ with $\ell_{d+1}=0$. For a set $\mathcal S$ of labels the function $\sum_{t\in\mathcal S}H_t U_t(b)$ is convex and coordinatewise nonincreasing in these gaps, by the cancellation of factors following Lemma~\ref{lem:major}. Bounds by $\beta$ at the $d$ points $c_i e_i$ therefore suffice when $\sum_i z_i/c_i\ge1$. Inside the open simplex we use the strict integer budget recursion of Section~\ref{sec:weyl}, retaining both parities and grouping the possible first gaps into intervals.
-
-\subsection{Cancellation for the order-nine and order-five labels}
-
-In rank thirteen the absolute alternant estimate is costly for $(-1,0)$ and $(0,1)$, which have just $r=3$ and $r=2$ distinct nonzero angles, respectively. To keep cancellation among consecutive degrees we coalesce the other $e=d-r$ columns first. For the nonzero angles set
-\[
- a_j=2-2\cos\theta_j,\qquad x_i=b_i^2,\qquad
- f_a(x)=\cos(\theta\sqrt{x})\quad(a=2-2\cos\theta).
-\]
-Use divided differences on the $x_i$ with the convention
-\[
- [x_i,\ldots,x_k]f=
- \frac{[x_i,\ldots,x_{k-1}]f-[x_{i+1},\ldots,x_k]f}{x_i-x_k},
- \qquad [x_i]f=f(x_i).
+ [X_i,\ldots,X_k]f=
+ \frac{[X_i,\ldots,X_{k-1}]f-[X_{i+1},\ldots,X_k]f}{X_i-X_k}.
 \]
 
 \begin{lemma}\label{lem:dd}
 For either label,
 \begin{equation}\label{eq:dd}
- \frac{|F_t(b)|}{\Delta}=
- \frac{\left|\det\left((2l)!\,[x_1,\ldots,x_{l+1}]f_{a_j}\right)_{
+ \frac{|F_t|}{\Delta}=
+ \frac{\left|\det\left((2l)!\,[X_1,\ldots,X_{l+1}]f_{a_j}\right)_{
              \substack{e\le l<d\\1\le j\le r}}\right|}
-      {\prod_{j=1}^r a_j^e\,|V(a)|}.
+      {\prod_j a_j^e\,|V(a)|}.
 \end{equation}
-For a sublist of length $m=k-i+1$ the quantity
-\[
- R_a(i,k)=\frac{(2m-2)!\,|[x_i,\ldots,x_k]f_a|}{a^{m-1}}
-\]
-is at most one.
+For $m=k-i+1$ we have
+$R_a(i,k)=(2m-2)!\,|[X_i,\ldots,X_k]f_a|/a^{m-1}\le1$.
 \end{lemma}
 \begin{proof}
-Divide each entry of both determinants of \eqref{eq:det} by two. The coefficient of $a^l$ in $P_b(2-a)/2$ is
-\[
-                   \frac{(-1)^l}{(2l)!}\prod_{v=0}^{l-1}(b^2-v^2).
-\]
-This follows on comparing coefficients in
-$(4a-a^2)f''+(2-a)f'+b^2f=0$ with $f(0)=1$. Coalescing $e$ columns at $a=0$ gives the first $e$ coefficient columns. By triangular operations these become $1,x,\ldots,x^{e-1}$ with a common determinant factor independent of $b$. Replacing evaluations by successive divided differences on prefixes divides the determinant up to sign by $V(x)$. The first $e$ columns now have triangular top block with unit diagonal and vanish below it. The remaining determinant has entries $[x_1,\ldots,x_{l+1}]f_{a_j}$.
+In $P_b(2-a)/2$ the coefficient of $a^l$ is
+$(-1)^l\prod_{v=0}^{l-1}(b^2-v^2)/(2l)!$, by the equation
+$(4a-a^2)f''+(2-a)f'+b^2f=0$, $f(0)=1$.
+Halve all entries in \eqref{eq:det}. Coalescing $e$ columns at zero gives the first $e$ coefficient columns. Triangular operations independent of the degrees turn them into $1,X,\ldots,X^{e-1}$. Taking divided differences on successive prefixes divides the determinant up to sign by $V(X)$, contributing $\Delta$ in the ratio. The first $e$ columns are now unit triangular above and zero below.
 
-For the denominator degrees $d-1,\ldots,0$ all the polynomials in $a$ have degree below $d$. The coefficient matrix after taking divided differences is triangular with diagonal $(-1)^l/(2l)!$ before the first $e$ columns are normalized. Evaluating the remaining monomials $a^e,\ldots,a^{d-1}$ gives absolute determinant $\prod_j a_j^e|V(a)|$. Thus the reduced denominator is this product divided by $\prod_{l=e}^{d-1}(2l)!$. The ratio of the original two Vandermondes is $\Delta$, proving \eqref{eq:dd}.
-
-For a single nonzero angle on the indicated sublist the same computation gives $R_a(i,k)$. The strictly decreasing nonnegative integers $b_i,\ldots,b_k$ minus $\rk{m}$ give a dominant integral weight. Absolute trace on the compact torus is bounded by dimension for $m\ge2$, including $\SO_4$. For $m=1$ use $|\cos|\le1$.
+For denominator degrees $d-1,\ldots,0$ the series terminate below $a^d$. The remaining coefficient matrix, in powers $a^e,\ldots,a^{d-1}$, is triangular with diagonal $(-1)^l/(2l)!$ since differences of order $l$ kill lower powers and send $X^l$ to one. Evaluating those powers gives absolute determinant $\prod_j a_j^e |V(a)|$, proving \eqref{eq:dd}. For one moving angle on the sublist the ratio is $R_a(i,k)$. Since the sublist of strictly decreasing nonnegative degrees minus $\rk{m}$ is dominant integral, the compact torus trace is bounded by dimension for $m\ge2$, including $\SO_4$. For $m=1$ use $|\cos|\le1$.
 \end{proof}
 
-For $m>1$ the recursion gives
+For $m>1$ the recursion and Lemma~\ref{lem:dd} bound $R_a(i,k)$ by
 \[
- R_a(i,k)\le\min\left(1,\frac{(2m-2)(2m-3)}{a(x_i-x_k)}
-               \big(R_a(i+1,k)+R_a(i,k-1)\big)\right).
+ \min\left\{1,\frac{(2m-2)(2m-3)}{a(X_i-X_k)}
+               \big(R_a(i+1,k)+R_a(i,k-1)\big)\right\}.
 \]
-The angles for order five give the roots of $a^2-5a+5$, and those for order nine give the roots of $a^3-6a^2+9a-3$. Signs at the endpoints and the degrees put one root in each interval $(L/1000,(L+1)/1000)$, with
-\[
- (L_j)=(1381,3618)\quad\text{or}\quad(467,1652,3879),
-\]
-respectively. Starting with one at length one, use the lower endpoint for $a$ in the recursion and round upwards to a multiple of $10^{-9}$ at each step. Denote the bounds by $R_j^*$. Expanding the determinant in \eqref{eq:dd} gives
+The roots for orders five and nine satisfy $a^2-5a+5=0$ and $a^3-6a^2+9a-3=0$, respectively. Sign changes put one root in each $(L_j,L_j+1)/1000$, with lists $(1381,3618)$ and $(467,1652,3879)$. Start at one for singletons, use the lower endpoints, and round up to multiples of $10^{-9}$ after each step, giving $R_j^*$. Expansion in \eqref{eq:dd} yields
 \begin{equation}\label{eq:ddbound}
- \frac{|F_t(b)|}{\Delta}\le
- \frac{\displaystyle\sum_{\pi}\prod_{i=0}^{r-1}
-        \left(\frac{L_{\pi(i)}+1}{1000}\right)^i R_{\pi(i)}^*(1,e+i+1)}
-      {\displaystyle\prod_{j<k}((L_k-L_j-1)/1000)},
+ \frac{|F_t|}{\Delta}\le
+ \frac{\sum_{\pi}\prod_{i=0}^{r-1}(L_{\pi(i)}+1)^i R_{\pi(i)}^*(1,e+i+1)}
+      {\prod_{j<k}(L_k-L_j-1)},
 \end{equation}
-where $\pi$ assigns the angles bijectively to the positions $0,\ldots,r-1$. Each $x_i-x_k=(b_i-b_k)(b_i+b_k)$ is nondecreasing in every gap. Thus the rounded upper bound is nonincreasing in each gap on integral partitions.
+where $\pi$ assigns the angles bijectively. The powers of $1000$ cancel. This bound is nonincreasing in each gap since every $X_i-X_k$ for $i<k$ is nondecreasing.
 
-\subsection{The finite ranges}
+\subsection{Choice of tails and completion}
 
 \begin{proof}[Proof of Proposition~\ref{prop:minusweyl}]
-For $165$ use caps $(48,11,6,4,3,3,3,3)$ for the full set of nonidentity labels. The largest floor of $10^6$ times the endpoint sum is $678500$. Test \eqref{eq:newfourier} directly on every weight inside the open simplex.
+For $165$ use \eqref{eq:lower} on all nonidentity labels with caps $(12,6,4,3,3,3,3)$. The largest floor after multiplication by $10^6$ is $469672$, giving a bound below $1-6/17$. This leaves $277$ tails.
 
-For $225$ split the nonidentity labels into three sets. Their budgets are fractions of $\Delta$ in \eqref{eq:absbound}.
+For $225$ split the last sum of \eqref{eq:absbound} as follows. Budgets $\beta$ are fractions of $\Delta$.
 \[
 \begin{array}{c|l|c|r|r}
- &\text{labels}&\text{budget}&\text{exact ratio tests}&\text{above budget}\\\hline
- A&(-1,0),(0,1)&38/100&202\,254&16\,824\\
- B&(2,0),(1,1),(-1,1),(0,2)&46/100&1\,665\,646&8\,390\\
- C&\text{all remaining labels}&16/100&94\,116&2\,447
+ &\mathcal S&\beta&\text{tails}&\text{retained}\\\hline
+ A&(-1,0),(0,1)&31/100&25\,724&2842\\
+ B&(2,0),(1,1),(-1,1),(0,2)&30/100&37\,245&1581\\
+ C&\text{other nonidentity labels}&10/100&5821&510
 \end{array}
 \]
-For $B$ and $C$ the respective cap vectors are
+For $B,C$ take the strict tail simplices of \eqref{eq:lower} with caps
 \[
 \begin{aligned}
- c_B&=(218,38,18,11,8,6,5,4,4,4,4,4,4),\\
- c_C&=(104,23,12,7,5,4,4,3,3,3,3,3,3).
+ c_B&=(40,18,11,15/2,11/2,9/2,15/4,7/2,7/2,7/2,7/2,7/2),\\
+ c_C&=(24,12,8,5,4,4,3,3,3,3,3,3).
 \end{aligned}
 \]
-The largest floors of $10^6$ times the endpoint sums are $459290$ and $146518$. The exact fractions satisfy the respective budgets.
+The corresponding maximum floors after scaling by $10^6$ are $294027$ and $91882$. For $A$ assign gaps from $x_d$ down to $x_2$. Increase each from zero until the $H_t$-weighted sum of \eqref{eq:ddbound}, with unassigned gaps zero, is at most $31/100$. Monotonicity then covers all larger choices and all completions. Recurse on smaller values, recording the tail after $x_2$. Every loop stops before $500$.
 
-For $A$ enumerate gaps from last to first. At each step set unassigned gaps to zero and increase the current gap from zero until the $H_t$-weighted sum of \eqref{eq:ddbound} is at most $38/100$. Monotonicity then discards this and every greater value with all completions. For smaller values recurse on the preceding gap. At the first gap record the whole interval requiring evaluation. A zero already tested at the parent can be skipped as a test while retaining its descendants. The calculation checks that every loop reaches its stopping point before $500$.
-
-For each set compute its part of \eqref{eq:absbound} exactly inside the resulting range. Retain a partition if the sum exceeds that set's budget times $\Delta$. Outside the union of these lists, the three budgets sum to one and prove \eqref{eq:absbound}. The union has $16\,889$ elements. For the two final lists compute all of \eqref{eq:newfourier} by the remainder determinants. Each $N_j$ is a nonnegative multiple of $n$ and $\sum_{j\mid n}\phi(n/j)N_j=n\Delta$. The last column gives the minimum in the indicated finite list only.
+In each list retain precisely the tails for which, at $a=b_2+1$, some $0\le i\le2d-2$ violates
 \[
-\begin{array}{c|r|r|c}
- n&\text{weights}&\text{numerators}&\min_{|\ell|>3,\,j\mid n} N_j/\Delta\\\hline
- 165&3\,312&26\,496&6/17\\
- 225&16\,889&152\,001&15/52
+ \sum_{t\in\mathcal S}H_t\max\{-[F_t^-]_{a,i},[F_t^+]_{a,i}\}
+                       <\beta[\Delta]_{a,i}.
+\]
+For every discarded tail the inequalities give the budget along the whole ray by the shift argument of \eqref{eq:ray}. The successive union sizes are $2842,2863,2863$. Off the union the total loss is at most $71\Delta/100<(1-15/52)\Delta$.
+
+Applying Section~\ref{sec:rays} to the remaining rays gives the last two lines of Table~\ref{tab:bounds}. For clarity the final substitutions into \eqref{eq:newfourier} give the following minima of $N_j/n$, with a dash for a weight already covered.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+ n\backslash\ell&0&(1)&(2)&(1^2)&(3)&(2,1)&(1^3)&(4)&(3,1)&(2,2)&(1^4)\\\hline
+ 225&0&0&0&0&0&0&0&30&81&50&-\\
+ 165&0&0&0&0&1&2&1&8&-&-&5
 \end{array}
 \]
-This proves the proposition.
+For example, at $225$ and $(4)$ the traces in increasing divisor order are $(23\,400,4743,0,8625,18,105,0,-12,0)$, giving $N_{15}=6750$. Comparing with the dimension formula gives the stated equality cases, with dimensions $23\,400$ and $3740$ at $(4)$.
 \end{proof}
-
-As a check, the orthogonal Jacobi--Trudi determinant of Section~\ref{sec:weyl} uses complete symmetric functions with generating function
-\[
-             (1-X)^{-2e}\prod_{\text{blocks}}\frac{1-X^h}{1-X^{hp}},
-\]
-where $h=1$ or $p$ for a block of order $p$ or $p^2$, respectively. The program compares the determinant with $F_t$ for length below $d$ and $2F_t$ at length $d$. It tests every final partition of size at most ten and every fifty-third in lexicographic order starting at index zero. This gives $3510$ comparisons for $165$ and $21\,888$ for $225$.
 
 \section{Integral realization in the minus groups}\label{sec:finish}
 
 \begin{proof}[Proof of Theorem~\ref{th:minus}]
-Propositions~\ref{prop:minus-cross} and~\ref{prop:minusweyl} and the large-weight estimate supply all three inputs to Section~\ref{sec:layers}. For every prime $p$ we thus have a lattice of character $\Theta$ free of rank one on $\Z_pG$. The graph sum $M$ is already virtual over $\Q$. As in Proposition~\ref{prop:rational}, distinct rational simples have disjoint absolute constituents after scalar extension by base change of equivariant Hom. A negative multiplicity would remain negative over an algebraic closure of $\Q_2$. Local existence excludes it. The resulting rational module $V$ has regular $G$-restriction and its completed spans agree with the local modules.
+Sections~\ref{sec:minus-traces} and~\ref{sec:minus-weyl} supply all three estimates required in Section~\ref{sec:layers}. Thus at every prime there is a lattice of character $\Theta$ free of rank one on $\Z_pG$. The graph sum $M$ is virtual over $\Q$. The scalar-extension argument of Proposition~\ref{prop:rational} applies verbatim. Distinct rational simples have disjoint absolute constituents by base change of equivariant Hom, and local existence at $2$ excludes negative multiplicities. We obtain $V$ with regular $G$-restriction and the prescribed local spans.
 
-The multiplicity of each nontrivial complex irreducible $\chi$ in $V^T$ after scalar extension is at least $\chi(1)(1/n-K\epsilon)>0$ by Proposition~\ref{prop:minus-cross}, and that of the trivial character is one. Hence the averaging idempotent of $T$ has full central support in $\End_{\Q G}(V)$, with corner contained in $\End_{\Q\Gamma}(V)$. Simplicity gives the Eichler condition just as in Proposition~\ref{prop:integral}. Its semilocal construction applies here as well. We intersect the prescribed lattices with $V$ at the nonmaximal primes, approximate the local isomorphisms and choose a simultaneous generator by the Chinese remainder theorem. Thus \cite[Lemma~6.1]{EM} supplies a full $\Z\Gamma$-lattice free of rank one on $\Z G$.
+In $\C\otimes_\Q V^T$ each nontrivial irreducible $\chi$ occurs at least $\chi(1)(1/n-K\epsilon)>0$ times by Proposition~\ref{prop:minus-cross}, and the trivial character once. Thus $e_T$ again has full central support in $\End_{\Q G}(V)$ with corner in $\End_{\Q\Gamma}(V)$. Simplicity gives the Eichler condition. The intersection, approximation and simultaneous generator argument of Proposition~\ref{prop:integral} at the nonmaximal primes now supplies the semilocal hypothesis of \cite[Lemma~6.1]{EM}. We obtain a full $\Z\Gamma$-lattice free of rank one on $\Z G$.
 
 In a regular basis $\tau$ acts by right multiplication by a unit. Equation~\eqref{eq:graphrows} gives zero trace at $(1,z)$ for all $z\ne1$, so the order is exactly $n$. The average of the trace over $G$ gives augmentation one. The inverse-class formula of Section~1 recovers all prescribed partial augmentations since the classes are inversion-stable. Proposition~\ref{prop:minus-absence} proves the required exclusion.
 \end{proof}
@@ -1371,16 +1318,13 @@ The minimum in Proposition~\ref{prop:rank} concerns only these hypotheses. The e
 \small
 \subsection*{Scope of verification}
 
-The finite calculations for Theorem~\ref{th:main} are summarized in Section~\ref{sec:global}. For Theorem~\ref{th:minus} the same program checks the signed block and graph data, power rows, primary projections, numerical estimates and Weyl calculations. It computes the two identity sums in Section~\ref{sec:quotient} from the graphs, compares them with the short-image rows and checks the regular part of \eqref{eq:regularZ} on labels. The bounds in \eqref{eq:witness} follow by the trace argument. The program also tests the displayed family examples and performs the integer elimination in Proposition~\ref{prop:rank}. The module theory, the general estimates, the passage to an integral unit and the unbounded family assertion are mathematical arguments. No group-basis coefficient list is needed for the finite computations.
+The exact-arithmetic program \texttt{verify.py} checks the field and orbit data, the $S_8$ and exterior-power tests, signed graphs, rows, fibre congruences, numerical bounds and Weyl certificates. It recomputes the short-image sums of Section~\ref{sec:quotient} from the graphs and rows and checks \eqref{eq:regularZ} on labels. The bounds \eqref{eq:witness} use the trace argument. For each prefix weight of Table~\ref{tab:bounds} it compares both determinants at every label. It also checks the family examples and the integer elimination above. The character estimates, projective splittings, integral descent and unrestricted family argument are proved in the text. No group table or unit coefficient list is needed.
 
-\subsection*{Formalization}
-
-Of the 25 numbered results, the Lean~4 companion proves Propositions~\ref{prop:absence} and~\ref{prop:minus-absence} in full. It covers 14 others in part, including the group exclusion for every extension in Theorem~\ref{th:family}. Nine remain open in Lean. The Weyl inequalities, integral unit constructions and occurrence of all proper divisors remain unformalized.
+The separate Lean~4 companion reported for the preceding version covers Propositions~\ref{prop:absence} and~\ref{prop:minus-absence} in full and 14 other results in part, including the group exclusion in Theorem~\ref{th:family}. Nine results remain open there. The Weyl inequalities, integral unit constructions and occurrence of all proper divisors remain outside that formalization.
 \par\endgroup
 
-\clearpage
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
 
 \small
 \begin{thebibliography}{99}
