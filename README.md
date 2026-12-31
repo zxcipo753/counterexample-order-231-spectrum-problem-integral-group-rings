@@ -1,4 +1,4 @@
-# Counterexamples to the Spectrum Problem for Integral Group Rings (Order 231, Two-Prime Order 225, Rank-8 Order 165, and Fixed-Field Families)
+# Counterexamples to the Spectrum Problem for Integral Group Rings of Finite Simple Groups
 
 Qian Peng and Peiwei Wu · December 29, 2026
 
@@ -55,7 +55,7 @@ The paper proves the character estimates, projective splittings, integral descen
 
 ## Related work
 
-The [prime-power paper](https://doi.org/10.5281/zenodo.25762053) treats rational conjugacy and includes an order-nine example in a group that contains elements of order nine.
+The [companion paper on rational conjugacy at each finite order](https://doi.org/10.5281/zenodo.25752312) treats rational conjugacy across finite orders and includes an order-nine example in a group that contains elements of order nine.
 
 ## Author contributions and use of AI
 
